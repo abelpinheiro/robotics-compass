@@ -16,7 +16,13 @@ summary: ""
 
 ### Energia cinética e potencial de um elo
 
-{/* TODO(author): a energia cinética vem da lição de corpo rígido; g é o vetor da gravidade na base. */}
+Enquanto a formulação de Newton-Euler trabalha diretamente com forças e acelerações vetoriais, a formulação de **Lagrange** (que veremos adiante) obtém as equações de movimento derivando as energias do sistema. Pelo teorema de König, a energia cinética total $T$ de um elo rígido se decompõe perfeitamente na soma da energia de translação do centro de massa com a energia de rotação em torno dele:
+
+$$
+T = \tfrac12\,m\,v_C^{T}v_C + \tfrac12\,\omega^{T}\,{}^{C}I\,\omega
+$$
+
+{/* TODO(author): para o elo i, a mesma energia cinética mais a energia potencial; g é o vetor da gravidade na base. */}
 
 $$
 T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,{}^{i}\omega_i^{T}\,{}^{C_i}I_i\,{}^{i}\omega_i,
