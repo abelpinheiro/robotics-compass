@@ -20,7 +20,7 @@ Empurrar um objeto em linha reta exige vencer sua **massa** ($m$). Fazê-lo gira
 Em um manipulador robótico de múltiplos elos, cada motor precisa vencer não apenas a inércia do próprio elo, mas também toda a massa e distribuição inercial dos elos que vêm depois dele.
 
 ## Definição formal
-Para conectar o conceito cinemático discutido anteriormente com as forças e torques dos atuadores, derivamos as equações de velocidade no tempo para obter **acelerações**, e então multiplicamos essas acelerações pelas propriedades inerciais do corpo rígido para obter **forças e momentos**.
+Para conectar o conceito cinemático discutido anteriormente com as forças e torques dos atuadores, derivamos as equações de velocidade no tempo para obter **acelerações** e descrevemos as **propriedades inerciais** do corpo rígido. Na lição de [Newton–Euler](/lessons/dynamics/newton-euler), multiplicamos essas acelerações pelas propriedades inerciais para obter **forças e momentos**.
 
 ### Aceleração de um ponto
 A equação inicial, conforme vimos na seção de cinemática, é:
@@ -235,21 +235,6 @@ $$
 
 Em corpos com simetria, os eixos principais costumam ser evidentes, como na caixa do exemplo 2, cujo tensor em $\{C\}$ já é diagonal. Eles também podem não ser únicos: em uma esfera uniforme, qualquer trio de eixos ortogonais que passe pelo centro é um conjunto de eixos principais.
 
-### Equações de Newton e de Euler
-Com a cinemática de aceleração e as propriedades inerciais definidas, escrevemos as duas leis fundamentais que governam o movimento de um elo rígido. A **equação de Newton** relaciona a força resultante $F$ aplicada ao corpo com a aceleração linear de seu centro de massa ($\dot v_C$), enquanto a **equação de Euler** relaciona o momento resultante $N$ em torno do centro de massa com a velocidade e aceleração angulares:
-
-$$
-F = m\,\dot v_{C}, \qquad N = {}^{C}I\,\dot\omega + \omega \times {}^{C}I\,\omega
-$$
-
-### Energia cinética de um corpo rígido
-
-Enquanto a formulação de Newton-Euler trabalha diretamente com forças e acelerações vetoriais, a formulação de **Lagrange** (que veremos adiante) obtém as equações de movimento derivando as energias do sistema. Pelo teorema de König, a energia cinética total $T$ de um elo rígido se decompõe perfeitamente na soma da energia de translação do centro de massa com a energia de rotação em torno dele:
-
-$$
-T = \tfrac12\,m\,v_C^{T}v_C + \tfrac12\,\omega^{T}\,{}^{C}I\,\omega
-$$
-
 ## Visualização
 
 <RodInertiaVizEmbed />
@@ -294,7 +279,7 @@ $$
 
 1. **Aplicar o teorema dos eixos paralelos entre dois eixos quaisquer:** A fórmula ${}^{A}I = {}^{C}I + m(P_C^T P_C \mathbf{1}_3 - P_C P_C^T)$ só é válida quando um dos referenciais ($\{C\}$) está **exatamente no centro de massa**. Para ir de um eixo arbitrário $\{A\}$ para outro eixo arbitrário $\{B\}$, você deve primeiro voltar ao centro de massa $\{C\}$ (subtraindo o termo de translação) e depois ir para $\{B\}$.
 2. **Errar o sinal dos produtos de inércia:** Definimos $I_{xy} = \int xy\,\rho\,dv$ com sinal positivo, mas na montagem da matriz do tensor ${}^{A}I$, os elementos fora da diagonal entram como **$-I_{xy}, -I_{xz}, -I_{yz}$**.
-3. **Assumir que o tensor de inércia é constante na base:** Embora o tensor ${}^{C}I$ seja constante no referencial preso ao elo, visto da base $\{0\}$ ele muda continuamente conforme o robô se move (${}^{0}I(q) = R(q)\,{}^{C}I\,R(q)^T$). Esquecer essa dependência angular elimina o termo $\omega \times I\omega$ das equações dinâmicas.
+3. **Assumir que o tensor de inércia é constante na base:** Embora o tensor ${}^{C}I$ seja constante no referencial preso ao elo, visto da base $\{0\}$ ele muda continuamente conforme o robô se move (${}^{0}I(q) = R(q)\,{}^{C}I\,R(q)^T$). Esquecer essa dependência angular elimina o termo $\omega \times I\omega$ da equação de Euler, que veremos na lição de [Newton–Euler](/lessons/dynamics/newton-euler).
 
 ## Leituras adicionais
 1. Craig, cap. 6, seção 6.2, 6.3
