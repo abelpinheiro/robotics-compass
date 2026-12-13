@@ -13,6 +13,8 @@ import {
   type ScaraState,
   type Vec3,
 } from "./singularitiesMath";
+import type { Locale } from "@/lib/i18n/config";
+import { singularitiesSceneStrings, type SingularitiesSceneStrings } from "./strings";
 
 // Bright, semantic colours for the dark canvas (Golden rule 2/3: grid + link
 // come from tokens; the rest are fixed bright accents like the other 3D viz).
@@ -124,7 +126,7 @@ function Circle({ r, z, color, dashed = false }: { r: number; z: number; color: 
   return <Line points={pts} color={color} lineWidth={2} dashed={dashed} dashSize={0.12} gapSize={0.09} />;
 }
 
-function ScaraRig({ st, singular }: { st: ScaraState; singular: boolean }) {
+function ScaraRig({ st, singular, s }: { st: ScaraState; singular: boolean; s: SingularitiesSceneStrings }) {
   const pose = scaraFK(st);
   const ws = scaraWorkspace();
   const armColor = singular ? C.alert : C.link;
@@ -147,16 +149,16 @@ function ScaraRig({ st, singular }: { st: ScaraState; singular: boolean }) {
       <Circle r={ws.outer} z={SCARA.baseH} color={C.boundary} />
       <Circle r={ws.inner} z={SCARA.baseH} color={C.boundary} dashed />
       <Html position={to3([ws.outer, 0, SCARA.baseH])} center style={{ pointerEvents: "none" }}>
-        <Label color={C.boundary}>outer boundary · θ₂=0</Label>
+        <Label color={C.boundary}>{s.outerBoundary}</Label>
       </Html>
       <Html position={to3([0, ws.inner, SCARA.baseH])} center style={{ pointerEvents: "none" }}>
-        <Label color={C.boundary}>inner boundary · θ₂=π</Label>
+        <Label color={C.boundary}>{s.innerBoundary}</Label>
       </Html>
     </>
   );
 }
 
-function SixDofRig({ theta, singular }: { theta: number[]; singular: boolean }) {
+function SixDofRig({ theta, singular, s }: { theta: number[]; singular: boolean; s: SingularitiesSceneStrings }) {
   const pose = sixDofFK(theta);
   const armColor = singular ? C.alert : C.link;
   const p = pose.points;
@@ -176,7 +178,7 @@ function SixDofRig({ theta, singular }: { theta: number[]; singular: boolean }) 
       <Ball at={pose.wristCenter} r={0.08} color={C.wc} />
       <Ball at={pose.ee} r={0.1} color={C.tool} />
       <Html position={to3(pose.wristCenter)} center style={{ pointerEvents: "none" }}>
-        <Label color={C.wc}>wrist centre</Label>
+        <Label color={C.wc}>{s.wristCentre}</Label>
       </Html>
     </>
   );
@@ -186,11 +188,14 @@ function Scene({
   robot,
   scara,
   sixdof,
+  locale,
 }: {
   robot: RobotKind;
   scara: ScaraState;
   sixdof: number[];
+  locale: Locale;
 }) {
+  const s = singularitiesSceneStrings[locale];
   const invalidate = useThree((s) => s.invalidate);
   const dom = useThree((s) => s.gl.domElement);
   const grid = useMemo(
@@ -217,9 +222,9 @@ function Scene({
       <axesHelper args={[1.1]} />
 
       {robot === "scara" ? (
-        <ScaraRig st={scara} singular={singular} />
+        <ScaraRig st={scara} singular={singular} s={s} />
       ) : (
-        <SixDofRig theta={sixdof} singular={singular} />
+        <SixDofRig theta={sixdof} singular={singular} s={s} />
       )}
 
       <OrbitControls
@@ -237,10 +242,12 @@ export default function SingularitiesScene({
   robot,
   scara,
   sixdof,
+  locale,
 }: {
   robot: RobotKind;
   scara: ScaraState;
   sixdof: number[];
+  locale: Locale;
 }) {
   return (
     <Canvas
@@ -249,7 +256,7 @@ export default function SingularitiesScene({
       camera={{ position: [4.6, 3.8, 5.2], fov: 45 }}
       gl={{ alpha: true, antialias: true }}
     >
-      <Scene robot={robot} scara={scara} sixdof={sixdof} />
+      <Scene robot={robot} scara={scara} sixdof={sixdof} locale={locale} />
     </Canvas>
   );
 }

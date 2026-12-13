@@ -3,6 +3,8 @@
 // the numeric readouts match the displayed mesh exactly. Each joint transform is
 // Trans(xyz)·RPY(rpy)·Rz(θ); all six axes are local +z. Lengths in metres.
 
+import type { SingularityKind } from "./strings";
+
 export type Vec3 = [number, number, number];
 export const UR20_JOINT_NAMES = [
   "shoulder_pan_joint",
@@ -123,16 +125,16 @@ export function ur20FK(theta: number[]): UR20Pose {
 export const UR20_HOME = [0, -1.2, 1.6, -1.9, -1.5707963, 0];
 
 // Canonical singular configurations (verified numerically by the probe).
-export const UR20_SINGULARITIES: { key: string; label: string; theta: number[] }[] = [
-  { key: "wrist", label: "Wrist singularity", theta: [0, -1.2, 1.6, -1.9, 0, 0] }, // θ5 = 0
-  { key: "elbow", label: "Elbow singularity", theta: [0, -1.2, 0, -1.9, -1.5707963, 0] }, // θ3 = 0, arm straight
-  { key: "shoulder", label: "Shoulder singularity", theta: [0, -2.094, 0.924, 0, -1.2, 0] }, // wrist centre on z0
+export const UR20_SINGULARITIES: { key: SingularityKind; theta: number[] }[] = [
+  { key: "wrist", theta: [0, -1.2, 1.6, -1.9, 0, 0] }, // θ5 = 0
+  { key: "elbow", theta: [0, -1.2, 0, -1.9, -1.5707963, 0] }, // θ3 = 0, arm straight
+  { key: "shoulder", theta: [0, -2.094, 0.924, 0, -1.2, 0] }, // wrist centre on z0
 ];
 
-export function ur20Singularity(theta: number[]): string | null {
+export function ur20Singularity(theta: number[]): SingularityKind | null {
   const p = ur20FK(theta);
   if (p.w / p.wMax >= SINGULAR_FRACTION) return null;
-  if (Math.abs(Math.sin(theta[4])) < 0.08) return "wrist singularity";
-  if (Math.abs(Math.sin(theta[2])) < 0.08) return "elbow singularity";
-  return "shoulder/boundary singularity";
+  if (Math.abs(Math.sin(theta[4])) < 0.08) return "wrist";
+  if (Math.abs(Math.sin(theta[2])) < 0.08) return "elbow";
+  return "shoulder";
 }
