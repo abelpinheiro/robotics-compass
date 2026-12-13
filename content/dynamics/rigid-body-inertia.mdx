@@ -23,6 +23,82 @@ In a robotic manipulator with several links, each motor has to overcome not only
 To connect the kinematic concept discussed earlier with the forces and torques of the actuators, we differentiate the velocity equations with respect to time to obtain **accelerations**, and then multiply those accelerations by the inertial properties of the rigid body to obtain **forces and moments**.
 
 ### Acceleration of a point
+The starting equation, as we saw in the kinematics section, is:
+
+$$
+{}^{A}V_{Q} = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Where:
+
+- ${}^{A}V_{Q}$: velocity of point $Q$ as seen from the fixed frame $\{A\}$.
+- ${}^{A}_{B}R\,{}^{B}V_{Q}$: the velocity of point $Q$ inside frame $\{B\}$ (${}^{B}V_{Q}$), rotated into the coordinates of $\{A\}$ by the rotation matrix ${}^{A}_{B}R$.
+- ${}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q$: the tangential velocity caused by the rotation of frame $\{B\}$ itself: its angular velocity relative to $\{A\}$ ($\Omega$) crossed with the position of point $Q$ as seen in $\{A\}$ (${}^{A}Q = {}^{A}_{B}R\,{}^{B}Q$).
+
+![Frames {A} and {B} share the same origin; {B} is rotated with respect to {A} by the rotation A_B R and spins with angular velocity A Omega_B, out of the page. A point Q slides along a rail fixed to {B}, parallel to X_B. The position vector A Q = A_B R B Q goes from the origin to Q. At Q, the velocity of Q inside {B}, rotated into {A} (A_B R B V_Q), points along the rail; the tangential velocity A Omega_B × A Q is perpendicular to A Q. Their vector sum, the diagonal of the parallelogram, is the velocity A V_Q of Q seen from {A}.](/images/dynamics/rigid-body-inertia-velocity.svg)
+
+Since the origins of $\{A\}$ and $\{B\}$ coincide, the position of point $Q$ described in frame $\{A\}$ is simply its position in $\{B\}$ rotated into $\{A\}$:
+
+$$
+{}^{A}Q = {}^{A}_{B}R\,{}^{B}Q
+$$
+
+By definition, the velocity ${}^{A}V_{Q}$ is the time derivative of the position ${}^{A}Q$:
+
+$$
+{}^{A}V_{Q} = \frac{d}{dt}\left({}^{A}Q\right) = \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Substituting this definition into the left-hand side of the starting equation, we get:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Now we want the acceleration ${}^{A}\dot V_{Q}$, the time derivative of the velocity ${}^{A}V_{Q}$. We differentiate both sides of the starting equation with respect to $t$:
+
+$$
+\frac{d}{dt}\left({}^{A}V_{Q}\right) = \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Since the derivative of a sum is the sum of the derivatives, we split it into two blocks:
+
+$$
+{}^{A}\dot V_{Q} = \underbrace{\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right)}_{\text{Term 1}} + \underbrace{\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)}_{\text{Term 2}}
+$$
+
+**1. Analyzing term 1**
+
+Term 1 has the same form as $\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$, which we have just expanded: the derivative of ${}^{A}_{B}R$ multiplying a vector described in $\{B\}$. The difference is that the vector is now ${}^{B}V_{Q}$ instead of ${}^{B}Q$. Since this expansion holds for any vector described in $\{B\}$, we only need to replace ${}^{B}Q$ with ${}^{B}V_{Q}$ and, with it, its derivative ${}^{B}V_{Q}$ with ${}^{B}\dot V_{Q}$:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right) = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}
+$$
+
+**2. Analyzing term 2**
+
+Term 2 is the derivative of a cross product of two quantities that both vary in time. Applying the product rule:
+
+$$
+\frac{d}{dt}\left(u \times v\right) = \frac{du}{dt} \times v + u \times \frac{dv}{dt}
+$$
+
+$$
+\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) = \left(\frac{d}{dt}{}^{A}\Omega_{B}\right) \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Since the derivative of the angular velocity $\frac{d}{dt}{}^{A}\Omega_{B}$ is the angular acceleration ${}^{A}\dot\Omega_{B}$, term 2 becomes:
+
+$$
+{}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Combining the two terms, we get:
+
+$$
+{}^{A}\dot V_{Q} = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + 2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
 To compute, in general form, the acceleration of a point $Q$ observed from a frame $\{A\}$, we differentiate the general velocity equation of a vector ${}^{B}Q$ with respect to time and obtain:
 
 $$
@@ -114,15 +190,50 @@ $$
 {}^{A}I_{zz} = {}^{C}I_{zz} + m\,(x_c^2 + y_c^2)
 $$
 
+![A link of mass m hinged at a joint. Frame {A} sits on the joint axis and frame {C} at the link's center of mass; both have the same orientation, so X_A is parallel to X_C, Y_A to Y_C, and the Z axes, out of the page, are parallel. The vector P_C goes from {A} to {C}; its components x_c along X and y_c along Y form a right triangle, and its z_c component lies along the viewing direction. On the right: A I = C I + m (P_C^T P_C 1_3 − P_C P_C^T), and its zz entry A I_zz = C I_zz + m (x_c² + y_c²), where x_c² + y_c² is the squared distance between the two Z axes.](/images/dynamics/rigid-body-inertia-parallel-axis.svg)
+
 ### Change of orientation and principal axes
 
-When two frames $\{A\}$ and $\{B\}$ share the same origin but have different orientations, related by the matrix ${}^{A}_{B}R$, we transform the tensor by congruence. Moreover, since ${}^{A}I$ is real and symmetric, there is always an orientation in which the products of inertia vanish and the tensor becomes diagonal. The directions of these axes, the eigenvectors of ${}^{A}I$, are the **principal axes of inertia**, and the eigenvalues $I_{1}, I_{2}, I_{3}$ are the principal moments:
+Suppose we know the tensor ${}^{B}I$ in a frame $\{B\}$ attached to the body and want to describe the same tensor in a frame $\{A\}$ that has the **same origin** but is **rotated** with respect to $\{B\}$ by the rotation matrix ${}^{A}_{B}R$. Unlike an ordinary vector, it is not enough to multiply the tensor once by the rotation matrix.
+
+This is because the inertia tensor is not a vector but a linear operator: it takes one vector, the angular velocity $\omega$, and returns another, the angular momentum $L = I\,\omega$. To apply this operator to a vector written in $\{A\}$, we take three steps:
+
+1. Bring the vector from $\{A\}$ to $\{B\}$ by multiplying by ${}^{A}_{B}R^{T}$ (for rotation matrices, the transpose is the inverse: $R^{T} = R^{-1}$).
+2. Apply the tensor known in $\{B\}$, ${}^{B}I$.
+3. Take the result back to $\{A\}$ by multiplying on the left by ${}^{A}_{B}R$.
+
+Putting the three steps into a single matrix:
 
 $$
-{}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T},
-\qquad
+{}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T}
+$$
+
+We reach the same result by recalling that the rotational kinetic energy does not depend on the frame in which it is computed. With ${}^{B}\omega = {}^{A}_{B}R^{T}\,{}^{A}\omega$:
+
+$$
+\tfrac12\,{}^{A}\omega^{T}\,{}^{A}I\,{}^{A}\omega
+= \tfrac12\,{}^{B}\omega^{T}\,{}^{B}I\,{}^{B}\omega
+= \tfrac12\,{}^{A}\omega^{T}\left({}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T}\right){}^{A}\omega
+$$
+
+An operation of the form $R\,M\,R^{T}$ is called a **congruence transformation**. Since $R$ is orthogonal, it is also a similarity transformation and therefore preserves the eigenvalues and the trace of the tensor: the sum $I_{xx} + I_{yy} + I_{zz}$ is the same in every orientation.
+
+Since ${}^{A}I$ is real and symmetric (${}^{A}I = {}^{A}I^{T}$), the **spectral theorem** of linear algebra guarantees two things:
+
+1. All its eigenvalues are real (and, for an inertia tensor, positive).
+2. There is an orthonormal basis of eigenvectors.
+
+In practice, this means there is always a special orientation of the coordinate axes, given by the eigenvectors, in which all the products of inertia vanish and the tensor becomes diagonal:
+
+$$
 {}^{A}I = R\,\operatorname{diag}(I_1, I_2, I_3)\,R^{T}
 $$
+
+- **Principal axes of inertia:** the directions of the tensor's eigenvectors. When computed at the center of mass (from ${}^{C}I$), they are the axes about which the body spins in balance: the angular momentum stays parallel to the angular velocity, and the rotation produces no torque about the other two axes.
+- **Principal moments of inertia** ($I_1, I_2, I_3$): the eigenvalues that go with those axes. At the center of mass, the largest and the smallest of them are the largest and the smallest moment of inertia among all axes through that point.
+- **The matrix $R$:** the rotation matrix whose columns are the three unit eigenvectors. It rebuilds the tensor in any orientation from its diagonal form $\operatorname{diag}(I_1, I_2, I_3)$.
+
+For symmetric bodies, the principal axes are often obvious: for the box in worked example 2, the tensor in $\{C\}$ is already diagonal. They may also not be unique: for a uniform sphere, any three orthogonal axes through the center form a set of principal axes.
 
 ### Newton's and Euler's equations
 With the acceleration kinematics and the inertial properties defined, we write the two fundamental laws that govern the motion of a rigid link. **Newton's equation** relates the net force $F$ applied to the body to the linear acceleration of its center of mass ($\dot v_C$), while **Euler's equation** relates the net moment $N$ about the center of mass to the angular velocity and acceleration:
@@ -187,3 +298,4 @@ $$
 
 ## Further reading
 1. Craig, ch. 6, sections 6.2 and 6.3
+2. Lynch & Park, *Modern Robotics* (May 2017 preprint), section 8.2, pp. 283–287: change of orientation of the tensor, eq. (8.26); principal axes; Steiner's theorem, eqs. (8.27)–(8.28).

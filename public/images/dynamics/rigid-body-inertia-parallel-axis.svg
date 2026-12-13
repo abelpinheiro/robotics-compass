@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="100%" height="100%" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Parallel-axis theorem: moving the inertia tensor from the centre of mass to the joint</title>
+<desc>A link of mass m hinged at a joint. Frame {A} sits on the joint axis and frame {C} at the link's centre of mass; both have the same orientation, so X_A is parallel to X_C, Y_A to Y_C and the Z axes, out of the page, are parallel. The vector P_C goes from {A} to {C}; its components x_c along X and y_c along Y form a right triangle, and its z_c component lies along the viewing direction. On the right: A I = C I + m (P_C^T P_C 1_3 - P_C P_C^T), and its zz entry A I_zz = C I_zz + m (x_c^2 + y_c^2), where x_c^2 + y_c^2 is the squared distance between the two Z axes.</desc>
+<defs><marker id="r" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#E2675F"/></marker><marker id="g" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#16A34A"/></marker><marker id="p" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#DB2777"/></marker></defs>
+<rect width="680" height="310" fill="#ffffff"/>
+
+<!-- link: bar plus an end block, hinged at the joint A=(90,250), tilted 30.47 degrees -->
+<g transform="translate(90,250) rotate(-30.47)">
+  <rect x="-6" y="-13" width="262" height="26" rx="13" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="228" y="-26" width="56" height="52" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+</g>
+<circle cx="90" cy="250" r="18" fill="#EEF1F5" stroke="#64748B" stroke-width="1.5"/>
+<text x="311" y="126" fill="#1A1F2B" font-size="16" font-style="italic" text-anchor="middle">m</text>
+
+<!-- components of P_C -->
+<line x1="90" y1="250" x2="260" y2="250" stroke="#D97706" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="260" y1="250" x2="260" y2="150" stroke="#D97706" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M250,250 L250,240 L260,240" fill="none" stroke="#D97706" stroke-width="1"/>
+<text x="225" y="270" fill="#D97706" font-size="15" text-anchor="middle" font-style="italic">x<tspan baseline-shift="sub" font-size="10">c</tspan></text>
+<text x="270" y="216" fill="#D97706" font-size="15" text-anchor="start" font-style="italic">y<tspan baseline-shift="sub" font-size="10">c</tspan></text>
+
+<!-- frame {A} at the joint -->
+<line x1="90" y1="250" x2="158" y2="250" stroke="#E2675F" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="146" y="272" fill="#E2675F" font-size="15" text-anchor="middle" font-style="italic">X<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+<line x1="90" y1="250" x2="90" y2="178" stroke="#16A34A" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="90" y="168" fill="#16A34A" font-size="15" text-anchor="middle" font-style="italic">Y<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+<circle cx="90" cy="250" r="7" fill="#ffffff" stroke="#2563EB" stroke-width="2"/>
+<circle cx="90" cy="250" r="2.4" fill="#2563EB"/>
+<text x="66" y="282" fill="#1A1F2B" font-size="14" text-anchor="middle" font-style="italic">{A}</text>
+
+<!-- P_C from {A} to {C} -->
+<line x1="96" y1="246.5" x2="253" y2="154" stroke="#DB2777" stroke-width="3" marker-end="url(#p)"/>
+<text x="150" y="178" fill="#DB2777" font-size="16" text-anchor="end" font-style="italic">P<tspan baseline-shift="sub" font-size="11">C</tspan></text>
+
+<!-- frame {C} at the centre of mass, same orientation -->
+<line x1="260" y1="150" x2="318" y2="150" stroke="#E2675F" stroke-width="1.8" marker-end="url(#r)"/>
+<text x="326" y="170" fill="#E2675F" font-size="15" text-anchor="middle" font-style="italic">X<tspan baseline-shift="sub" font-size="10">C</tspan></text>
+<line x1="260" y1="150" x2="260" y2="82" stroke="#16A34A" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="260" y="72" fill="#16A34A" font-size="15" text-anchor="middle" font-style="italic">Y<tspan baseline-shift="sub" font-size="10">C</tspan></text>
+<circle cx="260" cy="150" r="7" fill="#ffffff" stroke="#2563EB" stroke-width="2"/>
+<circle cx="260" cy="150" r="2.4" fill="#2563EB"/>
+<text x="244" y="126" fill="#1A1F2B" font-size="14" text-anchor="end" font-style="italic">{C}</text>
+
+<!-- Z out of the page -->
+<circle cx="30" cy="40" r="7" fill="#ffffff" stroke="#2563EB" stroke-width="2"/>
+<circle cx="30" cy="40" r="2.4" fill="#2563EB"/>
+<text x="44" y="45" fill="#2563EB" font-size="14" font-style="italic">Z<tspan baseline-shift="sub" font-size="10">A</tspan> ∥ Z<tspan baseline-shift="sub" font-size="10">C</tspan></text>
+
+<!-- equations -->
+<line x1="384" y1="40" x2="384" y2="270" stroke="#E3E6EB" stroke-width="1.2"/>
+<text x="404" y="112" fill="#1A1F2B" font-size="15" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan>I = <tspan baseline-shift="super" font-size="10">C</tspan>I + m(<tspan fill="#DB2777">P<tspan baseline-shift="sub" font-size="10">C</tspan><tspan baseline-shift="super" font-size="10">T</tspan>P<tspan baseline-shift="sub" font-size="10">C</tspan></tspan> 1<tspan baseline-shift="sub" font-size="10">3</tspan> − <tspan fill="#DB2777">P<tspan baseline-shift="sub" font-size="10">C</tspan>P<tspan baseline-shift="sub" font-size="10">C</tspan><tspan baseline-shift="super" font-size="10">T</tspan></tspan>)</text>
+<text x="404" y="160" fill="#1A1F2B" font-size="15" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan>I<tspan baseline-shift="sub" font-size="10">zz</tspan> = <tspan baseline-shift="super" font-size="10">C</tspan>I<tspan baseline-shift="sub" font-size="10">zz</tspan> + m(<tspan fill="#D97706">x<tspan baseline-shift="sub" font-size="10">c</tspan><tspan baseline-shift="super" font-size="10">2</tspan></tspan> + <tspan fill="#D97706">y<tspan baseline-shift="sub" font-size="10">c</tspan><tspan baseline-shift="super" font-size="10">2</tspan></tspan>)</text>
+<text x="404" y="208" fill="#DB2777" font-size="15" font-style="italic">P<tspan baseline-shift="sub" font-size="10">C</tspan><tspan fill="#1A1F2B"> = [</tspan><tspan fill="#D97706">x<tspan baseline-shift="sub" font-size="10">c</tspan></tspan><tspan fill="#1A1F2B">, </tspan><tspan fill="#D97706">y<tspan baseline-shift="sub" font-size="10">c</tspan></tspan><tspan fill="#1A1F2B">, z<tspan baseline-shift="sub" font-size="10">c</tspan>]<tspan baseline-shift="super" font-size="10">T</tspan></tspan></text>
+</svg>

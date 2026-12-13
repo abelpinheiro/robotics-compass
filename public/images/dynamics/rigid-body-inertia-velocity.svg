@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" width="100%" height="100%" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Velocity of a point Q that moves inside a rotating frame {B}</title>
+<desc>Frames {A} and {B} share the same origin; {B} is rotated with respect to {A} by the rotation A_B R and spins with angular velocity A Omega_B, out of the page. A point Q slides along a rail fixed to {B}, parallel to X_B. The position vector A Q = A_B R B Q goes from the origin to Q. At Q, the velocity of Q inside {B}, rotated into {A} (A_B R B V_Q), points along the rail; the tangential velocity A Omega_B cross A Q is perpendicular to A Q. Their vector sum, the diagonal of the parallelogram, is the velocity A V_Q of Q seen from {A}.</desc>
+<defs><marker id="k" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#1A1F2B"/></marker><marker id="g" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#16A34A"/></marker><marker id="b" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563EB"/></marker><marker id="o" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#D97706"/></marker><marker id="m" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#5B6472"/></marker><marker id="p" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#DB2777"/></marker></defs>
+<rect width="680" height="392" fill="#ffffff"/>
+<!-- frame {A} (muted) -->
+<line x1="150" y1="330" x2="440" y2="330" stroke="#5B6472" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="452" y="335" fill="#5B6472" font-size="15" text-anchor="start" font-style="italic">X<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+<line x1="150" y1="330" x2="150" y2="178" stroke="#5B6472" stroke-width="1.6" marker-end="url(#m)"/>
+<text x="150" y="166" fill="#5B6472" font-size="15" text-anchor="middle" font-style="italic">Y<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+<!-- frame {B} (blue), rotated 30 degrees -->
+<line x1="150" y1="330" x2="392.5" y2="190" stroke="#2563EB" stroke-width="1.6" marker-end="url(#b)"/>
+<text x="402" y="198" fill="#2563EB" font-size="15" text-anchor="start" font-style="italic">X<tspan baseline-shift="sub" font-size="10">B</tspan></text>
+<line x1="150" y1="330" x2="55" y2="165.5" stroke="#2563EB" stroke-width="1.6" marker-end="url(#b)"/>
+<text x="50" y="158" fill="#2563EB" font-size="15" text-anchor="end" font-style="italic">Y<tspan baseline-shift="sub" font-size="10">B</tspan></text>
+<!-- rotation between frames -->
+<path d="M245,330 A95 95 0 0 0 232.3,282.5" fill="none" stroke="#5B6472" stroke-width="1.3" marker-end="url(#m)"/>
+<text x="252" y="314" fill="#5B6472" font-size="15" text-anchor="start" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan><tspan baseline-shift="sub" font-size="10" dx="-6">B</tspan>R</text>
+<!-- angular velocity of {B}, out of the page -->
+<path d="M182.6,345.2 A36 36 0 0 0 159.3,295.2" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#b)"/>
+<circle cx="150" cy="330" r="8" fill="#ffffff" stroke="#2563EB" stroke-width="2"/>
+<circle cx="150" cy="330" r="2.6" fill="#2563EB"/>
+<text x="192" y="374" fill="#2563EB" font-size="15" text-anchor="start" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan>Ω<tspan baseline-shift="sub" font-size="10">B</tspan></text>
+<text x="136" y="356" fill="#1A1F2B" font-size="14" text-anchor="end" font-style="italic">{A}, {B}</text>
+<!-- rail fixed to {B}, parallel to X_B -->
+<line x1="228.9" y1="226.7" x2="384.8" y2="136.7" stroke="#E3E6EB" stroke-width="12" stroke-linecap="round"/>
+<!-- position of Q -->
+<line x1="150" y1="330" x2="285.3" y2="195.9" stroke="#DB2777" stroke-width="2.6" marker-end="url(#p)"/>
+<text x="205" y="250" fill="#DB2777" font-size="15" text-anchor="end" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan>Q</text>
+<!-- parallelogram -->
+<line x1="376.1" y1="141.7" x2="312.7" y2="77.8" stroke="#9AA1AC" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="226.2" y1="127.8" x2="312.7" y2="77.8" stroke="#9AA1AC" stroke-width="1" stroke-dasharray="4 3"/>
+<!-- velocity terms -->
+<line x1="289.5" y1="191.7" x2="376.1" y2="141.7" stroke="#D97706" stroke-width="2.2" marker-end="url(#o)"/>
+<text x="384" y="146" fill="#D97706" font-size="15" text-anchor="start" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan><tspan baseline-shift="sub" font-size="10" dx="-6">B</tspan>R <tspan baseline-shift="super" font-size="10">B</tspan>V<tspan baseline-shift="sub" font-size="10">Q</tspan></text>
+<line x1="289.5" y1="191.7" x2="226.2" y2="127.8" stroke="#16A34A" stroke-width="2.2" marker-end="url(#g)"/>
+<text x="218" y="120" fill="#16A34A" font-size="15" text-anchor="end" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan>Ω<tspan baseline-shift="sub" font-size="10">B</tspan> × <tspan baseline-shift="super" font-size="10">A</tspan><tspan baseline-shift="sub" font-size="10" dx="-6">B</tspan>R <tspan baseline-shift="super" font-size="10">B</tspan>Q</text>
+<line x1="289.5" y1="191.7" x2="312.7" y2="77.8" stroke="#1A1F2B" stroke-width="2.8" marker-end="url(#k)"/>
+<text x="320" y="72" fill="#1A1F2B" font-size="16" text-anchor="start" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan>V<tspan baseline-shift="sub" font-size="11">Q</tspan></text>
+<circle cx="289.5" cy="191.7" r="5" fill="#1A1F2B"/>
+<text x="298" y="214" fill="#1A1F2B" font-size="15" text-anchor="start" font-style="italic">Q</text>
+<!-- equation, colour-coded -->
+<line x1="482" y1="40" x2="482" y2="300" stroke="#E3E6EB" stroke-width="1.2"/>
+<text x="504" y="112" fill="#1A1F2B" font-size="17" text-anchor="start" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan>V<tspan baseline-shift="sub" font-size="11">Q</tspan></text>
+<text x="504" y="146" fill="#D97706" font-size="17" text-anchor="start" font-style="italic"><tspan fill="#1A1F2B" font-style="normal">= </tspan><tspan baseline-shift="super" font-size="10">A</tspan><tspan baseline-shift="sub" font-size="10" dx="-6">B</tspan>R <tspan baseline-shift="super" font-size="10">B</tspan>V<tspan baseline-shift="sub" font-size="11">Q</tspan></text>
+<text x="504" y="180" fill="#16A34A" font-size="17" text-anchor="start" font-style="italic"><tspan fill="#1A1F2B" font-style="normal">+ </tspan><tspan baseline-shift="super" font-size="10">A</tspan>Ω<tspan baseline-shift="sub" font-size="11">B</tspan> × <tspan baseline-shift="super" font-size="10">A</tspan><tspan baseline-shift="sub" font-size="10" dx="-6">B</tspan>R <tspan baseline-shift="super" font-size="10">B</tspan>Q</text>
+<text x="504" y="240" fill="#DB2777" font-size="17" text-anchor="start" font-style="italic"><tspan baseline-shift="super" font-size="10">A</tspan>Q<tspan fill="#1A1F2B" font-style="normal"> = </tspan><tspan baseline-shift="super" font-size="10">A</tspan><tspan baseline-shift="sub" font-size="10" dx="-6">B</tspan>R <tspan baseline-shift="super" font-size="10">B</tspan>Q</text>
+</svg>
