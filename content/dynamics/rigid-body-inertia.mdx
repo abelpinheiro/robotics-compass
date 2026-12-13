@@ -17,7 +17,105 @@ import BoxInertiaVizEmbed from "@/components/viz/inertia/BoxInertiaVizEmbed";
 
 ## Formal definition
 
-{/* TODO(author): write the formal definition. */}
+{/* TODO(author): introduction to the formal definition (drafted in rigid-body-inertia.pt.mdx). */}
+
+### Acceleration of a point
+The starting equation, as we saw in the kinematics section, is:
+
+$$
+{}^{A}V_{Q} = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Where:
+
+- ${}^{A}V_{Q}$: velocity of point $Q$ as seen from the fixed frame $\{A\}$.
+- ${}^{A}_{B}R\,{}^{B}V_{Q}$: the velocity of point $Q$ inside frame $\{B\}$ (${}^{B}V_{Q}$), rotated into the coordinates of $\{A\}$ by the rotation matrix ${}^{A}_{B}R$.
+- ${}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q$: the tangential velocity caused by the rotation of frame $\{B\}$ itself: its angular velocity relative to $\{A\}$ ($\Omega$) crossed with the position of point $Q$ as seen in $\{A\}$ (${}^{A}Q = {}^{A}_{B}R\,{}^{B}Q$).
+
+![Frames {A} and {B} share the same origin; {B} is rotated with respect to {A} by the rotation A_B R and spins with angular velocity A Omega_B, out of the page. A point Q slides along a rail fixed to {B}, parallel to X_B. The position vector A Q = A_B R B Q goes from the origin to Q. At Q, the velocity of Q inside {B}, rotated into {A} (A_B R B V_Q), points along the rail; the tangential velocity A Omega_B × A Q is perpendicular to A Q. Their vector sum, the diagonal of the parallelogram, is the velocity A V_Q of Q seen from {A}.](/images/dynamics/rigid-body-inertia-velocity.svg)
+
+Since the origins of $\{A\}$ and $\{B\}$ coincide, the position of point $Q$ described in frame $\{A\}$ is simply its position in $\{B\}$ rotated into $\{A\}$:
+
+$$
+{}^{A}Q = {}^{A}_{B}R\,{}^{B}Q
+$$
+
+By definition, the velocity ${}^{A}V_{Q}$ is the time derivative of the position ${}^{A}Q$:
+
+$$
+{}^{A}V_{Q} = \frac{d}{dt}\left({}^{A}Q\right) = \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Substituting this definition into the left-hand side of the starting equation, we get:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Now we want the acceleration ${}^{A}\dot V_{Q}$, the time derivative of the velocity ${}^{A}V_{Q}$. We differentiate both sides of the starting equation with respect to $t$:
+
+$$
+\frac{d}{dt}\left({}^{A}V_{Q}\right) = \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Since the derivative of a sum is the sum of the derivatives, we split it into two blocks:
+
+$$
+{}^{A}\dot V_{Q} = \underbrace{\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right)}_{\text{Term 1}} + \underbrace{\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)}_{\text{Term 2}}
+$$
+
+**1. Analyzing term 1**
+
+Term 1 has the same form as $\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$, which we have just expanded: the derivative of ${}^{A}_{B}R$ multiplying a vector described in $\{B\}$. The difference is that the vector is now ${}^{B}V_{Q}$ instead of ${}^{B}Q$. Since this expansion holds for any vector described in $\{B\}$, we only need to replace ${}^{B}Q$ with ${}^{B}V_{Q}$ and, with it, its derivative ${}^{B}V_{Q}$ with ${}^{B}\dot V_{Q}$:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right) = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}
+$$
+
+**2. Analyzing term 2**
+
+Term 2 is the derivative of a cross product of two quantities that both vary in time. Applying the product rule:
+
+$$
+\frac{d}{dt}\left(u \times v\right) = \frac{du}{dt} \times v + u \times \frac{dv}{dt}
+$$
+
+$$
+\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) = \left(\frac{d}{dt}{}^{A}\Omega_{B}\right) \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Since the derivative of the angular velocity $\frac{d}{dt}{}^{A}\Omega_{B}$ is the angular acceleration ${}^{A}\dot\Omega_{B}$, term 2 becomes:
+
+$$
+{}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Combining the two terms, we get:
+
+$$
+{}^{A}\dot V_{Q} = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + 2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+To compute, in general, the acceleration of a point $Q$ observed from a frame $\{A\}$, we differentiate in time the general velocity equation of a vector ${}^{B}Q$ and get:
+
+$$
+\begin{aligned}
+{}^{A}\dot V_{Q} ={}&
+\underbrace{{}^{A}\dot V_{B\text{ORG}}}_{\text{origin}}
++ \underbrace{{}^{A}_{B}R\,{}^{B}\dot V_{Q}}_{\text{motion in }\{B\}}
++ \underbrace{2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}}_{\text{Coriolis}}\\[4pt]
+&+ \underbrace{{}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q}_{\text{tangential}}
++ \underbrace{{}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)}_{\text{centripetal}}
+\end{aligned}
+$$
+
+When the link is rigid and $\{B\}$ is attached to it, a point $Q$ of the link is fixed in $\{B\}$. This means the vector ${}^{B}Q$ is constant in time, so its velocity (${}^{B}V_{Q}$) and acceleration (${}^{B}\dot V_{Q}$) are zero. The relative-motion and Coriolis terms vanish, and the expression simplifies to:
+
+$$
+{}^{A}\dot V_{Q} = {}^{A}\dot V_{B\text{ORG}} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+{/* TODO(author): the remaining subsections (angular acceleration onward) are drafted in rigid-body-inertia.pt.mdx. */}
 
 ## Visualization
 
