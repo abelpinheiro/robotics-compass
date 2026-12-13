@@ -23,6 +23,82 @@ Em um manipulador robótico de múltiplos elos, cada motor precisa vencer não a
 Para conectar o conceito cinemático discutido anteriormente com as forças e torques dos atuadores, derivamos as equações de velocidade no tempo para obter **acelerações**, e então multiplicamos essas acelerações pelas propriedades inerciais do corpo rígido para obter **forças e momentos**.
 
 ### Aceleração de um ponto
+A equação inicial, conforme vimos na seção de cinemática, é:
+
+$$
+{}^{A}V_{Q} = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Onde:
+
+- ${}^{A}V_{Q}$: velocidade do ponto $Q$ vista do referencial fixo $\{A\}$.
+- ${}^{A}_{B}R\,{}^{B}V_{Q}$: é a velocidade do ponto $Q$ dentro do referencial $\{B\}$ (${}^{B}V_{Q}$), mas rotacionada para as coordenadas de $\{A\}$ através da matriz de rotação ${}^{A}_{B}R$.
+- ${}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q$: é a velocidade tangencial causada pelo giro do próprio referencial $\{B\}$ ($\Omega$ é a velocidade angular de $\{B\}$ em relação a $\{A\}$) multiplicada vetorialmente pela posição do ponto $Q$ vista em $\{A\}$ (${}^{A}Q = {}^{A}_{B}R\,{}^{B}Q$).
+
+![Os referenciais {A} e {B} compartilham a mesma origem; {B} está girado em relação a {A} pela rotação A_B R e gira com velocidade angular A Ômega_B, saindo do plano. Um ponto Q desliza ao longo de um trilho preso a {B}, paralelo a X_B. O vetor de posição A Q = A_B R B Q vai da origem até Q. Em Q, a velocidade de Q dentro de {B}, rotacionada para {A} (A_B R B V_Q), aponta ao longo do trilho; a velocidade tangencial A Ômega_B × A Q é perpendicular a A Q. A soma vetorial das duas, a diagonal do paralelogramo, é a velocidade A V_Q de Q vista de {A}.](/images/dynamics/rigid-body-inertia-velocity.svg)
+
+Como as origens de $\{A\}$ e $\{B\}$ são coincidentes, a posição do ponto $Q$ descrita no referencial $\{A\}$ é simplesmente a posição em $\{B\}$ rotacionada para $\{A\}$:
+
+$$
+{}^{A}Q = {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Por definição física, a velocidade ${}^{A}V_{Q}$ é a derivada da posição ${}^{A}Q$ em relação ao tempo:
+
+$$
+{}^{A}V_{Q} = \frac{d}{dt}\left({}^{A}Q\right) = \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Se substituirmos o lado esquerdo da equação inicial por essa definição, chegamos a:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Agora, queremos a aceleração ${}^{A}\dot V_{Q}$, que é a derivada da velocidade ${}^{A}V_{Q}$ no tempo. Vamos derivar os dois lados da equação inicial em relação a $t$:
+
+$$
+\frac{d}{dt}\left({}^{A}V_{Q}\right) = \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Como a derivada da soma é a soma das derivadas, abrimos em dois blocos:
+
+$$
+{}^{A}\dot V_{Q} = \underbrace{\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right)}_{\text{Termo 1}} + \underbrace{\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)}_{\text{Termo 2}}
+$$
+
+**1. Analisando o termo 1**
+
+O Termo 1 tem a mesma forma de $\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$, que acabamos de expandir: a derivada de ${}^{A}_{B}R$ multiplicando um vetor descrito em $\{B\}$. A diferença é que o vetor agora é ${}^{B}V_{Q}$, e não ${}^{B}Q$. Como essa expansão vale para qualquer vetor descrito em $\{B\}$, basta trocar ${}^{B}Q$ por ${}^{B}V_{Q}$ e, com isso, sua derivada ${}^{B}V_{Q}$ por ${}^{B}\dot V_{Q}$:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right) = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}
+$$
+
+**2. Analisando o termo 2**
+
+No Termo 2, temos a derivada de um produto vetorial entre duas grandezas que variam no tempo. Aplicando a regra do produto:
+
+$$
+\frac{d}{dt}\left(u \times v\right) = \frac{du}{dt} \times v + u \times \frac{dv}{dt}
+$$
+
+$$
+\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) = \left(\frac{d}{dt}{}^{A}\Omega_{B}\right) \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Como a derivada da velocidade angular $\frac{d}{dt}{}^{A}\Omega_{B}$ é a aceleração angular ${}^{A}\dot\Omega_{B}$, o Termo 2 fica:
+
+$$
+{}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Combinando os dois termos, obtemos:
+
+$$
+{}^{A}\dot V_{Q} = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + 2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
 Para calcular de forma genérica a aceleração de um ponto $Q$ observado a partir de um referencial $\{A\}$, derivamos no tempo a equação da velocidade geral de um vetor ${}^{B}Q$ e obtemos:
 
 $$
