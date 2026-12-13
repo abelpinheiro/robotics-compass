@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
+import { toLocale } from "@/lib/i18n/config";
+import { localeAlternates } from "@/lib/i18n/routing";
 import PlaygroundEmbed from "@/components/playground/PlaygroundEmbed";
+import { playgroundStrings } from "@/components/playground/strings";
 
-export const metadata: Metadata = {
-  title: "Playground",
-  description: "A free-roam robot-arm simulator: pose a 6-DOF or SCARA manipulator and watch its forward kinematics, Jacobian manipulability, and singularities in real time.",
-};
+type Params = Promise<{ lang: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const locale = toLocale((await params).lang);
+  return {
+    title: "Playground",
+    description: playgroundStrings[locale].metaDescription,
+    alternates: localeAlternates(locale, "/playground"),
+  };
+}
 
 // A dedicated dark-themed simulator page (Golden rule 2 reserves the dark theme
 // for playground pages). Rendered as a full-screen overlay by the client
