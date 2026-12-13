@@ -3,6 +3,7 @@
 // Redundant arm: J is 6×7, so the Yoshikawa manipulability is w = √det(J·Jᵀ).
 
 import type { SingularityKind } from "./strings";
+import { frameOf, type LinkFrame } from "./frames";
 
 export type Vec3 = [number, number, number];
 export const IIWA_JOINT_NAMES = ["joint_1", "joint_2", "joint_3", "joint_4", "joint_5", "joint_6", "joint_7"];
@@ -74,6 +75,7 @@ export const SINGULAR_FRACTION = 0.05;
 
 export interface IiwaPose {
   origins: Vec3[];
+  frames: LinkFrame[]; // link frames {1..n} after each joint rotation (URDF frames, base coords)
   ee: Vec3;
   w: number;
   wMax: number;
@@ -85,12 +87,14 @@ export function iiwaFK(theta: number[]): IiwaPose {
   let T = I4();
   const origins: Vec3[] = [];
   const zaxes: Vec3[] = [];
+  const frames: LinkFrame[] = [];
   for (let i = 0; i < 7; i++) {
     const j = CHAIN[i];
     const Tpre = mul(T, trans(j.xyz[0], j.xyz[1], j.xyz[2]));
     zaxes.push(rotApply(Tpre, j.axis[0], j.axis[1], j.axis[2]));
     origins.push([Tpre[3], Tpre[7], Tpre[11]]);
     T = mul(Tpre, rotAxis(j.axis, theta[i]));
+    frames.push(frameOf(T));
   }
   const ee: Vec3 = [T[3], T[7], T[11]];
   // 6×7 Jacobian columns
@@ -105,7 +109,7 @@ export function iiwaFK(theta: number[]): IiwaPose {
     for (let r = 0; r < 6; r++)
       for (let c = 0; c < 6; c++) JJt[r][c] += cols[i][r] * cols[i][c];
   const w = Math.sqrt(Math.max(0, detN(JJt)));
-  return { origins, ee, w, wMax: IIWA_WMAX, detJ: w, cols };
+  return { origins, frames, ee, w, wMax: IIWA_WMAX, detJ: w, cols };
 }
 
 // Non-singular "ready" pose (radians).
