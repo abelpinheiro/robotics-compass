@@ -115,7 +115,121 @@ $$
 {}^{A}\dot V_{Q} = {}^{A}\dot V_{B\text{ORG}} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
 $$
 
-{/* TODO(author): the remaining subsections (angular acceleration onward) are drafted in rigid-body-inertia.pt.mdx. */}
+### Angular acceleration
+
+We saw that angular velocities add directly when they are expressed in the same frame: ${}^{A}\Omega_{C} = {}^{A}\Omega_{B} + {}^{A}_{B}R\,{}^{B}\Omega_{C}$. Differentiating this equation in time to get the angular acceleration, we apply the product rule to the second term. Since the rotation matrix ${}^{A}_{B}R$ also varies in time ($\dot R = S({}^{A}\Omega_{B})\,R$), an extra cross-product term appears:
+
+$$
+{}^{A}\dot\Omega_{C} = {}^{A}\dot\Omega_{B} + {}^{A}_{B}R\,{}^{B}\dot\Omega_{C} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}\Omega_{C}
+$$
+
+### Mass and centre of mass
+
+**Mass** ($m$) measures the amount of matter in a body and its resistance to linear acceleration. It should not be confused with **weight** ($W = m\,g$), the gravitational force acting on that mass.
+
+For a continuous body of density $\rho$ and volume $V$, the total mass and the position of its **centre of mass** (${}^{A}P_{C}$) are:
+
+$$
+m = \int_{V} \rho\,dv, \qquad {}^{A}P_{C} = \frac{1}{m}\int_{V} {}^{A}P\,\rho\,dv
+$$
+
+### Moment of inertia about an axis
+
+When a body rotates about a single fixed axis, the **scalar moment of inertia** ($I_{\text{axis}}$) measures how much its mass resists angular acceleration about that specific axis.
+
+$$
+I_{\text{axis}} = \int_{V} r^{2}\,\rho\,dv
+$$
+
+### Inertia tensor
+
+In 3D, a rigid body can rotate about any combination of the $X$, $Y$ and $Z$ axes. Moreover, if the mass is not distributed symmetrically with respect to the $X$ axis, spinning the body about that axis can produce reactive torques about the $Y$ and $Z$ axes. So we replace the scalar with a symmetric $3 \times 3$ matrix called the **inertia tensor** (${}^{A}I$):
+
+$$
+{}^{A}I = \begin{bmatrix}
+I_{xx} & -I_{xy} & -I_{xz} \\
+-I_{xy} & I_{yy} & -I_{yz} \\
+-I_{xz} & -I_{yz} & I_{zz}
+\end{bmatrix}
+= \int_{V} \left( P^{T}P\,\mathbf{1}_3 - P\,P^{T} \right)\rho\,dv
+$$
+
+where $\mathbf{1}_3$ is the $3 \times 3$ identity matrix and $P = [x, y, z]^T$ is the position of each volume element in $\{A\}$. The terms on the main diagonal are the **mass moments of inertia**, which measure the resistance to rotation about each axis:
+
+$$
+I_{xx} = \int_{V} (y^2+z^2)\,\rho\,dv, \qquad
+I_{yy} = \int_{V} (x^2+z^2)\,\rho\,dv, \qquad
+I_{zz} = \int_{V} (x^2+y^2)\,\rho\,dv
+$$
+
+The off-diagonal terms, called **products of inertia**, capture the mass imbalance between pairs of axes:
+
+$$
+I_{xy} = \int_{V} xy\,\rho\,dv, \qquad
+I_{xz} = \int_{V} xz\,\rho\,dv, \qquad
+I_{yz} = \int_{V} yz\,\rho\,dv
+$$
+
+With the tensor ${}^{A}I$ in hand, we can recover the scalar moment of inertia about any axis that passes through the origin of $\{A\}$ with unit direction $\hat n$:
+
+$$
+I_{\text{axis}} = \hat n^{T}\,{}^{A}I\,\hat n
+$$
+
+### Parallel-axis theorem
+
+Instead of evaluating the integrals above for every joint of the robot over and over, we can simplify the work by using the inertia tensor in a frame $\{C\}$ at the link's **centre of mass** (${}^{C}I$) and carrying it to a frame $\{A\}$ at the joint, which has the same orientation as $\{C\}$ but is displaced by a vector $P_C = [x_c, y_c, z_c]^T$. The **parallel-axis theorem** performs this translation:
+
+$$
+{}^{A}I = {}^{C}I + m\left( P_C^{T}P_C\,\mathbf{1}_3 - P_C\,P_C^{T} \right),
+\qquad
+{}^{A}I_{zz} = {}^{C}I_{zz} + m\,(x_c^2 + y_c^2)
+$$
+
+![A link of mass m hinged at a joint. Frame {A} sits on the joint axis and frame {C} at the link's centre of mass; both have the same orientation, so X_A is parallel to X_C, Y_A to Y_C, and the Z axes, out of the page, are parallel. The vector P_C goes from {A} to {C}; its components x_c along X and y_c along Y form a right triangle, and its z_c component lies along the viewing direction. On the right: A I = C I + m (P_C^T P_C 1_3 − P_C P_C^T), and its zz entry A I_zz = C I_zz + m (x_c² + y_c²), where x_c² + y_c² is the squared distance between the two Z axes.](/images/dynamics/rigid-body-inertia-parallel-axis.svg)
+
+### Change of orientation and principal axes
+
+Suppose we know the tensor ${}^{B}I$ in a frame $\{B\}$ attached to the body and want to describe the same tensor in a frame $\{A\}$ that has the **same origin** but is **rotated** with respect to $\{B\}$ by the rotation matrix ${}^{A}_{B}R$. Unlike an ordinary vector, it is not enough to multiply the tensor once by the rotation matrix.
+
+This is because the inertia tensor is not a vector but a linear operator: it takes one vector, the angular velocity $\omega$, and returns another, the angular momentum $L = I\,\omega$. To apply this operator to a vector written in $\{A\}$, we take three steps:
+
+1. Bring the vector from $\{A\}$ to $\{B\}$ by multiplying by ${}^{A}_{B}R^{T}$ (for rotation matrices, the transpose is the inverse: $R^{T} = R^{-1}$).
+2. Apply the tensor known in $\{B\}$, ${}^{B}I$.
+3. Take the result back to $\{A\}$ by multiplying on the left by ${}^{A}_{B}R$.
+
+Putting the three steps into a single matrix:
+
+$$
+{}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T}
+$$
+
+We reach the same result by recalling that the rotational kinetic energy does not depend on the frame in which it is computed. With ${}^{B}\omega = {}^{A}_{B}R^{T}\,{}^{A}\omega$:
+
+$$
+\tfrac12\,{}^{A}\omega^{T}\,{}^{A}I\,{}^{A}\omega
+= \tfrac12\,{}^{B}\omega^{T}\,{}^{B}I\,{}^{B}\omega
+= \tfrac12\,{}^{A}\omega^{T}\left({}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T}\right){}^{A}\omega
+$$
+
+An operation of the form $R\,M\,R^{T}$ is called a **congruence transformation**. Since $R$ is orthogonal, it is also a similarity transformation and therefore preserves the eigenvalues and the trace of the tensor: the sum $I_{xx} + I_{yy} + I_{zz}$ is the same in every orientation.
+
+Since ${}^{A}I$ is real and symmetric (${}^{A}I = {}^{A}I^{T}$), the **spectral theorem** of linear algebra guarantees two things:
+
+1. All its eigenvalues are real (and, for an inertia tensor, positive).
+2. There is an orthonormal basis of eigenvectors.
+
+In practice, this means there is always a special orientation of the coordinate axes, given by the eigenvectors, in which all the products of inertia vanish and the tensor becomes diagonal:
+
+$$
+{}^{A}I = R\,\operatorname{diag}(I_1, I_2, I_3)\,R^{T}
+$$
+
+- **Principal axes of inertia:** the directions of the tensor's eigenvectors. When computed at the centre of mass (from ${}^{C}I$), they are the axes about which the body spins in balance: the angular momentum stays parallel to the angular velocity, and the rotation produces no torque about the other two axes.
+- **Principal moments of inertia** ($I_1, I_2, I_3$): the eigenvalues that go with those axes. At the centre of mass, the largest and the smallest of them are the largest and the smallest moment of inertia among all axes through that point.
+- **The matrix $R$:** the rotation matrix whose columns are the three unit eigenvectors. It rebuilds the tensor in any orientation from its diagonal form $\operatorname{diag}(I_1, I_2, I_3)$.
+
+For symmetric bodies, the principal axes are often obvious: for a uniform box, the tensor in $\{C\}$ with axes along its edges is already diagonal. They may also not be unique: for a uniform sphere, any three orthogonal axes through the centre form a set of principal axes.
 
 ## Visualization
 
@@ -137,4 +251,5 @@ $$
 
 ## Further reading
 
-{/* TODO(author): add references and further reading. */}
+1. Craig, ch. 6, sections 6.2, 6.3
+2. Lynch & Park, *Modern Robotics* (May 2017 preprint), section 8.2, pp. 283–287: change of orientation of the tensor, eq. (8.26); principal axes; Steiner's theorem, eqs. (8.27)–(8.28).
