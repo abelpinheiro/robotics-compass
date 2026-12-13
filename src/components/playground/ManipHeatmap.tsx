@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { playgroundStrings } from "./strings";
 
 interface Pose {
   w: number;
@@ -85,28 +87,26 @@ export function ManipHeatmap({
     ctx.stroke();
   }, [fk, theta, a, b]);
 
+  const h = playgroundStrings[useLocale().locale].heatmap;
   const sel = "rounded border border-border bg-surface px-1 py-0.5 text-xs text-foreground";
   return (
     <div className="space-y-1.5">
       <div className="flex items-center gap-2 text-xs text-muted">
-        <span>w over</span>
-        <select className={sel} value={a} onChange={(e) => setJa(Number(e.target.value))} aria-label="heatmap x joint">
+        <span>{h.over}</span>
+        <select className={sel} value={a} onChange={(e) => setJa(Number(e.target.value))} aria-label={h.xJoint}>
           {Array.from({ length: jointCount }, (_, i) => (
             <option key={i} value={i}>θ{SUB[i]}</option>
           ))}
         </select>
         <span>×</span>
-        <select className={sel} value={b} onChange={(e) => setJb(Number(e.target.value))} aria-label="heatmap y joint">
+        <select className={sel} value={b} onChange={(e) => setJb(Number(e.target.value))} aria-label={h.yJoint}>
           {Array.from({ length: jointCount }, (_, i) => (
             <option key={i} value={i}>θ{SUB[i]}</option>
           ))}
         </select>
       </div>
       <canvas ref={ref} style={{ width: size, height: size }} className="max-w-full rounded-md border border-border" aria-hidden="true" />
-      <p className="text-[11px] text-faint">
-        Bright = dexterous; dark curves are singularities (w → 0). Others held at the current pose;
-        ⌖ marks it. Axes: θ{SUB[a]} (x) × θ{SUB[b]} (y), −180°…180°.
-      </p>
+      <p className="text-[11px] text-faint">{h.caption(`θ${SUB[a]}`, `θ${SUB[b]}`)}</p>
     </div>
   );
 }

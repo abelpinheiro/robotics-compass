@@ -2,6 +2,8 @@
 // the SAME joint chain as public/models/kuka_iiwa/iiwa.urdf (kroshu, Apache-2.0).
 // Redundant arm: J is 6×7, so the Yoshikawa manipulability is w = √det(J·Jᵀ).
 
+import type { SingularityKind } from "./strings";
+
 export type Vec3 = [number, number, number];
 export const IIWA_JOINT_NAMES = ["joint_1", "joint_2", "joint_3", "joint_4", "joint_5", "joint_6", "joint_7"];
 
@@ -111,14 +113,14 @@ export const IIWA_HOME = [0, 0.5, 0, -1.2, 0, 1.0, 0];
 
 // A redundant (7-DOF) arm keeps task rank 6 through many wrist alignments, so its
 // true task-space singularities (w = 0) are the boundary (stretched) and elbow.
-export const IIWA_SINGULARITIES: { key: string; label: string; theta: number[] }[] = [
-  { key: "stretched", label: "Stretched (boundary)", theta: [0, 0, 0, 0, 0, 0, 0] }, // arm straight up
-  { key: "elbow", label: "Elbow singularity", theta: [0, 0.6, 0, 0, 0, 1.0, 0] }, // joint_4 = 0
+export const IIWA_SINGULARITIES: { key: SingularityKind; theta: number[] }[] = [
+  { key: "stretched", theta: [0, 0, 0, 0, 0, 0, 0] }, // arm straight up
+  { key: "elbow", theta: [0, 0.6, 0, 0, 0, 1.0, 0] }, // joint_4 = 0
 ];
 
-export function iiwaSingularity(theta: number[]): string | null {
+export function iiwaSingularity(theta: number[]): SingularityKind | null {
   const p = iiwaFK(theta);
   if (p.w / p.wMax >= SINGULAR_FRACTION) return null;
-  if (Math.abs(Math.sin(theta[3])) < 0.08) return "elbow singularity";
-  return "boundary singularity";
+  if (Math.abs(Math.sin(theta[3])) < 0.08) return "elbow";
+  return "boundary";
 }

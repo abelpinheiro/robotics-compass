@@ -5,6 +5,7 @@ import { Viz2D } from "@/components/viz/Viz2D";
 import { Viz3D } from "@/components/viz/Viz3D";
 import { VizFrame } from "@/components/viz/VizFrame";
 import SingularitiesScene, { SINGULAR_FRACTION } from "./SingularitiesScene";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
 import {
   SCARA,
   scaraFK,
@@ -227,6 +228,7 @@ const presetBtn =
 
 // ------------------------------ main viz ------------------------------
 export default function SingularitiesViz() {
+  const { locale } = useLocale();
   const [robot, setRobot] = useState<RobotKind>("scara");
   const [mode, setMode] = useState<"2d" | "3d">("2d");
   const [scara, setScara] = useState<ScaraState>(SCARA_INIT);
@@ -352,7 +354,7 @@ export default function SingularitiesViz() {
         </Viz2D>
       ) : (
         <Viz3D aspectRatio={16 / 10}>
-          <SingularitiesScene robot={robot} scara={scara} sixdof={sixdof} />
+          <SingularitiesScene robot={robot} scara={scara} sixdof={sixdof} locale={locale} />
         </Viz3D>
       )}
 

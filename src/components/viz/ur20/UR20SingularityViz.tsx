@@ -13,6 +13,8 @@ import {
 } from "@/components/playground/ur20Math";
 import { ellipsoidFromCols } from "@/components/playground/manipEllipsoid";
 import { ManipHeatmap } from "@/components/playground/ManipHeatmap";
+import { playgroundStrings } from "@/components/playground/strings";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { UR20_CONFIG } from "./config";
 
 const deg = (r: number) => Math.round((r * 180) / Math.PI);
@@ -49,20 +51,21 @@ const btn =
   "rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-foreground hover:bg-surface-2";
 
 export default function UR20SingularityViz() {
+  const ps = playgroundStrings[useLocale().locale];
   const [theta, setTheta] = useState<number[]>(UR20_HOME);
   const setJoint = (i: number, v: number) => setTheta((t) => t.map((x, k) => (k === i ? v : x)));
 
   const pose = ur20FK(theta);
   const ellipsoid = ellipsoidFromCols(pose.cols, pose.ee);
-  const singularLabel = ur20Singularity(theta);
-  const isSingular = singularLabel !== null;
+  const singularKind = ur20Singularity(theta);
+  const isSingular = singularKind !== null;
   const wFrac = Math.max(0, Math.min(1, Math.sqrt(pose.w / UR20_WMAX)));
 
   const description =
     `The UR20 posed at θ₁…θ₆ = ${theta.map(deg).join("°, ")}°, with the Yoshikawa manipulability ` +
     `index w = |det J| = ${fmt3(pose.w)} and det J = ${fmt3(pose.detJ)}. ` +
     (isSingular
-      ? `This configuration is singular (${singularLabel}): the Jacobian has lost rank, so the tool ` +
+      ? `This configuration is singular (${playgroundStrings.en.alerts[singularKind]}): the Jacobian has lost rank, so the tool ` +
         `cannot move or reorient in at least one direction. At the elbow and shoulder families the ` +
         `linear velocity ellipsoid also flattens to a disc or line; the wrist family is an orientation ` +
         `loss, so w → 0 while the linear ellipsoid can still look full.`
@@ -81,7 +84,7 @@ export default function UR20SingularityViz() {
           <div className="flex flex-wrap gap-2">
             {UR20_SINGULARITIES.map((s) => (
               <button key={s.key} type="button" className={btn} onClick={() => setTheta(s.theta)}>
-                {s.label}
+                {ps.presets[s.key]}
               </button>
             ))}
             <button type="button" className={btn} onClick={() => setTheta(UR20_HOME)}>
@@ -112,7 +115,7 @@ export default function UR20SingularityViz() {
           <span className="w-16 text-right font-mono text-sm tabular-nums">{fmt3(pose.w)}</span>
           {isSingular && (
             <span className="rounded-md px-2 py-0.5 text-xs font-bold text-white" style={{ background: "var(--danger)" }}>
-              ⚠ {singularLabel}
+              ⚠ {ps.alerts[singularKind]}
             </span>
           )}
         </div>

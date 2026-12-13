@@ -3,6 +3,8 @@
 // Apache-2.0), so the readouts match the displayed mesh exactly. Each joint is a
 // pure translation Trans(xyz) followed by a rotation about its own axis. Metres.
 
+import type { SingularityKind } from "./strings";
+
 export type Vec3 = [number, number, number];
 export const KUKA_JOINT_NAMES = ["joint_1", "joint_2", "joint_3", "joint_4", "joint_5", "joint_6"];
 
@@ -106,16 +108,16 @@ export function kukaFK(theta: number[]): KukaPose {
 // Non-singular "ready" pose (radians).
 export const KUKA_HOME = [0, -1.4, 1.4, 0, 1.0, 0];
 
-export const KUKA_SINGULARITIES: { key: string; label: string; theta: number[] }[] = [
-  { key: "wrist", label: "Wrist singularity", theta: [0, -1.4, 1.4, 0, 0, 0] }, // A5 = 0
-  { key: "elbow", label: "Elbow singularity", theta: [0, -1.5707963, 0, 0, 1.0, 0] }, // A3 = 0, arm straight
-  { key: "shoulder", label: "Shoulder singularity", theta: [0, -2.906, 2.845, 0, 1.0, 0] }, // wrist centre on z0
+export const KUKA_SINGULARITIES: { key: SingularityKind; theta: number[] }[] = [
+  { key: "wrist", theta: [0, -1.4, 1.4, 0, 0, 0] }, // A5 = 0
+  { key: "elbow", theta: [0, -1.5707963, 0, 0, 1.0, 0] }, // A3 = 0, arm straight
+  { key: "shoulder", theta: [0, -2.906, 2.845, 0, 1.0, 0] }, // wrist centre on z0
 ];
 
-export function kukaSingularity(theta: number[]): string | null {
+export function kukaSingularity(theta: number[]): SingularityKind | null {
   const p = kukaFK(theta);
   if (p.w / p.wMax >= SINGULAR_FRACTION) return null;
-  if (Math.abs(Math.sin(theta[4])) < 0.08) return "wrist singularity";
-  if (Math.abs(Math.sin(theta[2])) < 0.08) return "elbow singularity";
-  return "shoulder/boundary singularity";
+  if (Math.abs(Math.sin(theta[4])) < 0.08) return "wrist";
+  if (Math.abs(Math.sin(theta[2])) < 0.08) return "elbow";
+  return "shoulder";
 }
