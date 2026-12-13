@@ -23,6 +23,82 @@ Em um manipulador robótico de múltiplos elos, cada motor precisa vencer não a
 Para conectar o conceito cinemático discutido anteriormente com as forças e torques dos atuadores, derivamos as equações de velocidade no tempo para obter **acelerações**, e então multiplicamos essas acelerações pelas propriedades inerciais do corpo rígido para obter **forças e momentos**.
 
 ### Aceleração de um ponto
+A equação inicial, conforme vimos na seção de cinemática, é:
+
+$$
+{}^{A}V_{Q} = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Onde:
+
+- ${}^{A}V_{Q}$: velocidade do ponto $Q$ vista do referencial fixo $\{A\}$.
+- ${}^{A}_{B}R\,{}^{B}V_{Q}$: é a velocidade do ponto $Q$ dentro do referencial $\{B\}$ (${}^{B}V_{Q}$), mas rotacionada para as coordenadas de $\{A\}$ através da matriz de rotação ${}^{A}_{B}R$.
+- ${}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q$: é a velocidade tangencial causada pelo giro do próprio referencial $\{B\}$ ($\Omega$ é a velocidade angular de $\{B\}$ em relação a $\{A\}$) multiplicada vetorialmente pela posição do ponto $Q$ vista em $\{A\}$ (${}^{A}Q = {}^{A}_{B}R\,{}^{B}Q$).
+
+![Os referenciais {A} e {B} compartilham a mesma origem; {B} está girado em relação a {A} pela rotação A_B R e gira com velocidade angular A Ômega_B, saindo do plano. Um ponto Q desliza ao longo de um trilho preso a {B}, paralelo a X_B. O vetor de posição A Q = A_B R B Q vai da origem até Q. Em Q, a velocidade de Q dentro de {B}, rotacionada para {A} (A_B R B V_Q), aponta ao longo do trilho; a velocidade tangencial A Ômega_B × A Q é perpendicular a A Q. A soma vetorial das duas, a diagonal do paralelogramo, é a velocidade A V_Q de Q vista de {A}.](/images/dynamics/rigid-body-inertia-velocity.svg)
+
+Como as origens de $\{A\}$ e $\{B\}$ são coincidentes, a posição do ponto $Q$ descrita no referencial $\{A\}$ é simplesmente a posição em $\{B\}$ rotacionada para $\{A\}$:
+
+$$
+{}^{A}Q = {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Por definição física, a velocidade ${}^{A}V_{Q}$ é a derivada da posição ${}^{A}Q$ em relação ao tempo:
+
+$$
+{}^{A}V_{Q} = \frac{d}{dt}\left({}^{A}Q\right) = \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Se substituirmos o lado esquerdo da equação inicial por essa definição, chegamos a:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+$$
+
+Agora, queremos a aceleração ${}^{A}\dot V_{Q}$, que é a derivada da velocidade ${}^{A}V_{Q}$ no tempo. Vamos derivar os dois lados da equação inicial em relação a $t$:
+
+$$
+\frac{d}{dt}\left({}^{A}V_{Q}\right) = \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Como a derivada da soma é a soma das derivadas, abrimos em dois blocos:
+
+$$
+{}^{A}\dot V_{Q} = \underbrace{\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right)}_{\text{Termo 1}} + \underbrace{\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)}_{\text{Termo 2}}
+$$
+
+**1. Analisando o termo 1**
+
+O Termo 1 tem a mesma forma de $\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$, que acabamos de expandir: a derivada de ${}^{A}_{B}R$ multiplicando um vetor descrito em $\{B\}$. A diferença é que o vetor agora é ${}^{B}V_{Q}$, e não ${}^{B}Q$. Como essa expansão vale para qualquer vetor descrito em $\{B\}$, basta trocar ${}^{B}Q$ por ${}^{B}V_{Q}$ e, com isso, sua derivada ${}^{B}V_{Q}$ por ${}^{B}\dot V_{Q}$:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right) = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}
+$$
+
+**2. Analisando o termo 2**
+
+No Termo 2, temos a derivada de um produto vetorial entre duas grandezas que variam no tempo. Aplicando a regra do produto:
+
+$$
+\frac{d}{dt}\left(u \times v\right) = \frac{du}{dt} \times v + u \times \frac{dv}{dt}
+$$
+
+$$
+\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) = \left(\frac{d}{dt}{}^{A}\Omega_{B}\right) \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Como a derivada da velocidade angular $\frac{d}{dt}{}^{A}\Omega_{B}$ é a aceleração angular ${}^{A}\dot\Omega_{B}$, o Termo 2 fica:
+
+$$
+{}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
+Combinando os dois termos, obtemos:
+
+$$
+{}^{A}\dot V_{Q} = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + 2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+$$
+
 Para calcular de forma genérica a aceleração de um ponto $Q$ observado a partir de um referencial $\{A\}$, derivamos no tempo a equação da velocidade geral de um vetor ${}^{B}Q$ e obtemos:
 
 $$
@@ -114,15 +190,50 @@ $$
 {}^{A}I_{zz} = {}^{C}I_{zz} + m\,(x_c^2 + y_c^2)
 $$
 
+![Um elo de massa m preso a uma junta. O referencial {A} fica no eixo da junta e o referencial {C} no centro de massa do elo; os dois têm a mesma orientação, então X_A é paralelo a X_C, Y_A a Y_C, e os eixos Z, saindo do plano, são paralelos. O vetor P_C vai de {A} até {C}; suas componentes x_c ao longo de X e y_c ao longo de Y formam um triângulo retângulo, e a componente z_c fica na direção do olhar. À direita: A I = C I + m (P_C^T P_C 1_3 − P_C P_C^T), e o termo zz, A I_zz = C I_zz + m (x_c² + y_c²), em que x_c² + y_c² é o quadrado da distância entre os dois eixos Z.](/images/dynamics/rigid-body-inertia-parallel-axis.svg)
+
 ### Mudança de orientação e eixos principais
 
-Quando dois referenciais $\{A\}$ e $\{B\}$ compartilham a mesma origem, mas têm orientações diferentes, relacionadas pela matriz ${}^{A}_{B}R$, transformamos o tensor por congruência. Além disso, como ${}^{A}I$ é real e simétrico, sempre existe uma orientação em que os produtos de inércia se anulam e o tensor se torna diagonal. As direções desses eixos, os autovetores de ${}^{A}I$, são os **eixos principais de inércia (principal axes)**, e os autovalores $I_{1}, I_{2}, I_{3}$ são os momentos principais:
+Suponha que conhecemos o tensor ${}^{B}I$ em um referencial $\{B\}$ preso ao corpo e queremos descrever o mesmo tensor em um referencial $\{A\}$ que tem a **mesma origem**, mas está **girado** em relação a $\{B\}$ pela matriz de rotação ${}^{A}_{B}R$. Diferente de um vetor comum, não basta multiplicar o tensor uma única vez pela matriz de rotação.
+
+Isso acontece porque o tensor de inércia não é um vetor, e sim um operador linear: ele recebe um vetor, a velocidade angular $\omega$, e devolve outro, o momento angular $L = I\,\omega$. Para aplicar esse operador a um vetor escrito em $\{A\}$, fazemos três passos:
+
+1. Levamos o vetor de $\{A\}$ para $\{B\}$, multiplicando por ${}^{A}_{B}R^{T}$ (para matrizes de rotação, a transposta é a inversa: $R^{T} = R^{-1}$).
+2. Aplicamos o tensor conhecido em $\{B\}$, ${}^{B}I$.
+3. Levamos o resultado de volta para $\{A\}$, multiplicando à esquerda por ${}^{A}_{B}R$.
+
+Juntando os três passos em uma única matriz:
 
 $$
-{}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T},
-\qquad
+{}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T}
+$$
+
+Chegamos ao mesmo resultado lembrando que a energia cinética de rotação não depende do referencial em que é calculada. Com ${}^{B}\omega = {}^{A}_{B}R^{T}\,{}^{A}\omega$:
+
+$$
+\tfrac12\,{}^{A}\omega^{T}\,{}^{A}I\,{}^{A}\omega
+= \tfrac12\,{}^{B}\omega^{T}\,{}^{B}I\,{}^{B}\omega
+= \tfrac12\,{}^{A}\omega^{T}\left({}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T}\right){}^{A}\omega
+$$
+
+Uma operação da forma $R\,M\,R^{T}$ é chamada de **transformação por congruência**. Como $R$ é ortogonal, ela também é uma transformação de similaridade e, por isso, preserva os autovalores e o traço do tensor: a soma $I_{xx} + I_{yy} + I_{zz}$ é a mesma em qualquer orientação.
+
+Como ${}^{A}I$ é real e simétrico (${}^{A}I = {}^{A}I^{T}$), o **teorema espectral** da álgebra linear garante duas coisas:
+
+1. Todos os seus autovalores são reais (e, para um tensor de inércia, positivos).
+2. Existe uma base ortonormal formada por autovetores.
+
+Na prática, isso significa que sempre existe uma orientação especial para os eixos coordenados, definida pelos autovetores, em que todos os produtos de inércia se anulam e o tensor se torna diagonal:
+
+$$
 {}^{A}I = R\,\operatorname{diag}(I_1, I_2, I_3)\,R^{T}
 $$
+
+- **Eixos principais de inércia:** são as direções dos autovetores do tensor. Quando calculados no centro de massa (a partir de ${}^{C}I$), são os eixos em torno dos quais o corpo gira balanceado: o momento angular fica paralelo à velocidade angular, e o giro não gera torques nos outros dois eixos.
+- **Momentos principais de inércia** ($I_1, I_2, I_3$): são os autovalores correspondentes a esses eixos. No centro de massa, o maior e o menor deles são o maior e o menor momento de inércia entre todos os eixos que passam por ali.
+- **A matriz $R$:** é a matriz de rotação cujas colunas são os três autovetores unitários. Ela reconstrói o tensor em uma orientação qualquer a partir da sua forma diagonal $\operatorname{diag}(I_1, I_2, I_3)$.
+
+Em corpos com simetria, os eixos principais costumam ser evidentes, como na caixa do exemplo 2, cujo tensor em $\{C\}$ já é diagonal. Eles também podem não ser únicos: em uma esfera uniforme, qualquer trio de eixos ortogonais que passe pelo centro é um conjunto de eixos principais.
 
 ### Equações de Newton e de Euler
 Com a cinemática de aceleração e as propriedades inerciais definidas, escrevemos as duas leis fundamentais que governam o movimento de um elo rígido. A **equação de Newton** relaciona a força resultante $F$ aplicada ao corpo com a aceleração linear de seu centro de massa ($\dot v_C$), enquanto a **equação de Euler** relaciona o momento resultante $N$ em torno do centro de massa com a velocidade e aceleração angulares:
@@ -187,3 +298,4 @@ $$
 
 ## Leituras adicionais
 1. Craig, cap. 6, seção 6.2, 6.3
+2. Lynch & Park, *Modern Robotics* (preprint de maio de 2017), seção 8.2, p. 283–287: mudança de orientação do tensor, eq. (8.26); eixos principais; teorema de Steiner, eqs. (8.27)–(8.28).
