@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n/config";
 // (Record<Locale, …> makes a missing translation a type error).
 
 /** The singularity families the playground names, for presets and the alert badge. */
-export type SingularityKind = "wrist" | "elbow" | "shoulder" | "stretched" | "boundary" | "outerBoundary" | "innerBoundary";
+export type SingularityKind = "wrist" | "elbow" | "shoulder" | "stretched" | "boundary" | "outerBoundary" | "innerBoundary" | "rankLoss";
 
 export interface PlaygroundStrings {
   /** page metadata */
@@ -41,10 +41,33 @@ export interface PlaygroundStrings {
   forwardKinematics: string;
   theory: string;
   eePosition: string;
-  fullTransform: (n: number) => string;
-  transformAria: (n: number) => string;
+  /** the base-to-frame transform toggle; `target` names the frame ("6", "T") */
+  fullTransform: (target: string) => string;
+  transformAria: (target: string) => string;
   framesNote: (n: number) => string;
   scaraFramesNote: string;
+  customRobot: string;
+  customFooter: (n: number) => string;
+  customFramesNote: (n: number) => string;
+  /** which Jacobian w is taken over for the custom robot */
+  measure: { linear: string; full: string };
+  dh: {
+    title: string;
+    convention: string;
+    formula: string;
+    caption: string;
+    type: string;
+    revolute: string;
+    prismatic: string;
+    actions: string;
+    toolShort: string;
+    field: (name: string, row: string) => string;
+    remove: (i: number) => string;
+    legend: string;
+    add: string;
+    restore: string;
+    max: (n: number) => string;
+  };
   /** text alternative of the 3D scene */
   sceneAlt: (a: { robot: string; joints: string; ee: string; w: string; singular: string | null; layers: string }) => string;
   plot: {
@@ -88,6 +111,7 @@ export const playgroundStrings: Record<Locale, PlaygroundStrings> = {
       boundary: "Boundary singularity",
       outerBoundary: "θ₂ = 0",
       innerBoundary: "θ₂ = π",
+      rankLoss: "Rank loss",
     },
     alerts: {
       wrist: "wrist singularity",
@@ -97,6 +121,7 @@ export const playgroundStrings: Record<Locale, PlaygroundStrings> = {
       boundary: "boundary singularity",
       outerBoundary: "outer boundary (θ₂ = 0)",
       innerBoundary: "inner boundary (θ₂ = π)",
+      rankLoss: "rank loss (w ≈ 0)",
     },
     footers: {
       ur20: "Universal Robots UR20 · official mesh",
@@ -119,10 +144,34 @@ export const playgroundStrings: Record<Locale, PlaygroundStrings> = {
     forwardKinematics: "Forward kinematics",
     theory: "See the theory",
     eePosition: "End-effector position",
-    fullTransform: (n) => `Full transform ⁰T${sub(n)}`,
-    transformAria: (n) => `Homogeneous transform from the base to frame ${n}`,
+    fullTransform: (target) => `Full transform {0} → {${target}}`,
+    transformAria: (target) => `Homogeneous transform from the base frame {0} to frame {${target}}`,
     framesNote: (n) => `Frames {1}…{${n}} are the URDF link frames (x, y, z), not Craig's DH frames.`,
     scaraFramesNote: "The SCARA scene does not draw frames yet.",
+    customRobot: "My robot (DH)",
+    customFooter: (n) => `My robot · ${n} ${n === 1 ? "joint" : "joints"} · modified DH (Craig)`,
+    customFramesNote: (n) => `Frames {1}…{${n}} and the tool frame {T} are the modified DH (Craig) frames of the table.`,
+    measure: {
+      linear: "With fewer than six joints, w is taken over the linear Jacobian Jᵥ (3×n).",
+      full: "With six joints or more, w is taken over the full Jacobian J (6×n).",
+    },
+    dh: {
+      title: "DH table",
+      convention: "Modified DH (Craig)",
+      formula: "ⁱ⁻¹ᵢT = Rotₓ(αᵢ₋₁)·Transₓ(aᵢ₋₁)·Rot_z(θᵢ)·Trans_z(dᵢ)",
+      caption: "Modified DH table of the robot, one row per joint plus the tool row T",
+      type: "Type",
+      revolute: "Revolute",
+      prismatic: "Prismatic",
+      actions: "Actions",
+      toolShort: "tool",
+      field: (name, row) => `${name}, row ${row}`,
+      remove: (i) => `Remove joint ${i}`,
+      legend: "* the joint variable, moved in the Joints card. R = revolute, P = prismatic.",
+      add: "+ Add joint",
+      restore: "Restore example",
+      max: (n) => `up to ${n} joints`,
+    },
     sceneAlt: ({ robot, joints, ee, w, singular, layers }) =>
       `3D view of the ${robot}. Joints: ${joints}. End effector at ${ee}. Manipulability w = ${w}.` +
       (singular ? ` Singular pose: ${singular}.` : "") +
@@ -136,7 +185,7 @@ export const playgroundStrings: Record<Locale, PlaygroundStrings> = {
       pause: "Pause",
       resume: "Resume",
       jointsTrack: "Joints (°)",
-      prismaticTrack: "d₃",
+      prismaticTrack: "Prismatic (m)",
       manipulabilityTrack: "w",
       seconds: (n) => `${String(n).replace("-", "−")} s`,
       summary: (channels) => `Recorded over the last 10 s. ${channels}`,
@@ -166,6 +215,7 @@ export const playgroundStrings: Record<Locale, PlaygroundStrings> = {
       boundary: "Singularidade de fronteira",
       outerBoundary: "θ₂ = 0",
       innerBoundary: "θ₂ = π",
+      rankLoss: "Perda de posto",
     },
     alerts: {
       wrist: "singularidade do punho",
@@ -175,6 +225,7 @@ export const playgroundStrings: Record<Locale, PlaygroundStrings> = {
       boundary: "singularidade de fronteira",
       outerBoundary: "fronteira externa (θ₂ = 0)",
       innerBoundary: "fronteira interna (θ₂ = π)",
+      rankLoss: "perda de posto (rank loss, w ≈ 0)",
     },
     footers: {
       ur20: "Universal Robots UR20 · malha oficial",
@@ -197,10 +248,34 @@ export const playgroundStrings: Record<Locale, PlaygroundStrings> = {
     forwardKinematics: "Cinemática direta (forward kinematics)",
     theory: "Ver a teoria",
     eePosition: "Posição do efetuador (end effector)",
-    fullTransform: (n) => `Transformação completa ⁰T${sub(n)}`,
-    transformAria: (n) => `Transformação homogênea da base ao frame ${n}`,
+    fullTransform: (target) => `Transformação completa {0} → {${target}}`,
+    transformAria: (target) => `Transformação homogênea do frame da base {0} ao frame {${target}}`,
     framesNote: (n) => `Os frames {1}…{${n}} são os frames dos elos do URDF (x, y, z), não os frames DH de Craig.`,
     scaraFramesNote: "A cena do SCARA ainda não desenha frames.",
+    customRobot: "Meu robô (DH)",
+    customFooter: (n) => `Meu robô · ${n} ${n === 1 ? "junta" : "juntas"} · DH modificada (Craig)`,
+    customFramesNote: (n) => `Os frames {1}…{${n}} e o frame da ferramenta {T} são os frames DH modificados (Craig) da tabela.`,
+    measure: {
+      linear: "Com menos de seis juntas, w é calculado sobre o Jacobiano linear Jᵥ (3×n).",
+      full: "Com seis juntas ou mais, w é calculado sobre o Jacobiano completo J (6×n).",
+    },
+    dh: {
+      title: "Tabela DH",
+      convention: "DH modificada (Craig)",
+      formula: "ⁱ⁻¹ᵢT = Rotₓ(αᵢ₋₁)·Transₓ(aᵢ₋₁)·Rot_z(θᵢ)·Trans_z(dᵢ)",
+      caption: "Tabela DH modificada do robô, uma linha por junta mais a linha T da ferramenta",
+      type: "Tipo",
+      revolute: "Rotativa (revolute)",
+      prismatic: "Prismática (prismatic)",
+      actions: "Ações",
+      toolShort: "ferr.",
+      field: (name, row) => `${name}, linha ${row}`,
+      remove: (i) => `Remover junta ${i}`,
+      legend: "* variável da junta, movida no card Juntas. R = rotativa (revolute), P = prismática (prismatic).",
+      add: "+ Adicionar junta",
+      restore: "Restaurar exemplo",
+      max: (n) => `até ${n} juntas`,
+    },
     sceneAlt: ({ robot, joints, ee, w, singular, layers }) =>
       `Vista 3D do ${robot}. Juntas: ${joints}. Efetuador (end effector) em ${ee}. Manipulabilidade (manipulability) w = ${w}.` +
       (singular ? ` Pose singular: ${singular}.` : "") +
@@ -214,7 +289,7 @@ export const playgroundStrings: Record<Locale, PlaygroundStrings> = {
       pause: "Pausar",
       resume: "Retomar",
       jointsTrack: "Juntas (°)",
-      prismaticTrack: "d₃",
+      prismaticTrack: "Prismáticas (m)",
       manipulabilityTrack: "w",
       seconds: (n) => `${String(n).replace("-", "−")} s`,
       summary: (channels) => `Registro dos últimos 10 s. ${channels}`,

@@ -125,7 +125,7 @@ export function TimePlot({
             {s.acceleration}
           </button>
         </div>
-        <span className="text-xs text-faint">{s.derivativesHint}</span>
+        <span className="text-xs text-muted">{s.derivativesHint}</span>
         <button
           type="button"
           aria-pressed={paused}
@@ -144,7 +144,7 @@ export function TimePlot({
           const zeroY = range[0] < 0 && range[1] > 0 ? t.height * (range[1] / (range[1] - range[0])) : null;
           return (
             <div key={t.id} className="flex gap-2">
-              <div className="flex w-20 shrink-0 flex-col justify-between font-mono text-[11px] tabular-nums text-faint">
+              <div className="flex w-20 shrink-0 flex-col justify-between font-mono text-[11px] tabular-nums text-muted">
                 <span>{t.format(range[1])}</span>
                 <span className="text-xs font-sans font-medium text-muted">{t.label}</span>
                 <span>{t.format(range[0])}</span>
@@ -190,7 +190,7 @@ export function TimePlot({
             </div>
           );
         })}
-        <div className="ml-[5.5rem] flex justify-between font-mono text-[11px] text-faint">
+        <div className="ml-[5.5rem] flex justify-between font-mono text-[11px] text-muted">
           <span>{s.seconds(-WINDOW_S)}</span>
           <span>{s.seconds(0)}</span>
         </div>

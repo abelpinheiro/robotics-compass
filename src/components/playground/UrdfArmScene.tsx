@@ -2,13 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Html, OrbitControls } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import URDFLoader, { type URDFRobot } from "urdf-loader";
 import { ColladaLoader } from "three/examples/jsm/loaders/ColladaLoader.js";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import type { Ellipsoid } from "./manipEllipsoid";
 import type { LinkFrame } from "./frames";
+import { EllipsoidMesh, Frames, Marker } from "./SceneOverlays";
 
 export interface UrdfArmConfig {
   urdfUrl: string;
@@ -21,18 +22,6 @@ export interface UrdfArmConfig {
   stlColor?: number;
   /** length of the frame axes, metres */
   frameSize?: number;
-}
-
-/** A token's value on the canvas element (the scene sits inside the dark theme). */
-function useToken(name: string, fallback: string): string {
-  const dom = useThree((s) => s.gl.domElement);
-  return useMemo(() => getComputedStyle(dom).getPropertyValue(name).trim() || fallback, [dom, name, fallback]);
-}
-
-/** Ask for one more frame when an overlay unmounts (frameloop="demand" would keep the stale picture). */
-function useInvalidateOnUnmount() {
-  const invalidate = useThree((s) => s.invalidate);
-  useEffect(() => () => invalidate(), [invalidate]);
 }
 
 function Robot({ config, theta }: { config: UrdfArmConfig; theta: number[] }) {
@@ -92,85 +81,6 @@ function Robot({ config, theta }: { config: UrdfArmConfig; theta: number[] }) {
   return (
     <group rotation={[-Math.PI / 2, 0, 0]}>
       <primitive object={robot} />
-    </group>
-  );
-}
-
-function EllipsoidMesh({ e }: { e: Ellipsoid }) {
-  const invalidate = useThree((s) => s.invalidate);
-  const { pos, quat, scale } = useMemo(() => {
-    const v0 = new THREE.Vector3(...e.axes[0]).normalize();
-    const v1 = new THREE.Vector3(...e.axes[1]).normalize();
-    const v2 = new THREE.Vector3().crossVectors(v0, v1).normalize();
-    const m = new THREE.Matrix4().makeBasis(v0, v1, v2);
-    return {
-      pos: new THREE.Vector3(...e.center),
-      quat: new THREE.Quaternion().setFromRotationMatrix(m),
-      scale: new THREE.Vector3(e.radii[0], e.radii[1], e.radii[2]),
-    };
-  }, [e]);
-  useEffect(() => invalidate(), [pos, quat, scale, invalidate]);
-  useInvalidateOnUnmount();
-  const color = useToken("--success", "#34d399");
-  return (
-    <group rotation={[-Math.PI / 2, 0, 0]}>
-      <mesh position={pos} quaternion={quat} scale={scale}>
-        <sphereGeometry args={[1, 32, 24]} />
-        <meshStandardMaterial color={color} transparent opacity={0.28} depthWrite={false} emissive={color} emissiveIntensity={0.15} />
-      </mesh>
-    </group>
-  );
-}
-
-function Marker({ pos }: { pos: [number, number, number] }) {
-  const invalidate = useThree((s) => s.invalidate);
-  useEffect(() => invalidate(), [pos, invalidate]);
-  useInvalidateOnUnmount();
-  const color = useToken("--danger", "#f472b6");
-  return (
-    <group rotation={[-Math.PI / 2, 0, 0]}>
-      <mesh position={pos}>
-        <sphereGeometry args={[0.05, 20, 16]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.5} />
-      </mesh>
-    </group>
-  );
-}
-
-const labelClass =
-  "pointer-events-none select-none rounded border border-border bg-surface/80 px-1 font-mono text-xs text-foreground";
-
-/** RGB triads (x red, y green, z blue) at the base and at every link frame, labelled {i}. */
-function Frames({ frames, size }: { frames: LinkFrame[]; size: number }) {
-  const invalidate = useThree((s) => s.invalidate);
-  const matrices = useMemo(
-    () =>
-      frames.map((f) =>
-        new THREE.Matrix4().set(
-          f.x[0], f.y[0], f.z[0], f.o[0],
-          f.x[1], f.y[1], f.z[1], f.o[1],
-          f.x[2], f.y[2], f.z[2], f.o[2],
-          0, 0, 0, 1,
-        ),
-      ),
-    [frames],
-  );
-  useEffect(() => invalidate(), [matrices, invalidate]);
-  useInvalidateOnUnmount();
-  return (
-    <group rotation={[-Math.PI / 2, 0, 0]}>
-      <axesHelper args={[size * 1.4]} />
-      <Html position={[0, -size * 0.5, 0]} center>
-        <span className={labelClass}>{"{0}"}</span>
-      </Html>
-      {matrices.map((m, i) => (
-        <group key={i} matrix={m} matrixAutoUpdate={false}>
-          <axesHelper args={[size]} />
-          <Html position={[size * 0.35, size * 0.35, size * 0.35]} center>
-            <span className={labelClass}>{`{${i + 1}}`}</span>
-          </Html>
-        </group>
-      ))}
     </group>
   );
 }
