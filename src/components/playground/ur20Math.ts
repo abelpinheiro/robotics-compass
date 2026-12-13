@@ -4,6 +4,7 @@
 // Trans(xyz)·RPY(rpy)·Rz(θ); all six axes are local +z. Lengths in metres.
 
 import type { SingularityKind } from "./strings";
+import { frameOf, type LinkFrame } from "./frames";
 
 export type Vec3 = [number, number, number];
 export const UR20_JOINT_NAMES = [
@@ -27,7 +28,6 @@ const CHAIN: { xyz: Vec3; rpy: Vec3 }[] = [
 
 type M4 = number[]; // row-major 4×4
 
-const I4 = (): M4 => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 function mul(A: M4, B: M4): M4 {
   const C = new Array(16).fill(0) as M4;
   for (let r = 0; r < 4; r++)
@@ -93,6 +93,7 @@ export const SINGULAR_FRACTION = 0.05;
 
 export interface UR20Pose {
   origins: Vec3[]; // frame origins {1..6}
+  frames: LinkFrame[]; // link frames {1..n} after each joint rotation (URDF frames, base coords)
   ee: Vec3; // wrist_3 origin
   w: number; // Yoshikawa manipulability = |det J|
   wMax: number;
@@ -104,9 +105,11 @@ export function ur20FK(theta: number[]): UR20Pose {
   let T = BASE;
   const origins: Vec3[] = [];
   const zaxes: Vec3[] = [];
+  const frames: LinkFrame[] = [];
   for (let i = 0; i < 6; i++) {
     const j = CHAIN[i];
     T = mul(T, mul(trans(j.xyz[0], j.xyz[1], j.xyz[2]), mul(rpy(j.rpy[0], j.rpy[1], j.rpy[2]), rotZ(theta[i]))));
+    frames.push(frameOf(T));
     origins.push([T[3], T[7], T[11]]);
     zaxes.push([T[2], T[6], T[10]]);
   }
@@ -118,7 +121,7 @@ export function ur20FK(theta: number[]): UR20Pose {
   }
   const J: number[][] = Array.from({ length: 6 }, (_, r) => cols.map((c) => c[r]));
   const detJ = detN(J);
-  return { origins, ee, w: Math.abs(detJ), wMax: UR20_WMAX, detJ, cols };
+  return { origins, frames, ee, w: Math.abs(detJ), wMax: UR20_WMAX, detJ, cols };
 }
 
 // A comfortable, non-singular "ready" pose (radians).

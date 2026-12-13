@@ -9,6 +9,7 @@ export function MatrixDisplay({
   highlightCol,
   highlightColor,
   digits = 2,
+  format,
 }: {
   rows: number[][];
   ariaLabel?: string;
@@ -17,6 +18,8 @@ export function MatrixDisplay({
   highlightColor?: string;
   /** Decimal places shown. */
   digits?: number;
+  /** Custom number formatting (e.g. a locale's decimal comma); overrides `digits`. */
+  format?: (n: number) => string;
 }) {
   const cols = rows[0]?.length ?? 0;
   return (
@@ -42,7 +45,7 @@ export function MatrixDisplay({
                 className={`text-right tabular-nums ${hl ? "font-bold" : ""}`}
                 style={hl ? { color: highlightColor } : undefined}
               >
-                {fmt(v, digits)}
+                {format ? format(v) : fmt(v, digits)}
               </span>
             );
           }),

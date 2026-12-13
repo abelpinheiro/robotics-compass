@@ -4,6 +4,7 @@
 // pure translation Trans(xyz) followed by a rotation about its own axis. Metres.
 
 import type { SingularityKind } from "./strings";
+import { frameOf, type LinkFrame } from "./frames";
 
 export type Vec3 = [number, number, number];
 export const KUKA_JOINT_NAMES = ["joint_1", "joint_2", "joint_3", "joint_4", "joint_5", "joint_6"];
@@ -76,6 +77,7 @@ export const SINGULAR_FRACTION = 0.05;
 
 export interface KukaPose {
   origins: Vec3[];
+  frames: LinkFrame[]; // link frames {1..n} after each joint rotation (URDF frames, base coords)
   ee: Vec3;
   w: number;
   wMax: number;
@@ -87,12 +89,14 @@ export function kukaFK(theta: number[]): KukaPose {
   let T = I4();
   const origins: Vec3[] = [];
   const zaxes: Vec3[] = [];
+  const frames: LinkFrame[] = [];
   for (let i = 0; i < 6; i++) {
     const j = CHAIN[i];
     const Tpre = mul(T, trans(j.xyz[0], j.xyz[1], j.xyz[2]));
     zaxes.push(rotApply(Tpre, j.axis[0], j.axis[1], j.axis[2]));
     origins.push([Tpre[3], Tpre[7], Tpre[11]]);
     T = mul(Tpre, rotAxis(j.axis, theta[i]));
+    frames.push(frameOf(T));
   }
   const ee: Vec3 = [T[3], T[7], T[11]];
   const cols: number[][] = [];
@@ -102,7 +106,7 @@ export function kukaFK(theta: number[]): KukaPose {
   }
   const J: number[][] = Array.from({ length: 6 }, (_, r) => cols.map((c) => c[r]));
   const detJ = detN(J);
-  return { origins, ee, w: Math.abs(detJ), wMax: KUKA_WMAX, detJ, cols };
+  return { origins, frames, ee, w: Math.abs(detJ), wMax: KUKA_WMAX, detJ, cols };
 }
 
 // Non-singular "ready" pose (radians).

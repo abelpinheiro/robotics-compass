@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { Html, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import URDFLoader, { type URDFRobot } from "urdf-loader";
 import { ColladaLoader } from "three/examples/jsm/loaders/ColladaLoader.js";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import type { Ellipsoid } from "./manipEllipsoid";
+import type { LinkFrame } from "./frames";
 
 export interface UrdfArmConfig {
   urdfUrl: string;
@@ -18,6 +19,20 @@ export interface UrdfArmConfig {
   groundSize?: number;
   /** material colour for STL meshes (which carry no colour of their own) */
   stlColor?: number;
+  /** length of the frame axes, metres */
+  frameSize?: number;
+}
+
+/** A token's value on the canvas element (the scene sits inside the dark theme). */
+function useToken(name: string, fallback: string): string {
+  const dom = useThree((s) => s.gl.domElement);
+  return useMemo(() => getComputedStyle(dom).getPropertyValue(name).trim() || fallback, [dom, name, fallback]);
+}
+
+/** Ask for one more frame when an overlay unmounts (frameloop="demand" would keep the stale picture). */
+function useInvalidateOnUnmount() {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => () => invalidate(), [invalidate]);
 }
 
 function Robot({ config, theta }: { config: UrdfArmConfig; theta: number[] }) {
@@ -95,11 +110,13 @@ function EllipsoidMesh({ e }: { e: Ellipsoid }) {
     };
   }, [e]);
   useEffect(() => invalidate(), [pos, quat, scale, invalidate]);
+  useInvalidateOnUnmount();
+  const color = useToken("--success", "#34d399");
   return (
     <group rotation={[-Math.PI / 2, 0, 0]}>
       <mesh position={pos} quaternion={quat} scale={scale}>
         <sphereGeometry args={[1, 32, 24]} />
-        <meshStandardMaterial color="#34d399" transparent opacity={0.28} depthWrite={false} emissive="#34d399" emissiveIntensity={0.15} />
+        <meshStandardMaterial color={color} transparent opacity={0.28} depthWrite={false} emissive={color} emissiveIntensity={0.15} />
       </mesh>
     </group>
   );
@@ -108,17 +125,66 @@ function EllipsoidMesh({ e }: { e: Ellipsoid }) {
 function Marker({ pos }: { pos: [number, number, number] }) {
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => invalidate(), [pos, invalidate]);
+  useInvalidateOnUnmount();
+  const color = useToken("--danger", "#f472b6");
   return (
     <group rotation={[-Math.PI / 2, 0, 0]}>
       <mesh position={pos}>
         <sphereGeometry args={[0.05, 20, 16]} />
-        <meshStandardMaterial color="#f472b6" emissive="#f472b6" emissiveIntensity={0.5} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.5} />
       </mesh>
     </group>
   );
 }
 
-function Scene({ config, theta, ellipsoid, marker }: { config: UrdfArmConfig; theta: number[]; ellipsoid?: Ellipsoid | null; marker?: [number, number, number] | null }) {
+const labelClass =
+  "pointer-events-none select-none rounded border border-border bg-surface/80 px-1 font-mono text-xs text-foreground";
+
+/** RGB triads (x red, y green, z blue) at the base and at every link frame, labelled {i}. */
+function Frames({ frames, size }: { frames: LinkFrame[]; size: number }) {
+  const invalidate = useThree((s) => s.invalidate);
+  const matrices = useMemo(
+    () =>
+      frames.map((f) =>
+        new THREE.Matrix4().set(
+          f.x[0], f.y[0], f.z[0], f.o[0],
+          f.x[1], f.y[1], f.z[1], f.o[1],
+          f.x[2], f.y[2], f.z[2], f.o[2],
+          0, 0, 0, 1,
+        ),
+      ),
+    [frames],
+  );
+  useEffect(() => invalidate(), [matrices, invalidate]);
+  useInvalidateOnUnmount();
+  return (
+    <group rotation={[-Math.PI / 2, 0, 0]}>
+      <axesHelper args={[size * 1.4]} />
+      <Html position={[0, -size * 0.5, 0]} center>
+        <span className={labelClass}>{"{0}"}</span>
+      </Html>
+      {matrices.map((m, i) => (
+        <group key={i} matrix={m} matrixAutoUpdate={false}>
+          <axesHelper args={[size]} />
+          <Html position={[size * 0.35, size * 0.35, size * 0.35]} center>
+            <span className={labelClass}>{`{${i + 1}}`}</span>
+          </Html>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+interface SceneProps {
+  config: UrdfArmConfig;
+  theta: number[];
+  ellipsoid?: Ellipsoid | null;
+  marker?: [number, number, number] | null;
+  /** link frames to draw (URDF frames, base coordinates), or none */
+  frames?: LinkFrame[] | null;
+}
+
+function Scene({ config, theta, ellipsoid, marker, frames }: SceneProps) {
   const dom = useThree((s) => s.gl.domElement);
   const grid = useMemo(
     () => getComputedStyle(dom).getPropertyValue("--viz-grid").trim() || "#1e2a38",
@@ -134,12 +200,13 @@ function Scene({ config, theta, ellipsoid, marker }: { config: UrdfArmConfig; th
       <Robot config={config} theta={theta} />
       {ellipsoid && <EllipsoidMesh e={ellipsoid} />}
       {marker && <Marker pos={marker} />}
+      {frames && <Frames frames={frames} size={config.frameSize ?? 0.12} />}
       <OrbitControls makeDefault enableDamping={false} target={config.target} minDistance={0.8} maxDistance={12} />
     </>
   );
 }
 
-export default function UrdfArmScene({ config, theta, ellipsoid, marker }: { config: UrdfArmConfig; theta: number[]; ellipsoid?: Ellipsoid | null; marker?: [number, number, number] | null }) {
+export default function UrdfArmScene({ config, theta, ellipsoid, marker, frames }: SceneProps) {
   return (
     <Canvas
       frameloop="demand"
@@ -147,7 +214,7 @@ export default function UrdfArmScene({ config, theta, ellipsoid, marker }: { con
       camera={{ position: config.cameraPosition, fov: 45 }}
       gl={{ alpha: true, antialias: true }}
     >
-      <Scene config={config} theta={theta} ellipsoid={ellipsoid} marker={marker} />
+      <Scene config={config} theta={theta} ellipsoid={ellipsoid} marker={marker} frames={frames} />
     </Canvas>
   );
 }
