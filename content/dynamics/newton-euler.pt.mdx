@@ -12,7 +12,7 @@ import NewtonEulerVizEmbed from "@/components/viz/newtoneuler/NewtonEulerVizEmbe
 
 ## Intuição
 
-Na lição anterior, vimos quanto custa acelerar **um** corpo rígido. Um manipulador é uma cadeia deles, e cada elo é carregado pelo anterior. A pergunta desta lição é: **dado o movimento que queremos, que torque cada motor precisa fazer?** Esse é o problema da **dinâmica inversa (inverse dynamics)**.
+Na lição anterior, vimos quanto custa acelerar **um** corpo rígido. Um manipulador é uma cadeia deles, e cada elo é carregado pelo anterior. A pergunta desta lição é: **dado o movimento que queremos, que torque cada motor precisa fazer?** Esse é o problema da **dinâmica inversa**.
 
 Tente segurar uma mochila com o braço esticado. O ombro sustenta o braço inteiro e a mochila; o cotovelo, só o antebraço e a mochila; o punho, só a mão e a mochila. Cada junta responde por tudo o que vem **depois** dela. Para saber quanto o ombro faz, é mais fácil começar pela mão e somar as cargas no caminho de volta.
 
@@ -23,7 +23,7 @@ Se o braço também se move, cada elo precisa ainda de força para acelerar. A a
 
 ## Definição formal
 
-Para cada elo $i$, precisamos de três propriedades, todas descritas em referenciais presos ao próprio elo e, por isso, constantes: a **massa** $m_i$, a posição do **centro de massa (center of mass)** em $\{i\}$, e o **tensor de inércia (inertia tensor)** em um referencial $\{C_i\}$, com origem no centro de massa e a mesma orientação de $\{i\}$.
+Para cada elo $i$, precisamos de três propriedades, todas descritas em referenciais presos ao próprio elo e, por isso, constantes: a **massa** $m_i$, a posição do **centro de massa** em $\{i\}$, e o **tensor de inércia** em um referencial $\{C_i\}$, com origem no centro de massa e a mesma orientação de $\{i\}$.
 
 $$
 m_i, \qquad {}^{i}P_{C_i}, \qquad {}^{C_i}I_i
