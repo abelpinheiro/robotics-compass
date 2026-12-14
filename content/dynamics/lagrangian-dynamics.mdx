@@ -15,19 +15,17 @@ import LagrangeChainVizEmbed from "@/components/viz/lagrange/LagrangeChainVizEmb
 
 ## Intuition
 
-In Newton–Euler, to find the torque of each motor we isolate the links one by one and follow the forces each one applies on the next. Those internal forces take work: we have to compute them even when we only want the torque, and they do not even appear in the final answer.
+In Newton–Euler, to find the torque of each motor we isolate the links one by one and follow the forces each one applies on the next. Computing those internal forces takes work, because there are quite a few steps to compute them and, at the end, obtain the torque we want.
 
-The Lagrangian formulation looks at the whole arm and asks only how much energy it has. The kinetic energy $T$ depends on how fast each link moves, and the potential energy $U$ on how high each center of mass is. The forces the joints transmit stay out of the count, because they do no work: the two links joined at a joint move together at that point, and what one receives the other loses.
+The Lagrangian formulation looks at the whole system we are analyzing and checks only how much energy it has. The kinetic energy $T$ depends on how fast each link moves, and the potential energy $U$ on how high each center of mass is. The forces the joints transmit are not considered, since, in ideal (frictionless) joints, they do no work.
 
-Think of a swing. To know how it moves, you do not need the tension in the chain: it is enough to see how the energy trades between height and speed. The chain only forces the seat to travel along an arc; it neither adds nor removes energy. The motors, on the other hand, add and remove energy from the arm, and that is why the torques appear in the equations.
-
-Each torque comes from differentiating the two energies with respect to the angle and the velocity of its joint. The result is the same as with Newton–Euler, without computing any force between the links.
+We will see at the end that this method gives the same results as the Newton–Euler formulation.
 
 ## Formal definition
 
 ### The Lagrangian
 
-{/* TODO(author): what the Lagrangian is; q are the generalized coordinates (the joint angles and displacements); L is a difference, not a balance. */}
+The Lagrangian of a mechanical system is the difference between its kinetic energy $T$ and its potential energy $U$. Written as a function of the generalized coordinates $q$, which are the joint angles $\theta_i$ or displacements $d_i$, it is defined as:
 
 $$
 \mathcal{L}(q,\dot q) = T(q,\dot q) - U(q)
@@ -35,11 +33,13 @@ $$
 
 ### The Euler–Lagrange equations
 
-{/* TODO(author): one equation per joint; τ gathers the torques that do not come from U (gravity enters through U, not through τ). */}
+For each joint $k$ ($k = 1, \dots, n$), the torque $\tau_k$ applied by the actuator is obtained by applying the Euler–Lagrange differential operator to $\mathcal{L}$ (at a prismatic joint, $\tau_k$ is a force):
 
 $$
 \frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
 $$
+
+Gravity does not appear in $\tau_k$: its effect is already in $U$, inside $\mathcal{L}$. Only the efforts that do not come from a potential energy stay on the right-hand side, such as those of the motors.
 
 ### An example: one link
 
