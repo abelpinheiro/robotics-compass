@@ -3,101 +3,116 @@ title: "Newton–Euler dynamics"
 area: dynamics
 slug: newton-euler
 order: 1
-summary: ""
-difficulty: ""
-prerequisites: []
-status: draft
+summary: "Compute the joint torques from the motion, with one sweep of velocities and accelerations outward and another of forces and moments inward"
 ---
 
 import NewtonEulerVizEmbed from "@/components/viz/newtoneuler/NewtonEulerVizEmbed";
-import { Callout } from "@/components/lesson/Callout";
 
-<Callout variant="warning" title="Work in progress">
-  This chapter is incomplete: several sections still contain only equations and visualizations, and the explanatory text is still being written.
-</Callout>
+{/* Translation of the Portuguese text, written by Claude at the author's request and approved by them (Nov. 2026). */}
 
 ## Intuition
 
-{/* TODO(author): write the intuition — the two-sweep idea (outward kinematics, inward forces). */}
+In the previous lesson, we saw what it takes to accelerate **one** rigid body. A manipulator is a chain of them, and each link is carried by the one before it. The question of this lesson is: **given the motion we want, what torque does each motor have to produce?** This is the problem of **inverse dynamics**.
+
+Try holding a backpack with your arm stretched out. The shoulder supports the whole arm and the backpack; the elbow, only the forearm and the backpack; the wrist, only the hand and the backpack. Each joint answers for everything that comes **after** it. To find out how much the shoulder does, it is easier to start at the hand and add up the loads on the way back.
+
+If the arm is also moving, each link needs extra force to accelerate. The acceleration of the hand depends on what the shoulder and the elbow are doing, that is, on everything that comes **before** it. This suggests splitting the computation into two sweeps along the chain:
+
+1. **Outward, from the base to the tip:** we propagate velocities and accelerations until we know how the center of mass of each link accelerates.
+2. **Inward, from the tip to the base:** knowing the force and moment each link requires, we add up the loads until we reach the torque of each motor.
 
 ## Formal definition
-To model a robot's dynamics, we need three physical parameters for each of its links:
 
-{/* TODO(author): "weight" below: mass and weight are different quantities. */}
+For each link $i$, we need three properties, all described in frames attached to the link itself and therefore constant: the **mass** $m_i$, the position of the **center of mass** in $\{i\}$, and the **inertia tensor** in a frame $\{C_i\}$, with its origin at the center of mass and the same orientation as $\{i\}$.
 
-1. **Mass ($m_i$)**: The weight of the link.
-2. **Center of Mass (${}^{i}P_{C_i}$)**: The 3D vector pointing to the balance point of the link.
-3. **Inertia Tensor (${}^{C_i}I_i$)**: A $3 \times 3$ matrix describing how the link's mass is distributed around its center of mass, dictating how hard it is to rotate.
+$$
+m_i, \qquad {}^{i}P_{C_i}, \qquad {}^{C_i}I_i
+$$
 
 ### Single rigid body
 
-{/* TODO(author): explain Newton's and Euler's equations for one link. Becomes a short review once "Rigid bodies and inertia" is published. */}
+With the acceleration kinematics and the inertial properties defined, we write the two fundamental laws that govern the motion of a rigid link. **Newton's equation** relates the net force $F$ applied to the body to the linear acceleration of its center of mass ($\dot v_C$), while **Euler's equation** relates the net moment $N$ about the center of mass to the angular velocity and acceleration:
 
 $$
 F = m\,\dot v_{C}, \qquad N = {}^{C}I\,\dot\omega + \omega \times {}^{C}I\,\omega
 $$
 
-where $\dot v_{C}$ is the centre-of-mass acceleration and ${}^{C}I$ is the inertia tensor about the COM.
+### The recursive Newton–Euler algorithm
 
-### The Recursive Newton-Euler Algorithm
-Just as we used Velocity Propagation to find the Jacobian recursively, we use the **Newton-Euler formulation** to recursively compute joint torques. It is split into two passes:
+To use these two equations on each link of a robot, two things are missing: knowing $\dot v_{C_i}$, $\omega_i$ and $\dot\omega_i$ for each link, and finding out how much of the net force comes from each joint. The first is a kinematics problem, solved in the outward sweep. The second is an equilibrium problem, solved in the inward sweep.
 
-### Outward recursion (base → tip)
+All quantities of link $i$ are written in frame $\{i\}$. This way, $m_i$, ${}^{i}P_{C_i}$ and ${}^{C_i}I_i$ are fixed numbers, and the rotations ${}^{i+1}_{i}R$ appear only when passing from one link to the next.
 
-We start at the base and move to the end-effector. We propagate the angular and linear velocities ($\omega_i, v_i$), but now we also compute their derivatives: angular acceleration ($\dot{\omega}_i$) and linear acceleration ($\dot{v}_i$). Finally, we calculate the linear acceleration of each link's center of mass ($\dot{v}_{C_i}$).
+### Outward sweep (base → tip)
 
-{/* TODO(author): explain how velocities and accelerations propagate outward. */}
+Velocity propagation is the same as in [velocity kinematics](/lessons/kinematics/velocity-kinematics). What is new is that we also propagate accelerations, with the acceleration formulas from the previous lesson. We start at the base, where the motion is known, and at each link we add what the joint contributes.
 
-For revolute joint $i{+}1$ with axis $\hat Z_{i+1}$:
+#### Revolute joint
+
+Joint $i+1$ adds a rotation about $\hat Z_{i+1}$:
 
 $$
 {}^{i+1}\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\omega_i + \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
 $$
 
-$$
-{}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + {}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
-$$
+Differentiating, besides the two angular accelerations, a cross product appears. It exists because the axis $\hat Z_{i+1}$ is carried by link $i$: even with constant $\dot\theta_{i+1}$, the angular velocity of the joint changes direction. In a planar arm, all joint axes are parallel: ${}^{i+1}_{i}R\,{}^{i}\omega_i$ has the same direction as ${}^{i+1}\hat Z_{i+1}$, and the cross product ${}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}$ is zero.
 
 $$
-{}^{i+1}\dot v_{i+1} = {}^{i+1}_{i}R\left( {}^{i}\dot\omega_i \times {}^{i}P_{i+1} + {}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right) + {}^{i}\dot v_i \right)
+{}^{i+1}\dot\omega_{i+1} = \underbrace{{}^{i+1}_{i}R\,{}^{i}\dot\omega_i}_{\substack{\text{angular acceleration} \\ \text{of link } i}} + \underbrace{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{joint axis turning} \\ \text{with link } i}} + \underbrace{\ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{joint} \\ \text{acceleration}}}
 $$
 
-{/* TODO(author): prismatic joint. */}
+The origin of $\{i+1\}$ is a fixed point on link $i$. Its acceleration therefore has the tangential and centripetal parts, added to the acceleration of the origin of $\{i\}$:
+
+$$
+{}^{i+1}\dot v_{i+1} = {}^{i+1}_{i}R\bigg( \underbrace{{}^{i}\dot\omega_i \times {}^{i}P_{i+1}}_{\substack{\text{tangential} \\ \text{(from } \dot\omega_i)}} + \underbrace{{}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right)}_{\substack{\text{centripetal} \\ \text{(from } \omega_i)}} + \underbrace{{}^{i}\dot v_i}_{\substack{\text{acceleration of the} \\ \text{origin of } \{i\}}} \bigg)
+$$
+
+#### Prismatic joint
+
+A prismatic joint does not rotate the link, so $\omega$ and $\dot\omega$ only change frame:
 
 $$
 {}^{i+1}\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\omega_i, \qquad {}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i
 $$
 
+The origin of $\{i+1\}$, however, slides relative to link $i$. The sliding acceleration and the Coriolis term appear:
+
 $$
 \begin{aligned}
-{}^{i+1}\dot v_{i+1} ={}& {}^{i+1}_{i}R\left( {}^{i}\dot\omega_i \times {}^{i}P_{i+1} + {}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right) + {}^{i}\dot v_i \right) \\
-&+ 2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1} + \ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}
+{}^{i+1}\dot v_{i+1} ={}& {}^{i+1}_{i}R\bigg( \underbrace{{}^{i}\dot\omega_i \times {}^{i}P_{i+1}}_{\substack{\text{tangential} \\ \text{(from } \dot\omega_i)}} + \underbrace{{}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right)}_{\substack{\text{centripetal} \\ \text{(from } \omega_i)}} + \underbrace{{}^{i}\dot v_i}_{\substack{\text{acceleration of the} \\ \text{origin of } \{i\}}} \bigg) \\
+&+ \underbrace{2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\text{Coriolis}} + \underbrace{\ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{sliding} \\ \text{acceleration}}}
 \end{aligned}
 $$
 
-{/* TODO(author): centre of mass of link i (either joint type). */}
+#### Center of mass of the link
+
+The center of mass is a fixed point in $\{i\}$, whatever the joint type:
 
 $$
 {}^{i}\dot v_{C_i} = {}^{i}\dot\omega_i \times {}^{i}P_{C_i} + {}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{C_i} \right) + {}^{i}\dot v_i
 $$
 
-### Inward recursion (tip → base)
+### Inward sweep (tip → base)
 
-We start at the end-effector and move backward to the base. First, we apply Newton's and Euler's equations to find the inertial force ($F_i$) and moment ($N_i$) acting on each link's center of mass:
+With the accelerations known, Newton's and Euler's equations tell us what the net force $F_i$ and the net moment $N_i$ on each link must be. They are the **inertial force** and the **inertial moment** of the link:
 
 $$
 {}^{i}F_i = m_i\,{}^{i}\dot v_{C_i}, \qquad {}^{i}N_i = {}^{C_i}I_i\,{}^{i}\dot\omega_i + {}^{i}\omega_i \times {}^{C_i}I_i\,{}^{i}\omega_i
 $$
 
-Then, we balance the forces acting on the joints. The force and torque exerted by link $i$ on link $i+1$ are computed backward down the chain. The Z-component of the resulting joint torque vector gives us the physical motor torque ($\tau_i$) required at that joint.
+![Link i between joints i and i+1. At joint i act the force f_i and the moment n_i, coming from link i−1. At joint i+1 act −f_(i+1) and −n_(i+1), the reactions of link i+1. Dashed, at the center of mass C_i, the inertial force F_i and the inertial moment N_i. The vectors P_(C_i) and P_(i+1) go from joint i to C_i and to joint i+1.](/images/dynamics/newton-euler-link.svg)
+
+This net load comes from the link's neighbors (the weight comes in later, with the boundary conditions). We call $f_i$ the force and $n_i$ the moment that link $i-1$ applies on link $i$, with $n_i$ taken about the origin of $\{i\}$. By Newton's third law, link $i+1$ applies $-f_{i+1}$ and $-n_{i+1}$ back on link $i$. In the figure, the dashed arrows are the resultant of the solid ones, not extra loads.
 
 #### Static case
 
-{/* TODO(author): the robot at rest, without gravity, with a force at the tip: F_i = N_i = 0. The result must match the Jacobian duality. F is the force the robot applies on the environment. */}
+Let us start with the simplest case: the robot at rest, without gravity, with a force at the tip. Nothing accelerates, so $F_i = N_i = 0$, and each link only passes on the load it receives. The force only changes frame. The moment gains the term $P_{i+1} \times f_{i+1}$, because the force at $i+1$ has a lever arm to joint $i$:
 
 $$
 {}^{i}f_i = {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}, \qquad {}^{i}n_i = {}^{i}_{i+1}R\,{}^{i+1}n_{i+1} + {}^{i}P_{i+1} \times {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
 $$
+
+Of the three components of $n_i$, the motor of a revolute joint produces only the one along its axis; the structure supports the others. If the tip applies $F$ on the environment (force and moment, with six components), this recursion must give the same result as the duality of the [Jacobian](/lessons/kinematics/jacobians):
 
 $$
 \tau_i = {}^{i}n_i^{T}\,{}^{i}\hat Z_i
@@ -107,15 +122,28 @@ $$
 
 #### Moving links
 
-{/* TODO(author): explain how forces and moments propagate inward to give joint torques. */}
+With the links moving, the sum of the forces on link $i$ is no longer zero: it is $F_i$. The force balance is ${}^{i}F_i = {}^{i}f_i - {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}$, that is, joint $i$ passes on the load that comes after it and also accelerates its own link:
 
 $$
 {}^{i}f_i = {}^{i}_{i+1}R\,{}^{i+1}f_{i+1} + {}^{i}F_i
 $$
 
+The moment balance is taken about the center of mass, where Euler's equation holds:
+
+$$
+\begin{aligned}
+{}^{i}N_i ={}& {}^{i}n_i - {}^{i}_{i+1}R\,{}^{i+1}n_{i+1} - {}^{i}P_{C_i} \times {}^{i}f_i \\
+&- \left( {}^{i}P_{i+1} - {}^{i}P_{C_i} \right) \times {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
+\end{aligned}
+$$
+
+Substituting $f_i$ from the previous equation, the terms $P_{C_i} \times f_{i+1}$ cancel, and we isolate $n_i$:
+
 $$
 {}^{i}n_i = {}^{i}N_i + {}^{i}_{i+1}R\,{}^{i+1}n_{i+1} + {}^{i}P_{C_i} \times {}^{i}F_i + {}^{i}P_{i+1} \times {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
 $$
+
+Compared with the static case, there are two new terms: $N_i$, to rotate the link about its center of mass, and $P_{C_i} \times F_i$, the moment of the inertial force about the joint. Finally, the actuator produces the component along the joint axis:
 
 $$
 \tau_i = {}^{i}n_i^{T}\,{}^{i}\hat Z_i \ \text{(revolute)}, \qquad \tau_i = {}^{i}f_i^{T}\,{}^{i}\hat Z_i \ \text{(prismatic)}
@@ -123,15 +151,15 @@ $$
 
 ### Boundary conditions
 
-{/* TODO(author): explain the base/tip conditions and the gravity trick. */}
+It remains to say where each sweep starts. The base is at rest, so $\omega_0$ and $\dot\omega_0$ are zero. If the tip moves freely, without touching anything, the load beyond the last link is zero. If it pushes on the environment, $f_{n+1}$ and $n_{n+1}$ are the force and moment the robot applies on it.
+
+And gravity? Instead of adding the weight of each link, we use the **gravity trick**: we pretend the base accelerates at $-\mathbf{g}$, that is, upward. Someone in an elevator that starts moving up feels heavier, and the effect is the same as that of weight. The fictitious acceleration propagates to all links, and each $F_i$ already includes the force that supports the link's weight. Here, $\mathbf{g}$ is the gravity vector, which points down:
 
 $$
 {}^{0}\omega_0 = {}^{0}\dot\omega_0 = 0, \qquad {}^{0}\dot v_0 = -\,\mathbf{g}, \qquad {}^{n+1}f_{n+1} = {}^{n+1}n_{n+1} = 0
 $$
 
-Setting the base acceleration to $-\mathbf{g}$ folds gravity into the recursion (the "gravity trick"). Collecting the joint torques over all configurations yields the standard form developed in Equations of motion:
-
-{/* TODO: link "Equations of motion" again when that lesson is published (it has no page in production yet). */}
+The algorithm is numerical: with numbers at the joints, numbers come out at the motors, and the cost grows linearly with the number of joints. If, instead of numbers, we carry symbols through the two sweeps, the torques always arrange themselves in the same form, the subject of the Equations of motion lesson:
 
 $$
 M(q)\,\ddot q + C(q,\dot q)\,\dot q + g(q) = \tau
@@ -139,14 +167,21 @@ $$
 
 ## Visualization
 
-{/* TODO(author): explain what the two sweeps compute and how to read the acceleration, force, and torque arrows.
-    The a_c arrow is the true acceleration, with the weight drawn separately; the recursion above folds gravity into the base instead. Same f, n and τ. */}
+Adjust the joint positions, velocities and accelerations and step through the stages with the buttons. In the outward sweep, each link shows $\omega$, $\dot\omega$ (labeled $\alpha$) and the orange arrow of the center-of-mass acceleration. In the inward sweep, the red arrow is the joint force and the blue arc is the torque.
+
+A detail on reading it: the orange arrow is the **true** acceleration, and the weight (gray) is drawn separately. In the recursion above, gravity enters through the base, and $\dot v_{C_i}$ includes the fictitious acceleration. Both routes give the same $f$, $n$ and $\tau$.
+
+Try this:
+
+- **Zero the velocities and accelerations.** With gravity on, only the torques that hold the arm up remain. Turn it off, and everything goes to zero.
+- **Point the arm up** ($\theta_1 \approx 90^\circ$, $\theta_2 \approx 0$), still at rest. The forces remain, but the torques almost vanish: the structure carries the weight.
+- **Without gravity, change only $\dot\theta_1$**, with $\theta_2 \neq 0$ and the other velocities and accelerations zeroed. A torque appears at joint 2 without it moving: this is the centrifugal effect.
 
 <NewtonEulerVizEmbed />
 
 ## Worked example
 
-{/* TODO(author): work through the recursion for the planar 2R arm step by step, with the numbers below. */}
+Let us go through the recursion on the planar 2R arm, with two revolute joints and gravity along $-Y_0$. The lengths are $l$, the distances from the joint to the center of mass are $l_c$, and $I$ is the moment of inertia of each link about the $Z$ axis through its center of mass:
 
 $$
 l = (1,\ 0.8)\ \mathrm{m}, \quad l_c = (0.5,\ 0.4)\ \mathrm{m}, \quad m = (2,\ 1.2)\ \mathrm{kg}
@@ -159,6 +194,91 @@ $$
 $$
 \theta = (30^\circ,\ 60^\circ), \qquad \dot\theta = (1,\ 2)\ \mathrm{rad/s}, \qquad \ddot\theta = (1,\ 1)\ \mathrm{rad/s^2}, \qquad {}^{0}\dot v_0 = [\,0,\ 9.81,\ 0\,]^{T}
 $$
+
+![The planar 2R arm of the example, with θ_1 = 30° and θ_2 = 60°, so that link 2 is vertical. The force f_1, with components (10.505, 26.125) N in the frame of link 1, acts at joint 1; the force f_2, with components (7.891, 2.599) N in the frame of link 2, acts at joint 2. The torques are τ_1 = 18.349 N·m and τ_2 = 1.140 N·m, both counterclockwise.](/images/dynamics/newton-euler-example.svg)
+
+Since the motion is planar, we write only the components that can be nonzero: $x$ and $y$ in the linear vectors and $z$ in $\omega$, $\dot\omega$, $N$ and $n$. The axes are parallel, so the cross products in $\dot\omega_{i+1}$ and $N_i$ vanish. The numbers are rounded to three decimal places, with four in the sums where the rounding would show.
+
+### Outward, link 1
+
+Joint 1 is at the origin of $\{0\}$, so ${}^{1}\dot v_1$ is just the fictitious acceleration of the base, written in $\{1\}$. The center of mass, at $l_{c1}$ from the joint, adds the centripetal part, along $-X_1$, and the tangential part, along $Y_1$:
+
+$$
+\omega_1 = \dot\theta_1 = 1, \qquad \dot\omega_1 = \ddot\theta_1 = 1
+$$
+
+$$
+{}^{1}\dot v_1 = \begin{bmatrix} g\sin\theta_1 \\ g\cos\theta_1 \end{bmatrix} = \begin{bmatrix} 4.905 \\ 8.496 \end{bmatrix},
+\qquad
+{}^{1}\dot v_{C_1} = \begin{bmatrix} -\,l_{c1}\,\omega_1^2 \\ l_{c1}\,\dot\omega_1 \end{bmatrix} + {}^{1}\dot v_1 = \begin{bmatrix} 4.405 \\ 8.996 \end{bmatrix}
+$$
+
+### Outward, link 2
+
+Joint 2 is at $l_1$ from joint 1. We compute its acceleration in $\{1\}$ and take it to $\{2\}$:
+
+$$
+\omega_2 = \dot\theta_1 + \dot\theta_2 = 3, \qquad \dot\omega_2 = \ddot\theta_1 + \ddot\theta_2 = 2
+$$
+
+$$
+{}^{2}\dot v_2 = {}^{2}_{1}R\left( \begin{bmatrix} -\,l_1\,\omega_1^2 \\ l_1\,\dot\omega_1 \end{bmatrix} + {}^{1}\dot v_1 \right)
+= \begin{bmatrix} \cos\theta_2 & \sin\theta_2 \\ -\sin\theta_2 & \cos\theta_2 \end{bmatrix} \begin{bmatrix} 3.905 \\ 9.496 \end{bmatrix}
+= \begin{bmatrix} 10.176 \\ 1.366 \end{bmatrix}
+$$
+
+$$
+{}^{2}\dot v_{C_2} = \begin{bmatrix} -\,l_{c2}\,\omega_2^2 \\ l_{c2}\,\dot\omega_2 \end{bmatrix} + {}^{2}\dot v_2
+= \begin{bmatrix} -3.6 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 10.176 \\ 1.366 \end{bmatrix}
+= \begin{bmatrix} 6.576 \\ 2.166 \end{bmatrix}
+$$
+
+### Inertial force and moment
+
+We multiply each acceleration by the mass, and each angular acceleration by the moment of inertia:
+
+$$
+{}^{1}F_1 = 2\begin{bmatrix} 4.405 \\ 8.996 \end{bmatrix} = \begin{bmatrix} 8.810 \\ 17.991 \end{bmatrix},
+\qquad
+{}^{2}F_2 = 1.2\begin{bmatrix} 6.576 \\ 2.166 \end{bmatrix} = \begin{bmatrix} 7.891 \\ 2.599 \end{bmatrix}
+$$
+
+$$
+N_1 = I_1\,\dot\omega_1 = 0.080, \qquad N_2 = I_2\,\dot\omega_2 = 0.100
+$$
+
+### Inward, link 2
+
+The tip is free, so $f_3 = n_3 = 0$, and joint 2 answers only for link 2 itself. Since $P_{C_2}$ lies along $X_2$, only the $y$ component of $F_2$ has a moment about the joint:
+
+$$
+{}^{2}f_2 = {}^{2}F_2 = \begin{bmatrix} 7.891 \\ 2.599 \end{bmatrix},
+\qquad
+n_2 = N_2 + l_{c2}\,({}^{2}F_2)_y = 0.1000 + 0.4\,(2.5992) = 1.1397
+$$
+
+### Inward, link 1
+
+Joint 1 receives the load of link 2. We write $f_2$ in $\{1\}$, add $F_1$, and then the four moments:
+
+$$
+{}^{1}_{2}R\,{}^{2}f_2 = \begin{bmatrix} \cos\theta_2 & -\sin\theta_2 \\ \sin\theta_2 & \cos\theta_2 \end{bmatrix} \begin{bmatrix} 7.891 \\ 2.599 \end{bmatrix} = \begin{bmatrix} 1.695 \\ 8.134 \end{bmatrix},
+\qquad
+{}^{1}f_1 = {}^{1}_{2}R\,{}^{2}f_2 + {}^{1}F_1 = \begin{bmatrix} 10.505 \\ 26.125 \end{bmatrix}
+$$
+
+$$
+\begin{aligned}
+n_1 &= N_1 + n_2 + l_{c1}\,({}^{1}F_1)_y + l_1\,({}^{1}_{2}R\,{}^{2}f_2)_y \\
+&= 0.0800 + 1.1397 + 0.5\,(17.9914) + 1\,(8.1336) = 18.349
+\end{aligned}
+$$
+
+### Result
+
+Both joints are revolute about $Z$, so $\tau_i$ is the $z$ component of $n_i$.
+
+Almost all of the torque at joint 1 holds up the weight of the arm: at rest in this pose, it would require $18.691\ \mathrm{N\,m}$. The motion changes this value little, because the acceleration part, $+2.984$, and the velocity part, $-3.326$, almost cancel. At joint 2, the weight does not contribute, since link 2 is vertical: the torque comes from the motion alone ($0.724 + 0.416$).
 
 | | Link 1 | Link 2 |
 |---|---|---|
@@ -175,33 +295,21 @@ $$
 \tau = \begin{bmatrix} 18.349 \\ 1.140 \end{bmatrix} \mathrm{N\,m}
 $$
 
-{/* TODO: move the closed form below to "Equations of motion" when that lesson is published. */}
-
-For a planar 2R arm (link lengths $l_1, l_2$; COM distances $l_{c1}, l_{c2}$; masses $m_1, m_2$; COM inertias $I_1, I_2$; gravity $g$), the recursion collapses to a closed form:
-
-$$
-M(q) = \begin{bmatrix}
-m_1 l_{c1}^2 + I_1 + m_2\!\left(l_1^2 + l_{c2}^2 + 2 l_1 l_{c2}\cos\theta_2\right) + I_2 & m_2\!\left(l_{c2}^2 + l_1 l_{c2}\cos\theta_2\right) + I_2 \\
-m_2\!\left(l_{c2}^2 + l_1 l_{c2}\cos\theta_2\right) + I_2 & m_2 l_{c2}^2 + I_2
-\end{bmatrix}
-$$
-
-With $h = m_2 l_1 l_{c2}\sin\theta_2$:
-
-$$
-C(q,\dot q)\,\dot q = \begin{bmatrix} -h\,\dot\theta_2^2 - 2 h\,\dot\theta_1\dot\theta_2 \\ h\,\dot\theta_1^2 \end{bmatrix},
-\qquad
-g(q) = \begin{bmatrix} (m_1 l_{c1} + m_2 l_1)\,g\cos\theta_1 + m_2 l_{c2}\,g\cos(\theta_1+\theta_2) \\ m_2 l_{c2}\,g\cos(\theta_1+\theta_2) \end{bmatrix}
-$$
-
 ## Common pitfalls
 
-{/* TODO(author): list common pitfalls. */}
+1. **Flipping the sign of ${}^{0}\dot v_0$:** gravity points down, but the fictitious acceleration of the base points **up**. With $Y_0$ vertical, ${}^{0}\dot v_0 = [0,\ +9.81,\ 0]^T$.
+2. **Counting gravity twice:** with the gravity trick, $F_i$ already includes the weight. Do not add $m_i\,\mathbf{g}$ again to the forces.
+3. **Adding vectors from different frames:** $f_{i+1}$ and $n_{i+1}$ are in $\{i+1\}$. Take them to $\{i\}$ with ${}^{i}_{i+1}R$ before adding.
+4. **Forgetting $P_{C_i} \times F_i$:** $N_i$ is a moment about the center of mass, and $n_i$, about the joint. This term carries one point over to the other.
+5. **Using the inertia about the joint in $N_i$:** the tensor in Euler's equation is the one at the center of mass. With the one at the joint, part of $P_{C_i} \times F_i$ would be counted twice.
 
 ## Exercises
 
-{/* TODO(author): add exercises. */}
+{/* TODO(exercises): exercise blocks. */}
 
 ## Further reading
 
-{/* TODO(author): add references and further reading. */}
+1. Craig, ch. 6, sections 6.4 (Newton's and Euler's equations), 6.5 (iterative formulation) and 6.7 (the 2R arm in closed form).
+2. Craig, ch. 5, sections 5.9 and 5.10 (static forces and Jacobians in the force domain).
+
+{/* TODO(author): check the sections in your edition of Craig. */}

@@ -12,7 +12,7 @@ import NewtonEulerVizEmbed from "@/components/viz/newtoneuler/NewtonEulerVizEmbe
 
 ## Intuição
 
-Na lição anterior, vimos quanto custa acelerar **um** corpo rígido. Um manipulador é uma cadeia deles, e cada elo é carregado pelo anterior. A pergunta desta lição é: **dado o movimento que queremos, que torque cada motor precisa fazer?** Esse é o problema da **dinâmica inversa (inverse dynamics)**.
+Na lição anterior, vimos quanto custa acelerar **um** corpo rígido. Um manipulador é uma cadeia deles, e cada elo é carregado pelo anterior. A pergunta desta lição é: **dado o movimento que queremos, que torque cada motor precisa fazer?** Esse é o problema da **dinâmica inversa**.
 
 Tente segurar uma mochila com o braço esticado. O ombro sustenta o braço inteiro e a mochila; o cotovelo, só o antebraço e a mochila; o punho, só a mão e a mochila. Cada junta responde por tudo o que vem **depois** dela. Para saber quanto o ombro faz, é mais fácil começar pela mão e somar as cargas no caminho de volta.
 
@@ -23,15 +23,15 @@ Se o braço também se move, cada elo precisa ainda de força para acelerar. A a
 
 ## Definição formal
 
-Para cada elo $i$, precisamos de três propriedades, todas descritas em referenciais presos ao próprio elo e, por isso, constantes: a **massa** $m_i$, a posição do **centro de massa (center of mass)** em $\{i\}$, e o **tensor de inércia (inertia tensor)** em um referencial $\{C_i\}$, com origem no centro de massa e a mesma orientação de $\{i\}$.
+Para cada elo $i$, precisamos de três propriedades, todas descritas em referenciais presos ao próprio elo e, por isso, constantes: a **massa** $m_i$, a posição do **centro de massa** em $\{i\}$, e o **tensor de inércia** em um referencial $\{C_i\}$, com origem no centro de massa e a mesma orientação de $\{i\}$.
 
 $$
 m_i, \qquad {}^{i}P_{C_i}, \qquad {}^{C_i}I_i
 $$
 
-### Um corpo rígido (revisão)
+### Um corpo rígido
 
-Para um único elo, as equações de Newton e de Euler, vistas em [Corpo rígido e inércia](/lessons/dynamics/rigid-body-inertia), dão a força e o momento resultantes que produzem um certo movimento:
+Com a cinemática de aceleração e as propriedades inerciais definidas, escrevemos as duas leis fundamentais que governam o movimento de um elo rígido. A **equação de Newton** relaciona a força resultante $F$ aplicada ao corpo com a aceleração linear de seu centro de massa ($\dot v_C$), enquanto a **equação de Euler** relaciona o momento resultante $N$ em torno do centro de massa com a velocidade e aceleração angulares:
 
 $$
 F = m\,\dot v_{C}, \qquad N = {}^{C}I\,\dot\omega + \omega \times {}^{C}I\,\omega
@@ -55,16 +55,16 @@ $$
 {}^{i+1}\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\omega_i + \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
 $$
 
-Derivando, além das duas acelerações angulares surge um produto vetorial. Ele existe porque o eixo $\hat Z_{i+1}$ é carregado pelo elo $i$: mesmo com $\dot\theta_{i+1}$ constante, a velocidade angular da junta muda de direção. Em um braço planar, os eixos são paralelos e esse termo é nulo.
+Derivando, além das duas acelerações angulares surge um produto vetorial. Ele existe porque o eixo $\hat Z_{i+1}$ é carregado pelo elo $i$: mesmo com $\dot\theta_{i+1}$ constante, a velocidade angular da junta muda de direção. Em um braço planar, todos os eixos de junta são paralelos: ${}^{i+1}_{i}R\,{}^{i}\omega_i$ tem a mesma direção de ${}^{i+1}\hat Z_{i+1}$, e o produto vetorial ${}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}$ é nulo.
 
 $$
-{}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + {}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
+{}^{i+1}\dot\omega_{i+1} = \underbrace{{}^{i+1}_{i}R\,{}^{i}\dot\omega_i}_{\substack{\text{aceleração angular} \\ \text{do elo } i}} + \underbrace{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{eixo da junta girando} \\ \text{com o elo } i}} + \underbrace{\ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{aceleração} \\ \text{da junta}}}
 $$
 
 A origem de $\{i+1\}$ é um ponto fixo no elo $i$. Sua aceleração tem, portanto, as parcelas tangencial e centrípeta, somadas à aceleração da origem de $\{i\}$:
 
 $$
-{}^{i+1}\dot v_{i+1} = {}^{i+1}_{i}R\left( {}^{i}\dot\omega_i \times {}^{i}P_{i+1} + {}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right) + {}^{i}\dot v_i \right)
+{}^{i+1}\dot v_{i+1} = {}^{i+1}_{i}R\bigg( \underbrace{{}^{i}\dot\omega_i \times {}^{i}P_{i+1}}_{\substack{\text{tangencial} \\ \text{(vem de } \dot\omega_i)}} + \underbrace{{}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right)}_{\substack{\text{centrípeta} \\ \text{(vem de } \omega_i)}} + \underbrace{{}^{i}\dot v_i}_{\substack{\text{aceleração da} \\ \text{origem de } \{i\}}} \bigg)
 $$
 
 #### Junta prismática
@@ -79,8 +79,8 @@ Já a origem de $\{i+1\}$ desliza em relação ao elo $i$. Aparecem a aceleraç�
 
 $$
 \begin{aligned}
-{}^{i+1}\dot v_{i+1} ={}& {}^{i+1}_{i}R\left( {}^{i}\dot\omega_i \times {}^{i}P_{i+1} + {}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right) + {}^{i}\dot v_i \right) \\
-&+ 2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1} + \ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}
+{}^{i+1}\dot v_{i+1} ={}& {}^{i+1}_{i}R\bigg( \underbrace{{}^{i}\dot\omega_i \times {}^{i}P_{i+1}}_{\substack{\text{tangencial} \\ \text{(vem de } \dot\omega_i)}} + \underbrace{{}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right)}_{\substack{\text{centrípeta} \\ \text{(vem de } \omega_i)}} + \underbrace{{}^{i}\dot v_i}_{\substack{\text{aceleração da} \\ \text{origem de } \{i\}}} \bigg) \\
+&+ \underbrace{2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\text{Coriolis}} + \underbrace{\ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{aceleração do} \\ \text{deslizamento}}}
 \end{aligned}
 $$
 

@@ -20,7 +20,7 @@ Pushing an object in a straight line means overcoming its **mass** ($m$). Making
 In a robotic manipulator with several links, each motor has to overcome not only the inertia of its own link, but also all the mass and inertial distribution of the links that come after it.
 
 ## Formal definition
-To connect the kinematic concept discussed earlier with the forces and torques of the actuators, we differentiate the velocity equations with respect to time to obtain **accelerations**, and then multiply those accelerations by the inertial properties of the rigid body to obtain **forces and moments**.
+To connect the kinematic concept discussed earlier with the forces and torques of the actuators, we differentiate the velocity equations with respect to time to obtain **accelerations** and describe the **inertial properties** of the rigid body. In the [Newton–Euler](/lessons/dynamics/newton-euler) lesson, we multiply those accelerations by the inertial properties to obtain **forces and moments**.
 
 ### Acceleration of a point
 The starting equation, as we saw in the kinematics section, is:
@@ -235,21 +235,6 @@ $$
 
 For symmetric bodies, the principal axes are often obvious: for the box in worked example 2, the tensor in $\{C\}$ is already diagonal. They may also not be unique: for a uniform sphere, any three orthogonal axes through the center form a set of principal axes.
 
-### Newton's and Euler's equations
-With the acceleration kinematics and the inertial properties defined, we write the two fundamental laws that govern the motion of a rigid link. **Newton's equation** relates the net force $F$ applied to the body to the linear acceleration of its center of mass ($\dot v_C$), while **Euler's equation** relates the net moment $N$ about the center of mass to the angular velocity and acceleration:
-
-$$
-F = m\,\dot v_{C}, \qquad N = {}^{C}I\,\dot\omega + \omega \times {}^{C}I\,\omega
-$$
-
-### Kinetic energy of a rigid body
-
-While the Newton–Euler formulation works directly with vector forces and accelerations, the **Lagrangian** formulation (which we will see later) obtains the equations of motion by differentiating the energies of the system. By König's theorem, the total kinetic energy $T$ of a rigid link splits exactly into the translational energy of the center of mass plus the rotational energy about it:
-
-$$
-T = \tfrac12\,m\,v_C^{T}v_C + \tfrac12\,\omega^{T}\,{}^{C}I\,\omega
-$$
-
 ## Visualization
 
 <RodInertiaVizEmbed />
@@ -294,7 +279,7 @@ $$
 
 1. **Applying the parallel-axis theorem between any two axes:** The formula ${}^{A}I = {}^{C}I + m(P_C^T P_C \mathbf{1}_3 - P_C P_C^T)$ only holds when one of the frames ($\{C\}$) is **exactly at the center of mass**. To go from an arbitrary axis $\{A\}$ to another arbitrary axis $\{B\}$, you must first go back to the center of mass $\{C\}$ (subtracting the translation term) and then go to $\{B\}$.
 2. **Getting the sign of the products of inertia wrong:** We define $I_{xy} = \int xy\,\rho\,dv$ with a positive sign, but when the tensor matrix ${}^{A}I$ is assembled, the off-diagonal elements enter as **$-I_{xy}, -I_{xz}, -I_{yz}$**.
-3. **Assuming that the inertia tensor is constant in the base:** Although the tensor ${}^{C}I$ is constant in the frame attached to the link, seen from the base $\{0\}$ it changes continuously as the robot moves (${}^{0}I(q) = R(q)\,{}^{C}I\,R(q)^T$). Forgetting this angular dependence eliminates the $\omega \times I\omega$ term from the equations of dynamics.
+3. **Assuming that the inertia tensor is constant in the base:** Although the tensor ${}^{C}I$ is constant in the frame attached to the link, seen from the base $\{0\}$ it changes continuously as the robot moves (${}^{0}I(q) = R(q)\,{}^{C}I\,R(q)^T$). Forgetting this angular dependence eliminates the $\omega \times I\omega$ term from Euler's equation, which we will see in the [Newton–Euler](/lessons/dynamics/newton-euler) lesson.
 
 ## Further reading
 1. Craig, ch. 6, sections 6.2 and 6.3

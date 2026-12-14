@@ -25,7 +25,13 @@ import { Callout } from "@/components/lesson/Callout";
 
 ### Kinetic and potential energy of a link
 
-{/* TODO(author): the kinetic energy comes from the rigid-body lesson; g is the gravity vector in the base frame. */}
+While the Newton–Euler formulation works directly with vector forces and accelerations, the **Lagrangian** formulation obtains the equations of motion by differentiating the energies of the system. By König's theorem, the total kinetic energy $T$ of a rigid link splits exactly into the translational energy of the center of mass plus the rotational energy about it:
+
+$$
+T = \tfrac12\,m\,v_C^{T}v_C + \tfrac12\,\omega^{T}\,{}^{C}I\,\omega
+$$
+
+{/* TODO(author): for link i, the same kinetic energy plus the potential energy; g is the gravity vector in the base frame. */}
 
 $$
 T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,{}^{i}\omega_i^{T}\,{}^{C_i}I_i\,{}^{i}\omega_i,
