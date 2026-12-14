@@ -6,21 +6,59 @@ order: 2
 summary: ""
 ---
 
-import { Callout } from "@/components/lesson/Callout";
-
-<Callout variant="warning" title="Em construção">
-  Este capítulo está incompleto: várias seções ainda têm apenas equações e visualizações, e o texto está sendo escrito.
-</Callout>
+import LagrangeChainVizEmbed from "@/components/viz/lagrange/LagrangeChainVizEmbed";
 
 {/* TODO(author): pergunta motivadora (opcional), com <MotivatingQuestion answer="#definicao-formal">. */}
 
 ## Intuição
 
-{/* TODO(author): intuição. Pergunta da lição: dá para chegar ao mesmo torque sem calcular as forças internas? */}
+Em Newton–Euler, para achar o torque de cada motor, isolamos os elos um a um e seguimos as forças que um faz no outro. Essas forças internas dão trabalho: precisamos calculá-las mesmo querendo só o torque, e elas nem aparecem na resposta final.
+
+A formulação de Lagrange olha para o braço inteiro e pergunta só quanta energia ele tem. A energia cinética $T$ depende de quão rápido cada elo se move, e a energia potencial $U$, de quão alto está cada centro de massa. As forças que as juntas transmitem não entram na conta, porque não realizam trabalho: os dois elos ligados por uma junta se movem juntos naquele ponto, e o que um recebe o outro perde.
+
+Pense em um balanço. Para saber como ele se move, você não precisa da tração na corrente: basta ver como a energia troca entre altura e velocidade. A corrente só obriga o assento a andar em um arco; ela não põe nem tira energia. Os motores, ao contrário, põem e tiram energia do braço, e por isso os torques aparecem nas equações.
+
+Cada torque sai de derivar as duas energias em relação ao ângulo e à velocidade da sua junta. O resultado é o mesmo de Newton–Euler, sem calcular nenhuma força entre os elos.
 
 ## Definição formal
 
-### Energia cinética e potencial de um elo
+### A lagrangiana
+
+{/* TODO(author): o que é a lagrangiana; q são as coordenadas generalizadas (os ângulos e deslocamentos das juntas); L é uma diferença, não um balanço. */}
+
+$$
+\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q)
+$$
+
+### As equações de Euler–Lagrange
+
+{/* TODO(author): uma equação por junta; τ reúne os torques que não vêm de U (a gravidade entra por U, não por τ). */}
+
+$$
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
+$$
+
+### Um exemplo: um elo
+
+Para começar, um único elo que gira em torno da junta, com $\theta$ medido a partir da horizontal. O centro de massa está a $l_c$ da junta: ele se move com velocidade $l_c\,\dot\theta$ e fica à altura $l_c\sin\theta$. Então:
+
+$$
+\mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
+$$
+
+$$
+\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\dot\theta,
+\qquad
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\ddot\theta,
+\qquad
+\frac{\partial \mathcal{L}}{\partial \theta} = -\,m\,g\,l_c\cos\theta
+$$
+
+$$
+\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
+$$
+
+### Energia de um manipulador
 
 Enquanto a formulação de Newton-Euler trabalha diretamente com forças e acelerações vetoriais, a formulação de **Lagrange** obtém as equações de movimento derivando as energias do sistema. Pelo teorema de König, a energia cinética total $T$ de um elo rígido se decompõe perfeitamente na soma da energia de translação do centro de massa com a energia de rotação em torno dele:
 
@@ -36,8 +74,6 @@ T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,{}^{i}\omega_i^{T}\,{}^{C_i}
 U_i = -\,m_i\,\mathbf{g}^{T}\,{}^{0}P_{C_i}
 $$
 
-### Energia cinética do manipulador
-
 {/* TODO(author): Jacobianas do centro de massa de cada elo. */}
 
 $$
@@ -48,16 +84,6 @@ $$
 T = \tfrac12\,\dot q^{T} M(q)\,\dot q,
 \qquad
 M(q) = \sum_{i=1}^{n} \left( m_i\,J_{v_i}^{T}J_{v_i} + J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i} \right)
-$$
-
-### A lagrangiana e as equações de Euler–Lagrange
-
-{/* TODO(author): L é uma diferença, não um balanço; τ reúne os torques que não vêm de U. */}
-
-$$
-\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q),
-\qquad
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
 $$
 
 ### Forma geral para o manipulador
@@ -113,23 +139,51 @@ $$
 
 ## Visualização
 
-{/* TODO(viz): braço 2R em movimento, com barras de T, U e E. */}
+<LagrangeChainVizEmbed />
 
 ## Exemplo resolvido
 
-### Um elo
-
-{/* TODO(author): θ medido a partir da horizontal. */}
-
-$$
-\mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
-\quad\Longrightarrow\quad
-\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
-$$
-
 ### O braço 2R
 
-{/* TODO(author): energias, derivadas e torques. */}
+Usamos o mesmo braço do exemplo de [Newton–Euler](/lessons/dynamics/newton-euler), com os mesmos dados, para comparar os dois resultados. Os ângulos são medidos a partir de $X_0$, e a gravidade está ao longo de $-Y_0$:
+
+$$
+l = (1,\ 0.8)\ \mathrm{m}, \quad l_c = (0.5,\ 0.4)\ \mathrm{m}, \quad m = (2,\ 1.2)\ \mathrm{kg}
+$$
+
+$$
+I = (0.08,\ 0.05)\ \mathrm{kg\,m^2}, \quad g = 9.81\ \mathrm{m/s^2}
+$$
+
+$$
+\theta = (30^\circ,\ 60^\circ), \qquad \dot\theta = (1,\ 2)\ \mathrm{rad/s}, \qquad \ddot\theta = (1,\ 1)\ \mathrm{rad/s^2}
+$$
+
+### Energias
+
+Escrevemos $c_1 = \cos\theta_1$, $s_{12} = \sin(\theta_1 + \theta_2)$, e assim por diante. A posição e a velocidade de cada centro de massa:
+
+$$
+P_{C_1} = l_{c1}\begin{bmatrix} c_1 \\ s_1 \end{bmatrix},
+\qquad
+P_{C_2} = l_1\begin{bmatrix} c_1 \\ s_1 \end{bmatrix} + l_{c2}\begin{bmatrix} c_{12} \\ s_{12} \end{bmatrix}
+$$
+
+$$
+v_{C_1} = l_{c1}\,\dot\theta_1\begin{bmatrix} -s_1 \\ c_1 \end{bmatrix},
+\qquad
+v_{C_2} = l_1\,\dot\theta_1\begin{bmatrix} -s_1 \\ c_1 \end{bmatrix} + l_{c2}\,(\dot\theta_1 + \dot\theta_2)\begin{bmatrix} -s_{12} \\ c_{12} \end{bmatrix}
+$$
+
+$$
+\omega_1 = \dot\theta_1, \qquad \omega_2 = \dot\theta_1 + \dot\theta_2
+$$
+
+No quadrado de $v_{C_2}$, o produto dos dois termos traz $s_1 s_{12} + c_1 c_{12} = c_2$:
+
+$$
+v_{C_2}^{T}v_{C_2} = l_1^2\,\dot\theta_1^2 + l_{c2}^2\,(\dot\theta_1 + \dot\theta_2)^2 + 2\,l_1 l_{c2}\,c_2\,\dot\theta_1(\dot\theta_1 + \dot\theta_2)
+$$
 
 $$
 \begin{aligned}
@@ -142,19 +196,95 @@ $$
 U = m_1\,g\,l_{c1}\sin\theta_1 + m_2\,g\left( l_1\sin\theta_1 + l_{c2}\sin(\theta_1+\theta_2) \right)
 $$
 
-{/* TODO(author): com os números da lição de Newton–Euler, o resultado é o mesmo. */}
+### Junta 1
+
+$T$ não depende de $\theta_1$, só de $\theta_2$. Chamamos $h = m_2\,l_1 l_{c2}\sin\theta_2$:
 
 $$
-\tau = \begin{bmatrix} 18.349 \\ 1.140 \end{bmatrix} \mathrm{N\,m}
+\begin{aligned}
+\frac{\partial \mathcal{L}}{\partial \dot\theta_1} ={}&
+\underbrace{\left[ m_1 l_{c1}^2 + I_1 + I_2 + m_2\left( l_1^2 + l_{c2}^2 + 2\,l_1 l_{c2} c_2 \right) \right]}_{M_{11}}\dot\theta_1 \\
+&+ \underbrace{\left[ I_2 + m_2\left( l_{c2}^2 + l_1 l_{c2} c_2 \right) \right]}_{M_{12}}\dot\theta_2
+\end{aligned}
 $$
+
+$$
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta_1} = M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2
++ \underbrace{(-2h\,\dot\theta_2)}_{\dot M_{11}}\,\dot\theta_1 + \underbrace{(-h\,\dot\theta_2)}_{\dot M_{12}}\,\dot\theta_2
+$$
+
+$$
+\frac{\partial \mathcal{L}}{\partial \theta_1} = -\frac{\partial U}{\partial \theta_1} = -\left[ (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \right]
+$$
+
+$$
+\begin{aligned}
+\tau_1 ={}& M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2 - h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\
+&+ (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12}
+\end{aligned}
+$$
+
+### Junta 2
+
+$$
+\frac{\partial \mathcal{L}}{\partial \dot\theta_2} = M_{12}\,\dot\theta_1 + \underbrace{\left( I_2 + m_2 l_{c2}^2 \right)}_{M_{22}}\dot\theta_2
+$$
+
+$$
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta_2} = M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 - h\,\dot\theta_1\dot\theta_2
+$$
+
+Agora $T$ também depende do ângulo, pelo $\cos\theta_2$:
+
+$$
+\frac{\partial \mathcal{L}}{\partial \theta_2} = \underbrace{-\,h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2)}_{\partial T/\partial\theta_2} - \underbrace{m_2\,g\,l_{c2}\,c_{12}}_{\partial U/\partial\theta_2}
+$$
+
+$$
+\tau_2 = M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 + \underbrace{\left( -\,h\,\dot\theta_1\dot\theta_2 + h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2) \right)}_{=\,h\,\dot\theta_1^2} + m_2\,g\,l_{c2}\,c_{12}
+$$
+
+### Forma matricial
+
+$$
+\begin{aligned}
+\begin{bmatrix} \tau_1 \\ \tau_2 \end{bmatrix} ={}&
+\underbrace{\begin{bmatrix} M_{11} & M_{12} \\ M_{12} & M_{22} \end{bmatrix}}_{M(q)}
+\begin{bmatrix} \ddot\theta_1 \\ \ddot\theta_2 \end{bmatrix}
++ \underbrace{\begin{bmatrix} -h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\ h\,\dot\theta_1^2 \end{bmatrix}}_{C(q,\dot q)\,\dot q} \\
+&+ \underbrace{\begin{bmatrix} (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \\ m_2\,g\,l_{c2}\,c_{12} \end{bmatrix}}_{g(q)}
+\end{aligned}
+$$
+
+### Substituindo os valores
+
+Com $\theta_2 = 60^\circ$, $c_2 = 0.5$ e $s_2 = 0.866$; com $\theta_1 + \theta_2 = 90^\circ$, $c_{12} = 0$:
+
+$$
+\begin{aligned}
+M_{11} &= 0.5 + 0.08 + 0.05 + 1.2\,(1 + 0.16 + 0.4) = 2.502 \\
+M_{12} &= 0.05 + 1.2\,(0.16 + 0.2) = 0.482 \\
+M_{22} &= 0.05 + 1.2 \cdot 0.16 = 0.242 \\
+h &= 1.2 \cdot 1 \cdot 0.4 \cdot 0.866 = 0.416
+\end{aligned}
+$$
+
+$$
+\tau = \begin{bmatrix} 2.502 & 0.482 \\ 0.482 & 0.242 \end{bmatrix}\begin{bmatrix} 1 \\ 1 \end{bmatrix}
++ \begin{bmatrix} -0.416\,(2 \cdot 1 \cdot 2 + 2^2) \\ 0.416 \cdot 1^2 \end{bmatrix}
++ \begin{bmatrix} (1 + 1.2) \cdot 9.81 \cdot 0.866 \\ 0 \end{bmatrix}
+$$
+
+$$
+\tau = \begin{bmatrix} 2.984 \\ 0.724 \end{bmatrix} + \begin{bmatrix} -3.326 \\ 0.416 \end{bmatrix} + \begin{bmatrix} 18.691 \\ 0 \end{bmatrix}
+= \begin{bmatrix} 18.349 \\ 1.140 \end{bmatrix} \mathrm{N\,m}
+$$
+
+É o mesmo resultado do exemplo de Newton–Euler, sem calcular nenhuma força entre os elos.
 
 ## Erros comuns
 
 {/* TODO(author): velocidade angular do elo 2 é θ̇₁ + θ̇₂; esquecer que M varia no tempo; sinal e referência de U; ω e o tensor em referenciais diferentes. */}
-
-## Exercícios
-
-{/* TODO(exercises): blocos de exercício. */}
 
 ## Leituras adicionais
 

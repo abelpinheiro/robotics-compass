@@ -9,21 +9,59 @@ prerequisites: []
 status: draft
 ---
 
-import { Callout } from "@/components/lesson/Callout";
-
-<Callout variant="warning" title="Work in progress">
-  This chapter is incomplete: several sections still contain only equations and visualizations, and the explanatory text is still being written.
-</Callout>
+import LagrangeChainVizEmbed from "@/components/viz/lagrange/LagrangeChainVizEmbed";
 
 {/* TODO(author): motivating question (optional), with <MotivatingQuestion answer="#formal-definition">. */}
 
 ## Intuition
 
-{/* TODO(author): intuition. The question: can we reach the same torque without computing the internal forces? */}
+In Newton–Euler, to find the torque of each motor we isolate the links one by one and follow the forces each one applies on the next. Those internal forces take work: we have to compute them even when we only want the torque, and they do not even appear in the final answer.
+
+The Lagrangian formulation looks at the whole arm and asks only how much energy it has. The kinetic energy $T$ depends on how fast each link moves, and the potential energy $U$ on how high each center of mass is. The forces the joints transmit stay out of the count, because they do no work: the two links joined at a joint move together at that point, and what one receives the other loses.
+
+Think of a swing. To know how it moves, you do not need the tension in the chain: it is enough to see how the energy trades between height and speed. The chain only forces the seat to travel along an arc; it neither adds nor removes energy. The motors, on the other hand, add and remove energy from the arm, and that is why the torques appear in the equations.
+
+Each torque comes from differentiating the two energies with respect to the angle and the velocity of its joint. The result is the same as with Newton–Euler, without computing any force between the links.
 
 ## Formal definition
 
-### Kinetic and potential energy of a link
+### The Lagrangian
+
+{/* TODO(author): what the Lagrangian is; q are the generalized coordinates (the joint angles and displacements); L is a difference, not a balance. */}
+
+$$
+\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q)
+$$
+
+### The Euler–Lagrange equations
+
+{/* TODO(author): one equation per joint; τ gathers the torques that do not come from U (gravity enters through U, not through τ). */}
+
+$$
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
+$$
+
+### An example: one link
+
+To start, a single link that turns about its joint, with $\theta$ measured from the horizontal. The center of mass is at $l_c$ from the joint: it moves with speed $l_c\,\dot\theta$ and sits at height $l_c\sin\theta$. Then:
+
+$$
+\mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
+$$
+
+$$
+\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\dot\theta,
+\qquad
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\ddot\theta,
+\qquad
+\frac{\partial \mathcal{L}}{\partial \theta} = -\,m\,g\,l_c\cos\theta
+$$
+
+$$
+\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
+$$
+
+### Energy of a manipulator
 
 While the Newton–Euler formulation works directly with vector forces and accelerations, the **Lagrangian** formulation obtains the equations of motion by differentiating the energies of the system. By König's theorem, the total kinetic energy $T$ of a rigid link splits exactly into the translational energy of the center of mass plus the rotational energy about it:
 
@@ -39,8 +77,6 @@ T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,{}^{i}\omega_i^{T}\,{}^{C_i}
 U_i = -\,m_i\,\mathbf{g}^{T}\,{}^{0}P_{C_i}
 $$
 
-### Kinetic energy of the manipulator
-
 {/* TODO(author): Jacobians of the center of mass of each link. */}
 
 $$
@@ -51,16 +87,6 @@ $$
 T = \tfrac12\,\dot q^{T} M(q)\,\dot q,
 \qquad
 M(q) = \sum_{i=1}^{n} \left( m_i\,J_{v_i}^{T}J_{v_i} + J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i} \right)
-$$
-
-### The Lagrangian and the Euler–Lagrange equations
-
-{/* TODO(author): L is a difference, not a balance; τ gathers the torques that do not come from U. */}
-
-$$
-\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q),
-\qquad
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
 $$
 
 ### General form for the manipulator
@@ -116,23 +142,51 @@ $$
 
 ## Visualization
 
-{/* TODO(viz): moving 2R arm, with bars for T, U and E. */}
+<LagrangeChainVizEmbed />
 
 ## Worked example
 
-### One link
-
-{/* TODO(author): θ measured from the horizontal. */}
-
-$$
-\mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
-\quad\Longrightarrow\quad
-\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
-$$
-
 ### The 2R arm
 
-{/* TODO(author): energies, derivatives and torques. */}
+We use the same arm as the [Newton–Euler](/lessons/dynamics/newton-euler) example, with the same data, to compare the two results. The angles are measured from $X_0$, and gravity is along $-Y_0$:
+
+$$
+l = (1,\ 0.8)\ \mathrm{m}, \quad l_c = (0.5,\ 0.4)\ \mathrm{m}, \quad m = (2,\ 1.2)\ \mathrm{kg}
+$$
+
+$$
+I = (0.08,\ 0.05)\ \mathrm{kg\,m^2}, \quad g = 9.81\ \mathrm{m/s^2}
+$$
+
+$$
+\theta = (30^\circ,\ 60^\circ), \qquad \dot\theta = (1,\ 2)\ \mathrm{rad/s}, \qquad \ddot\theta = (1,\ 1)\ \mathrm{rad/s^2}
+$$
+
+### Energies
+
+We write $c_1 = \cos\theta_1$, $s_{12} = \sin(\theta_1 + \theta_2)$, and so on. The position and the velocity of each center of mass:
+
+$$
+P_{C_1} = l_{c1}\begin{bmatrix} c_1 \\ s_1 \end{bmatrix},
+\qquad
+P_{C_2} = l_1\begin{bmatrix} c_1 \\ s_1 \end{bmatrix} + l_{c2}\begin{bmatrix} c_{12} \\ s_{12} \end{bmatrix}
+$$
+
+$$
+v_{C_1} = l_{c1}\,\dot\theta_1\begin{bmatrix} -s_1 \\ c_1 \end{bmatrix},
+\qquad
+v_{C_2} = l_1\,\dot\theta_1\begin{bmatrix} -s_1 \\ c_1 \end{bmatrix} + l_{c2}\,(\dot\theta_1 + \dot\theta_2)\begin{bmatrix} -s_{12} \\ c_{12} \end{bmatrix}
+$$
+
+$$
+\omega_1 = \dot\theta_1, \qquad \omega_2 = \dot\theta_1 + \dot\theta_2
+$$
+
+In the square of $v_{C_2}$, the product of the two terms brings $s_1 s_{12} + c_1 c_{12} = c_2$:
+
+$$
+v_{C_2}^{T}v_{C_2} = l_1^2\,\dot\theta_1^2 + l_{c2}^2\,(\dot\theta_1 + \dot\theta_2)^2 + 2\,l_1 l_{c2}\,c_2\,\dot\theta_1(\dot\theta_1 + \dot\theta_2)
+$$
 
 $$
 \begin{aligned}
@@ -145,19 +199,95 @@ $$
 U = m_1\,g\,l_{c1}\sin\theta_1 + m_2\,g\left( l_1\sin\theta_1 + l_{c2}\sin(\theta_1+\theta_2) \right)
 $$
 
-{/* TODO(author): with the numbers of the Newton–Euler lesson, the result is the same. */}
+### Joint 1
+
+$T$ does not depend on $\theta_1$, only on $\theta_2$. We call $h = m_2\,l_1 l_{c2}\sin\theta_2$:
 
 $$
-\tau = \begin{bmatrix} 18.349 \\ 1.140 \end{bmatrix} \mathrm{N\,m}
+\begin{aligned}
+\frac{\partial \mathcal{L}}{\partial \dot\theta_1} ={}&
+\underbrace{\left[ m_1 l_{c1}^2 + I_1 + I_2 + m_2\left( l_1^2 + l_{c2}^2 + 2\,l_1 l_{c2} c_2 \right) \right]}_{M_{11}}\dot\theta_1 \\
+&+ \underbrace{\left[ I_2 + m_2\left( l_{c2}^2 + l_1 l_{c2} c_2 \right) \right]}_{M_{12}}\dot\theta_2
+\end{aligned}
 $$
+
+$$
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta_1} = M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2
++ \underbrace{(-2h\,\dot\theta_2)}_{\dot M_{11}}\,\dot\theta_1 + \underbrace{(-h\,\dot\theta_2)}_{\dot M_{12}}\,\dot\theta_2
+$$
+
+$$
+\frac{\partial \mathcal{L}}{\partial \theta_1} = -\frac{\partial U}{\partial \theta_1} = -\left[ (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \right]
+$$
+
+$$
+\begin{aligned}
+\tau_1 ={}& M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2 - h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\
+&+ (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12}
+\end{aligned}
+$$
+
+### Joint 2
+
+$$
+\frac{\partial \mathcal{L}}{\partial \dot\theta_2} = M_{12}\,\dot\theta_1 + \underbrace{\left( I_2 + m_2 l_{c2}^2 \right)}_{M_{22}}\dot\theta_2
+$$
+
+$$
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta_2} = M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 - h\,\dot\theta_1\dot\theta_2
+$$
+
+Now $T$ also depends on the angle, through $\cos\theta_2$:
+
+$$
+\frac{\partial \mathcal{L}}{\partial \theta_2} = \underbrace{-\,h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2)}_{\partial T/\partial\theta_2} - \underbrace{m_2\,g\,l_{c2}\,c_{12}}_{\partial U/\partial\theta_2}
+$$
+
+$$
+\tau_2 = M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 + \underbrace{\left( -\,h\,\dot\theta_1\dot\theta_2 + h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2) \right)}_{=\,h\,\dot\theta_1^2} + m_2\,g\,l_{c2}\,c_{12}
+$$
+
+### Matrix form
+
+$$
+\begin{aligned}
+\begin{bmatrix} \tau_1 \\ \tau_2 \end{bmatrix} ={}&
+\underbrace{\begin{bmatrix} M_{11} & M_{12} \\ M_{12} & M_{22} \end{bmatrix}}_{M(q)}
+\begin{bmatrix} \ddot\theta_1 \\ \ddot\theta_2 \end{bmatrix}
++ \underbrace{\begin{bmatrix} -h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\ h\,\dot\theta_1^2 \end{bmatrix}}_{C(q,\dot q)\,\dot q} \\
+&+ \underbrace{\begin{bmatrix} (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \\ m_2\,g\,l_{c2}\,c_{12} \end{bmatrix}}_{g(q)}
+\end{aligned}
+$$
+
+### Substituting the values
+
+With $\theta_2 = 60^\circ$, $c_2 = 0.5$ and $s_2 = 0.866$; with $\theta_1 + \theta_2 = 90^\circ$, $c_{12} = 0$:
+
+$$
+\begin{aligned}
+M_{11} &= 0.5 + 0.08 + 0.05 + 1.2\,(1 + 0.16 + 0.4) = 2.502 \\
+M_{12} &= 0.05 + 1.2\,(0.16 + 0.2) = 0.482 \\
+M_{22} &= 0.05 + 1.2 \cdot 0.16 = 0.242 \\
+h &= 1.2 \cdot 1 \cdot 0.4 \cdot 0.866 = 0.416
+\end{aligned}
+$$
+
+$$
+\tau = \begin{bmatrix} 2.502 & 0.482 \\ 0.482 & 0.242 \end{bmatrix}\begin{bmatrix} 1 \\ 1 \end{bmatrix}
++ \begin{bmatrix} -0.416\,(2 \cdot 1 \cdot 2 + 2^2) \\ 0.416 \cdot 1^2 \end{bmatrix}
++ \begin{bmatrix} (1 + 1.2) \cdot 9.81 \cdot 0.866 \\ 0 \end{bmatrix}
+$$
+
+$$
+\tau = \begin{bmatrix} 2.984 \\ 0.724 \end{bmatrix} + \begin{bmatrix} -3.326 \\ 0.416 \end{bmatrix} + \begin{bmatrix} 18.691 \\ 0 \end{bmatrix}
+= \begin{bmatrix} 18.349 \\ 1.140 \end{bmatrix} \mathrm{N\,m}
+$$
+
+It is the same result as the Newton–Euler example, without computing any force between the links.
 
 ## Common pitfalls
 
 {/* TODO(author): the angular velocity of link 2 is θ̇₁ + θ̇₂; forgetting that M varies in time; sign and reference of U; ω and the tensor in different frames. */}
-
-## Exercises
-
-{/* TODO(exercises): exercise blocks. */}
 
 ## Further reading
 
