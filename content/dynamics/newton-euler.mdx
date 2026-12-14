@@ -102,7 +102,7 @@ $$
 
 ![Link i between joints i and i+1. At joint i act the force f_i and the moment n_i, coming from link i−1. At joint i+1 act −f_(i+1) and −n_(i+1), the reactions of link i+1. Dashed, at the center of mass C_i, the inertial force F_i and the inertial moment N_i. The vectors P_(C_i) and P_(i+1) go from joint i to C_i and to joint i+1.](/images/dynamics/newton-euler-link.svg)
 
-This net load comes from the link's neighbors (the weight comes in later, with the boundary conditions). We call $f_i$ the force and $n_i$ the moment that link $i-1$ applies on link $i$, with $n_i$ taken about the origin of $\{i\}$. By Newton's third law, link $i+1$ applies $-f_{i+1}$ and $-n_{i+1}$ back on link $i$. In the figure, the dashed arrows are the resultant of the solid ones, not extra loads.
+This net load comes from the link's neighbors (the weight comes in in the worked example, through the base acceleration). We call $f_i$ the force and $n_i$ the moment that link $i-1$ applies on link $i$, with $n_i$ taken about the origin of $\{i\}$. By Newton's third law, link $i+1$ applies $-f_{i+1}$ and $-n_{i+1}$ back on link $i$. In the figure, the dashed arrows are the resultant of the solid ones, not extra loads.
 
 #### Static case
 
@@ -186,7 +186,7 @@ $$
 
 Adjust the joint positions, velocities and accelerations and step through the stages with the buttons. In the outward sweep, each link shows $\omega$, $\dot\omega$ (labeled $\alpha$) and the orange arrow of the center-of-mass acceleration. In the inward sweep, the red arrow is the joint force and the blue arc is the torque.
 
-A detail on reading it: the orange arrow is the **true** acceleration, and the weight (gray) is drawn separately. In the recursion above, gravity enters through the base, and $\dot v_{C_i}$ includes the fictitious acceleration. Both routes give the same $f$, $n$ and $\tau$.
+A detail on reading it: the orange arrow is the **true** acceleration, and the weight (gray) is drawn separately. In the recursion, gravity can enter through the base, as in the worked example, and then $\dot v_{C_i}$ includes the fictitious acceleration. Both routes give the same $f$, $n$ and $\tau$.
 
 Try this:
 
@@ -209,12 +209,22 @@ I = (0.08,\ 0.05)\ \mathrm{kg\,m^2}, \quad g = 9.81\ \mathrm{m/s^2}
 $$
 
 $$
-\theta = (30^\circ,\ 60^\circ), \qquad \dot\theta = (1,\ 2)\ \mathrm{rad/s}, \qquad \ddot\theta = (1,\ 1)\ \mathrm{rad/s^2}, \qquad {}^{0}\dot v_0 = [\,0,\ 9.81,\ 0\,]^{T}
+\theta = (30^\circ,\ 60^\circ), \qquad \dot\theta = (1,\ 2)\ \mathrm{rad/s}, \qquad \ddot\theta = (1,\ 1)\ \mathrm{rad/s^2}
 $$
 
 ![The planar 2R arm of the example, with θ_1 = 30° and θ_2 = 60°, so that link 2 is vertical. The force f_1, with components (10.505, 26.125) N in the frame of link 1, acts at joint 1; the force f_2, with components (7.891, 2.599) N in the frame of link 2, acts at joint 2. The torques are τ_1 = 18.349 N·m and τ_2 = 1.140 N·m, both counterclockwise.](/images/dynamics/newton-euler-example.svg)
 
 Since the motion is planar, we write only the components that can be nonzero: $x$ and $y$ in the linear vectors and $z$ in $\omega$, $\dot\omega$, $N$ and $n$. The axes are parallel, so the cross products in $\dot\omega_{i+1}$ and $N_i$ vanish. The numbers are rounded to three decimal places, with four in the sums where the rounding would show.
+
+### Starting values
+
+Each sweep starts from known values. The base is at rest, so $\omega_0 = \dot\omega_0 = 0$. The tip moves freely, without touching anything, so the load beyond the last link is zero: $f_3 = n_3 = 0$.
+
+For gravity, we use the **gravity trick**: instead of adding the weight of each link, we pretend the base accelerates upward at $g$. Someone in an elevator that starts moving up feels heavier, and the effect is the same as that of weight. The fictitious acceleration propagates to all links, and each $F_i$ already includes the force that supports the link's weight. Since gravity is along $-Y_0$:
+
+$$
+{}^{0}\omega_0 = {}^{0}\dot\omega_0 = 0, \qquad {}^{0}\dot v_0 = -\,\mathbf{g} = [\,0,\ 9.81,\ 0\,]^{T}, \qquad f_3 = n_3 = 0
+$$
 
 ### Outward, link 1
 
