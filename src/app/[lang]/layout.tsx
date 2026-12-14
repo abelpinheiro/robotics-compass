@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Inter, Source_Serif_4, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { AppShell } from "@/components/shell/AppShell";
 import { SITE_URL } from "@/lib/site";
 import { isLocale, locales } from "@/lib/i18n/config";
@@ -62,6 +63,7 @@ export default async function RootLayout({
         <LocaleProvider locale={lang}>
           <AppShell locale={lang}>{children}</AppShell>
         </LocaleProvider>
+        <Analytics />
       </body>
     </html>
   );
