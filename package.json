@@ -29,7 +29,6 @@
     "pyodide": "314.0.7",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "rehype-katex": "^7.0.1",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
