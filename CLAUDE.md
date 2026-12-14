@@ -203,7 +203,8 @@ Full details and component patterns live in `.claude/skills/design-system`.
 
 ## Commands
 
-- `pnpm dev` — dev server
+- `pnpm dev` — dev server, run by `scripts/dev.mjs` with 4 CPUs and a 5 GB cap on Linux
+  (`DEV_CPUS`, `DEV_MEMORY_MAX` override; `DEV_CPUS=0` turns the limits off)
 - `pnpm build` — production build
 - `pnpm start` — serve production build
 - `pnpm typecheck` — `tsc --noEmit`
