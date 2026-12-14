@@ -12,19 +12,17 @@ import LagrangeChainVizEmbed from "@/components/viz/lagrange/LagrangeChainVizEmb
 
 ## Intuição
 
-Em Newton–Euler, para achar o torque de cada motor, isolamos os elos um a um e seguimos as forças que um faz no outro. Essas forças internas dão trabalho: precisamos calculá-las mesmo querendo só o torque, e elas nem aparecem na resposta final.
+Em Newton–Euler, para achar o torque de cada motor, isolamos os elos um a um e seguimos as forças que um faz no outro. Calcular essas forças internas dá trabalho, pois há uma quantidade considerável de passos para calculá-las e, no final, obter o torque que queremos.
 
-A formulação de Lagrange olha para o braço inteiro e pergunta só quanta energia ele tem. A energia cinética $T$ depende de quão rápido cada elo se move, e a energia potencial $U$, de quão alto está cada centro de massa. As forças que as juntas transmitem não entram na conta, porque não realizam trabalho: os dois elos ligados por uma junta se movem juntos naquele ponto, e o que um recebe o outro perde.
+A formulação de Lagrange olha para o sistema inteiro que estamos analisando e verifica apenas quanto de energia ele tem. A energia cinética $T$ depende de quão rápido cada elo se move, e a energia potencial $U$, de quão alto está cada centro de massa. As forças que as juntas transmitem não são consideradas, visto que, em juntas ideais (sem atrito), não realizam trabalho.
 
-Pense em um balanço. Para saber como ele se move, você não precisa da tração na corrente: basta ver como a energia troca entre altura e velocidade. A corrente só obriga o assento a andar em um arco; ela não põe nem tira energia. Os motores, ao contrário, põem e tiram energia do braço, e por isso os torques aparecem nas equações.
-
-Cada torque sai de derivar as duas energias em relação ao ângulo e à velocidade da sua junta. O resultado é o mesmo de Newton–Euler, sem calcular nenhuma força entre os elos.
+Iremos ver no final que esta metodologia obtém os mesmos resultados da formulação de Newton–Euler.
 
 ## Definição formal
 
 ### A lagrangiana
 
-{/* TODO(author): o que é a lagrangiana; q são as coordenadas generalizadas (os ângulos e deslocamentos das juntas); L é uma diferença, não um balanço. */}
+A lagrangiana de um sistema mecânico é a diferença entre a sua energia cinética $T$ e a sua energia potencial $U$. Escrita em função das coordenadas generalizadas $q$, que são os ângulos $\theta_i$ ou os deslocamentos $d_i$ das juntas, ela é definida como:
 
 $$
 \mathcal{L}(q,\dot q) = T(q,\dot q) - U(q)
@@ -32,11 +30,13 @@ $$
 
 ### As equações de Euler–Lagrange
 
-{/* TODO(author): uma equação por junta; τ reúne os torques que não vêm de U (a gravidade entra por U, não por τ). */}
+Para cada junta $k$ ($k = 1, \dots, n$), o torque $\tau_k$ exercido pelo atuador é obtido aplicando o operador diferencial de Euler–Lagrange sobre $\mathcal{L}$ (numa junta prismática, $\tau_k$ é uma força):
 
 $$
 \frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
 $$
+
+A gravidade não aparece em $\tau_k$: o seu efeito já está em $U$, dentro de $\mathcal{L}$. Do lado direito ficam só os esforços que não vêm de uma energia potencial, como os dos motores.
 
 ### Um exemplo: um elo
 
@@ -60,7 +60,7 @@ $$
 
 ### Energia de um manipulador
 
-Enquanto a formulação de Newton-Euler trabalha diretamente com forças e acelerações vetoriais, a formulação de **Lagrange** obtém as equações de movimento derivando as energias do sistema. Pelo teorema de König, a energia cinética total $T$ de um elo rígido se decompõe perfeitamente na soma da energia de translação do centro de massa com a energia de rotação em torno dele:
+Pelo teorema de König, a energia cinética total $T$ de um elo rígido se decompõe perfeitamente na soma da energia de translação do centro de massa com a energia de rotação em torno dele:
 
 $$
 T = \tfrac12\,m\,v_C^{T}v_C + \tfrac12\,\omega^{T}\,{}^{C}I\,\omega
@@ -163,13 +163,23 @@ $$
 
 ### Energias
 
-Escrevemos $c_1 = \cos\theta_1$, $s_{12} = \sin(\theta_1 + \theta_2)$, e assim por diante. A posição e a velocidade de cada centro de massa:
+Cada elo contribui com a sua energia cinética, pelo teorema de König (veja Energia de um manipulador), e com a sua energia potencial, dada pela altura do seu centro de massa. Com $\mathbf{g} = [\,0,\ -g,\ 0\,]^T$ e a velocidade angular ao longo de $Z$:
+
+$$
+T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,I_i\,\omega_i^2,
+\qquad
+U_i = -\,m_i\,\mathbf{g}^{T}P_{C_i} = m_i\,g\,y_{C_i}
+$$
+
+Escrevemos $c_1 = \cos\theta_1$, $s_{12} = \sin(\theta_1 + \theta_2)$, e assim por diante. A posição de cada centro de massa:
 
 $$
 P_{C_1} = l_{c1}\begin{bmatrix} c_1 \\ s_1 \end{bmatrix},
 \qquad
 P_{C_2} = l_1\begin{bmatrix} c_1 \\ s_1 \end{bmatrix} + l_{c2}\begin{bmatrix} c_{12} \\ s_{12} \end{bmatrix}
 $$
+
+Derivando no tempo, com $\dot c_1 = -s_1\,\dot\theta_1$ e $\dot c_{12} = -s_{12}\,(\dot\theta_1 + \dot\theta_2)$ (e o mesmo para os senos):
 
 $$
 v_{C_1} = l_{c1}\,\dot\theta_1\begin{bmatrix} -s_1 \\ c_1 \end{bmatrix},
@@ -181,11 +191,29 @@ $$
 \omega_1 = \dot\theta_1, \qquad \omega_2 = \dot\theta_1 + \dot\theta_2
 $$
 
-No quadrado de $v_{C_2}$, o produto dos dois termos traz $s_1 s_{12} + c_1 c_{12} = c_2$:
+No elo 1, $s_1^2 + c_1^2 = 1$:
 
 $$
-v_{C_2}^{T}v_{C_2} = l_1^2\,\dot\theta_1^2 + l_{c2}^2\,(\dot\theta_1 + \dot\theta_2)^2 + 2\,l_1 l_{c2}\,c_2\,\dot\theta_1(\dot\theta_1 + \dot\theta_2)
+v_{C_1}^{T}v_{C_1} = l_{c1}^2\,\dot\theta_1^2\left( s_1^2 + c_1^2 \right) = l_{c1}^2\,\dot\theta_1^2
+\qquad\Longrightarrow\qquad
+T_1 = \tfrac12\,(m_1 l_{c1}^2 + I_1)\,\dot\theta_1^2
 $$
+
+No elo 2, o quadrado da soma tem três termos. O cruzado traz $s_1 s_{12} + c_1 c_{12} = \cos(\theta_1 + \theta_2 - \theta_1) = c_2$:
+
+$$
+\begin{aligned}
+v_{C_2}^{T}v_{C_2} ={}& l_1^2\,\dot\theta_1^2\left( s_1^2 + c_1^2 \right) + l_{c2}^2\,(\dot\theta_1 + \dot\theta_2)^2\left( s_{12}^2 + c_{12}^2 \right) \\
+&+ 2\,l_1 l_{c2}\,\dot\theta_1(\dot\theta_1 + \dot\theta_2)\left( s_1 s_{12} + c_1 c_{12} \right) \\
+={}& l_1^2\,\dot\theta_1^2 + l_{c2}^2\,(\dot\theta_1 + \dot\theta_2)^2 + 2\,l_1 l_{c2}\,c_2\,\dot\theta_1(\dot\theta_1 + \dot\theta_2)
+\end{aligned}
+$$
+
+$$
+T_2 = \tfrac12\,m_2\,v_{C_2}^{T}v_{C_2} + \tfrac12\,I_2\,(\dot\theta_1 + \dot\theta_2)^2
+$$
+
+Somando os dois elos, $T = T_1 + T_2$:
 
 $$
 \begin{aligned}
@@ -193,6 +221,17 @@ T ={}& \tfrac12 (m_1 l_{c1}^2 + I_1)\,\dot\theta_1^2 + \tfrac12 I_2 (\dot\theta_
 &+ \tfrac12 m_2 \left[ l_1^2\dot\theta_1^2 + l_{c2}^2(\dot\theta_1+\dot\theta_2)^2 + 2\,l_1 l_{c2}\cos\theta_2\,\dot\theta_1(\dot\theta_1+\dot\theta_2) \right]
 \end{aligned}
 $$
+
+As alturas são as componentes $y$ de $P_{C_1}$ e $P_{C_2}$:
+
+$$
+\begin{aligned}
+y_{C_1} &= l_{c1}\,s_1, & U_1 &= m_1\,g\,l_{c1}\,s_1 \\
+y_{C_2} &= l_1\,s_1 + l_{c2}\,s_{12}, & U_2 &= m_2\,g\left( l_1\,s_1 + l_{c2}\,s_{12} \right)
+\end{aligned}
+$$
+
+Somando os dois, $U = U_1 + U_2$:
 
 $$
 U = m_1\,g\,l_{c1}\sin\theta_1 + m_2\,g\left( l_1\sin\theta_1 + l_{c2}\sin(\theta_1+\theta_2) \right)
