@@ -1,4 +1,11 @@
 import createMDX from '@next/mdx'
+import { fileURLToPath } from 'node:url'
+
+// Local rehype plugin, by absolute path: the MDX loader resolves plugin names
+// from each MDX file's folder, not from the project root.
+const rehypeKatexHtml = fileURLToPath(
+  new URL('./src/lib/mdx/rehype-katex-html.mjs', import.meta.url),
+)
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -21,10 +28,11 @@ const withMDX = createMDX({
       'remark-gfm',
       'remark-math',
     ],
-    // rehype-katex renders the parsed math to HTML (needs katex CSS, imported in
-    // the root layout). @shikijs/rehype syntax-highlights fenced code blocks.
+    // rehype-katex-html renders the parsed math with KaTeX as one HTML string per
+    // formula (needs katex CSS, imported in the root layout); see the plugin for
+    // why not rehype-katex. @shikijs/rehype syntax-highlights fenced code blocks.
     rehypePlugins: [
-      'rehype-katex',
+      rehypeKatexHtml,
       ['@shikijs/rehype', { theme: 'github-light' }],
     ],
   },

@@ -24,7 +24,8 @@ figures, visualizations, and tested kernels — never the educational writing (G
 - **Next.js (App Router) + TypeScript** in strict mode
 - **Tailwind CSS v4** (CSS-first, driven by the CSS-variable design tokens below)
 - **MDX** for lessons via `@next/mdx` (+ `remark-frontmatter`, `remark-mdx-frontmatter`,
-  `remark-gfm`); math with `remark-math` + `rehype-katex` (KaTeX); code with `@shikijs/rehype`
+  `remark-gfm`); math with `remark-math` + KaTeX through a local rehype plugin
+  (`src/lib/mdx/rehype-katex-html.mjs`); code with `@shikijs/rehype`
 - **3D:** `@react-three/fiber` + `@react-three/drei` (`three`); real robots via `urdf-loader`
 - **2D:** `d3` + HTML Canvas
 - **Tests:** Vitest (`src/**/*.test.ts`); Playwright only for screenshots
@@ -202,7 +203,8 @@ Full details and component patterns live in `.claude/skills/design-system`.
 
 ## Commands
 
-- `pnpm dev` — dev server
+- `pnpm dev` — dev server, run by `scripts/dev.mjs` with 4 CPUs and a 5 GB cap on Linux
+  (`DEV_CPUS`, `DEV_MEMORY_MAX` override; `DEV_CPUS=0` turns the limits off)
 - `pnpm build` — production build
 - `pnpm start` — serve production build
 - `pnpm typecheck` — `tsc --noEmit`

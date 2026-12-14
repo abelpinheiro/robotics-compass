@@ -16,4 +16,11 @@ describe("heading ids", () => {
     expect(textOf(node)).toBe("Velocity kinematics 2");
     expect(slugify(textOf(node))).toBe("velocity-kinematics-2");
   });
+
+  it("reads a formula in a heading as its TeX source", () => {
+    const math = createElement("span", { className: "katex", "data-tex": "4\\times4" });
+    const node = ["The ", math, " matrix"];
+    expect(textOf(node)).toBe("The 4\\times4 matrix");
+    expect(slugify(textOf(node))).toBe("the-4-times4-matrix");
+  });
 });
