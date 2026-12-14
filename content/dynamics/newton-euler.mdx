@@ -6,7 +6,8 @@ order: 1
 summary: "Compute the joint torques from the motion, with one sweep of velocities and accelerations outward and another of forces and moments inward"
 ---
 
-import NewtonEulerVizEmbed from "@/components/viz/newtoneuler/NewtonEulerVizEmbed";
+import LinkWrenchVizEmbed from "@/components/viz/newtoneuler/LinkWrenchVizEmbed";
+import ChainWrenchVizEmbed from "@/components/viz/newtoneuler/ChainWrenchVizEmbed";
 
 {/* Translation of the Portuguese text, written by Claude at the author's request and approved by them (Nov. 2026). */}
 
@@ -184,17 +185,9 @@ $$
 
 ## Visualization
 
-Adjust the joint positions, velocities and accelerations and step through the stages with the buttons. In the outward sweep, each link shows $\omega$, $\dot\omega$ (labeled $\alpha$) and the orange arrow of the center-of-mass acceleration. In the inward sweep, the red arrow is the joint force and the blue arc is the torque.
+<LinkWrenchVizEmbed />
 
-A detail on reading it: the orange arrow is the **true** acceleration, and the weight (gray) is drawn separately. In the recursion, gravity can enter through the base, as in the worked example, and then $\dot v_{C_i}$ includes the fictitious acceleration. Both routes give the same $f$, $n$ and $\tau$.
-
-Try this:
-
-- **Zero the velocities and accelerations.** With gravity on, only the torques that hold the arm up remain. Turn it off, and everything goes to zero.
-- **Point the arm up** ($\theta_1 \approx 90^\circ$, $\theta_2 \approx 0$), still at rest. The forces remain, but the torques almost vanish: the structure carries the weight.
-- **Without gravity, change only $\dot\theta_1$**, with $\theta_2 \neq 0$ and the other velocities and accelerations zeroed. A torque appears at joint 2 without it moving: this is the centrifugal effect.
-
-<NewtonEulerVizEmbed />
+<ChainWrenchVizEmbed />
 
 ## Worked example
 

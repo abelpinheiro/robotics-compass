@@ -6,7 +6,8 @@ order: 1
 summary: "Calcular os torques das juntas a partir do movimento, com uma passagem de velocidades e acelerações para fora e outra de forças e momentos para dentro"
 ---
 
-import NewtonEulerVizEmbed from "@/components/viz/newtoneuler/NewtonEulerVizEmbed";
+import LinkWrenchVizEmbed from "@/components/viz/newtoneuler/LinkWrenchVizEmbed";
+import ChainWrenchVizEmbed from "@/components/viz/newtoneuler/ChainWrenchVizEmbed";
 
 {/* Texto escrito pelo Claude a pedido do autor e aprovado por ele (nov. 2026). */}
 
@@ -184,17 +185,9 @@ $$
 
 ## Visualização
 
-Ajuste as posições, velocidades e acelerações das juntas e percorra as etapas com os botões. Na passagem para fora aparecem, em cada elo, $\omega$, $\dot\omega$ (indicada por $\alpha$) e a seta laranja da aceleração do centro de massa. Na passagem para dentro, a seta vermelha é a força na junta e o arco azul é o torque.
+<LinkWrenchVizEmbed />
 
-Um detalhe de leitura: a seta laranja é a aceleração **real**, e o peso (cinza) é desenhado à parte. Na recursão, a gravidade pode entrar pela base, como no exemplo resolvido, e então $\dot v_{C_i}$ inclui a aceleração fictícia. Os dois caminhos dão os mesmos $f$, $n$ e $\tau$.
-
-Experimente:
-
-- **Zere velocidades e acelerações.** Com a gravidade ligada, sobram só os torques que sustentam o braço. Desligue-a, e tudo vai a zero.
-- **Aponte o braço para cima** ($\theta_1 \approx 90^\circ$, $\theta_2 \approx 0$), ainda parado. As forças continuam, mas os torques quase somem: a estrutura carrega o peso.
-- **Sem gravidade, mude só $\dot\theta_1$**, com $\theta_2 \neq 0$ e as outras velocidades e acelerações zeradas. Surge um torque na junta 2 sem que ela se mova: é o efeito centrífugo.
-
-<NewtonEulerVizEmbed />
+<ChainWrenchVizEmbed />
 
 ## Exemplo resolvido
 
