@@ -106,10 +106,43 @@ Essa resultante vem dos vizinhos do elo (o peso entra mais adiante, com as condi
 
 #### Caso estático
 
-Comecemos pelo caso mais simples: o robô parado, sem gravidade, com uma força na ponta. Nada acelera, então $F_i = N_i = 0$, e cada elo só transmite a carga que recebe. A força muda apenas de referencial. O momento ganha a parcela $P_{i+1} \times f_{i+1}$, porque a força em $i+1$ tem um braço de alavanca até a junta $i$:
+Comecemos pelo caso mais simples: o robô parado, sem gravidade, com uma força na ponta. Nada acelera, então a resultante inercial é nula ($F_i = 0$ e $N_i = 0$), e as cargas que os vizinhos aplicam no elo precisam se equilibrar. Sobram as quatro setas cheias da figura: $f_i$ e $n_i$, que o elo $i-1$ aplica na junta $i$, e $-f_{i+1}$ e $-n_{i+1}$, que o elo $i+1$ aplica na junta $i+1$.
+
+**Equilíbrio de forças.** A soma das forças no elo deve dar zero:
 
 $$
-{}^{i}f_i = {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}, \qquad {}^{i}n_i = {}^{i}_{i+1}R\,{}^{i+1}n_{i+1} + {}^{i}P_{i+1} \times {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
+f_i + (-f_{i+1}) = 0 \qquad\Longrightarrow\qquad f_i = f_{i+1}
+$$
+
+A força atravessa o elo sem mudar. Para escrevê-la nas coordenadas de $\{i\}$, usamos ${}^{i}_{i+1}R$ apenas para trocar de referencial o vetor que veio escrito em $\{i+1\}$:
+
+$$
+{}^{i}f_i = {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
+$$
+
+**Equilíbrio de momentos.** Para o elo não começar a girar, a soma dos momentos em torno da junta $i$ (a origem de $\{i\}$) também precisa dar zero. A força $f_i$ atua na própria junta $i$: sem braço de alavanca, ela não gera momento em torno dela.
+
+Imagine que você segura uma barra rígida pela extremidade $\{i\}$, o seu ombro, e que alguém aplica uma carga na outra ponta, $\{i+1\}$, a sua mão. O ombro sente dois efeitos vindos da ponta:
+
+1. **O momento puro ($-n_{i+1}$):** se alguém torce a sua mão, esse giro chega direto ao ombro.
+2. **A alavanca da força ($P_{i+1} \times (-f_{i+1})$):** mesmo que ninguém torça a sua mão, empurrá-la a uma distância $P_{i+1}$ do ombro gera um momento nele (momento = braço × força).
+
+Somando os momentos em torno da junta $i$:
+
+$$
+\sum M_{i} = n_i + (-n_{i+1}) + P_{i+1} \times (-f_{i+1}) = 0
+$$
+
+Isolando $n_i$:
+
+$$
+n_i = n_{i+1} + P_{i+1} \times f_{i+1}
+$$
+
+Por fim, escrevemos todos os vetores em $\{i\}$. O vetor $P_{i+1}$ já está nesse referencial; $n_{i+1}$ e $f_{i+1}$ chegam escritos em $\{i+1\}$ e são levados para $\{i\}$ por ${}^{i}_{i+1}R$:
+
+$$
+{}^{i}n_i = {}^{i}_{i+1}R\,{}^{i+1}n_{i+1} + {}^{i}P_{i+1} \times {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
 $$
 
 Das três componentes de $n_i$, o motor de uma junta rotacional faz apenas a que está ao longo do seu eixo; a estrutura suporta as outras. Se a ponta aplica $F$ no ambiente (a força e o momento, com seis componentes), essa recursão tem de dar o mesmo resultado da dualidade da [Jacobiana](/lessons/kinematics/jacobians):
