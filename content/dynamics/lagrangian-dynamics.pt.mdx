@@ -12,7 +12,13 @@ import LagrangeChainVizEmbed from "@/components/viz/lagrange/LagrangeChainVizEmb
 
 ## Intuição
 
-{/* TODO(author): intuição. Pergunta da lição: dá para chegar ao mesmo torque sem calcular as forças internas? */}
+Em Newton–Euler, para achar o torque de cada motor, isolamos os elos um a um e seguimos as forças que um faz no outro. Essas forças internas dão trabalho: precisamos calculá-las mesmo querendo só o torque, e elas nem aparecem na resposta final.
+
+A formulação de Lagrange olha para o braço inteiro e pergunta só quanta energia ele tem. A energia cinética $T$ depende de quão rápido cada elo se move, e a energia potencial $U$, de quão alto está cada centro de massa. As forças que as juntas transmitem não entram na conta, porque não realizam trabalho: os dois elos ligados por uma junta se movem juntos naquele ponto, e o que um recebe o outro perde.
+
+Pense em um balanço. Para saber como ele se move, você não precisa da tração na corrente: basta ver como a energia troca entre altura e velocidade. A corrente só obriga o assento a andar em um arco; ela não põe nem tira energia. Os motores, ao contrário, põem e tiram energia do braço, e por isso os torques aparecem nas equações.
+
+Cada torque sai de derivar as duas energias em relação ao ângulo e à velocidade da sua junta. O resultado é o mesmo de Newton–Euler, sem calcular nenhuma força entre os elos.
 
 ## Definição formal
 

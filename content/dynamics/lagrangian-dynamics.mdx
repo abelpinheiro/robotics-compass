@@ -15,7 +15,13 @@ import LagrangeChainVizEmbed from "@/components/viz/lagrange/LagrangeChainVizEmb
 
 ## Intuition
 
-{/* TODO(author): intuition. The question: can we reach the same torque without computing the internal forces? */}
+In Newton–Euler, to find the torque of each motor we isolate the links one by one and follow the forces each one applies on the next. Those internal forces take work: we have to compute them even when we only want the torque, and they do not even appear in the final answer.
+
+The Lagrangian formulation looks at the whole arm and asks only how much energy it has. The kinetic energy $T$ depends on how fast each link moves, and the potential energy $U$ on how high each center of mass is. The forces the joints transmit stay out of the count, because they do no work: the two links joined at a joint move together at that point, and what one receives the other loses.
+
+Think of a swing. To know how it moves, you do not need the tension in the chain: it is enough to see how the energy trades between height and speed. The chain only forces the seat to travel along an arc; it neither adds nor removes energy. The motors, on the other hand, add and remove energy from the arm, and that is why the torques appear in the equations.
+
+Each torque comes from differentiating the two energies with respect to the angle and the velocity of its joint. The result is the same as with Newton–Euler, without computing any force between the links.
 
 ## Formal definition
 
