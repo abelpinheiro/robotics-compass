@@ -55,16 +55,16 @@ $$
 {}^{i+1}\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\omega_i + \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
 $$
 
-Differentiating, besides the two angular accelerations, a cross product appears. It exists because the axis $\hat Z_{i+1}$ is carried by link $i$: even with constant $\dot\theta_{i+1}$, the angular velocity of the joint changes direction. In a planar arm, the axes are parallel and this term is zero.
+Differentiating, besides the two angular accelerations, a cross product appears. It exists because the axis $\hat Z_{i+1}$ is carried by link $i$: even with constant $\dot\theta_{i+1}$, the angular velocity of the joint changes direction. In a planar arm, all joint axes are parallel: ${}^{i+1}_{i}R\,{}^{i}\omega_i$ has the same direction as ${}^{i+1}\hat Z_{i+1}$, and the cross product ${}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}$ is zero.
 
 $$
-{}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + {}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
+{}^{i+1}\dot\omega_{i+1} = \underbrace{{}^{i+1}_{i}R\,{}^{i}\dot\omega_i}_{\substack{\text{angular acceleration} \\ \text{of link } i}} + \underbrace{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{joint axis turning} \\ \text{with link } i}} + \underbrace{\ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{joint} \\ \text{acceleration}}}
 $$
 
 The origin of $\{i+1\}$ is a fixed point on link $i$. Its acceleration therefore has the tangential and centripetal parts, added to the acceleration of the origin of $\{i\}$:
 
 $$
-{}^{i+1}\dot v_{i+1} = {}^{i+1}_{i}R\left( {}^{i}\dot\omega_i \times {}^{i}P_{i+1} + {}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right) + {}^{i}\dot v_i \right)
+{}^{i+1}\dot v_{i+1} = {}^{i+1}_{i}R\bigg( \underbrace{{}^{i}\dot\omega_i \times {}^{i}P_{i+1}}_{\substack{\text{tangential} \\ \text{(from } \dot\omega_i)}} + \underbrace{{}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right)}_{\substack{\text{centripetal} \\ \text{(from } \omega_i)}} + \underbrace{{}^{i}\dot v_i}_{\substack{\text{acceleration of the} \\ \text{origin of } \{i\}}} \bigg)
 $$
 
 #### Prismatic joint
@@ -79,8 +79,8 @@ The origin of $\{i+1\}$, however, slides relative to link $i$. The sliding accel
 
 $$
 \begin{aligned}
-{}^{i+1}\dot v_{i+1} ={}& {}^{i+1}_{i}R\left( {}^{i}\dot\omega_i \times {}^{i}P_{i+1} + {}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right) + {}^{i}\dot v_i \right) \\
-&+ 2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1} + \ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}
+{}^{i+1}\dot v_{i+1} ={}& {}^{i+1}_{i}R\bigg( \underbrace{{}^{i}\dot\omega_i \times {}^{i}P_{i+1}}_{\substack{\text{tangential} \\ \text{(from } \dot\omega_i)}} + \underbrace{{}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right)}_{\substack{\text{centripetal} \\ \text{(from } \omega_i)}} + \underbrace{{}^{i}\dot v_i}_{\substack{\text{acceleration of the} \\ \text{origin of } \{i\}}} \bigg) \\
+&+ \underbrace{2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\text{Coriolis}} + \underbrace{\ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{sliding} \\ \text{acceleration}}}
 \end{aligned}
 $$
 

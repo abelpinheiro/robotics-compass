@@ -55,16 +55,16 @@ $$
 {}^{i+1}\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\omega_i + \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
 $$
 
-Derivando, além das duas acelerações angulares surge um produto vetorial. Ele existe porque o eixo $\hat Z_{i+1}$ é carregado pelo elo $i$: mesmo com $\dot\theta_{i+1}$ constante, a velocidade angular da junta muda de direção. Em um braço planar, os eixos são paralelos e esse termo é nulo.
+Derivando, além das duas acelerações angulares surge um produto vetorial. Ele existe porque o eixo $\hat Z_{i+1}$ é carregado pelo elo $i$: mesmo com $\dot\theta_{i+1}$ constante, a velocidade angular da junta muda de direção. Em um braço planar, todos os eixos de junta são paralelos: ${}^{i+1}_{i}R\,{}^{i}\omega_i$ tem a mesma direção de ${}^{i+1}\hat Z_{i+1}$, e o produto vetorial ${}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}$ é nulo.
 
 $$
-{}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + {}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
+{}^{i+1}\dot\omega_{i+1} = \underbrace{{}^{i+1}_{i}R\,{}^{i}\dot\omega_i}_{\substack{\text{aceleração angular} \\ \text{do elo } i}} + \underbrace{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{eixo da junta girando} \\ \text{com o elo } i}} + \underbrace{\ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{aceleração} \\ \text{da junta}}}
 $$
 
 A origem de $\{i+1\}$ é um ponto fixo no elo $i$. Sua aceleração tem, portanto, as parcelas tangencial e centrípeta, somadas à aceleração da origem de $\{i\}$:
 
 $$
-{}^{i+1}\dot v_{i+1} = {}^{i+1}_{i}R\left( {}^{i}\dot\omega_i \times {}^{i}P_{i+1} + {}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right) + {}^{i}\dot v_i \right)
+{}^{i+1}\dot v_{i+1} = {}^{i+1}_{i}R\bigg( \underbrace{{}^{i}\dot\omega_i \times {}^{i}P_{i+1}}_{\substack{\text{tangencial} \\ \text{(vem de } \dot\omega_i)}} + \underbrace{{}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right)}_{\substack{\text{centrípeta} \\ \text{(vem de } \omega_i)}} + \underbrace{{}^{i}\dot v_i}_{\substack{\text{aceleração da} \\ \text{origem de } \{i\}}} \bigg)
 $$
 
 #### Junta prismática
@@ -79,8 +79,8 @@ Já a origem de $\{i+1\}$ desliza em relação ao elo $i$. Aparecem a aceleraç�
 
 $$
 \begin{aligned}
-{}^{i+1}\dot v_{i+1} ={}& {}^{i+1}_{i}R\left( {}^{i}\dot\omega_i \times {}^{i}P_{i+1} + {}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right) + {}^{i}\dot v_i \right) \\
-&+ 2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1} + \ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}
+{}^{i+1}\dot v_{i+1} ={}& {}^{i+1}_{i}R\bigg( \underbrace{{}^{i}\dot\omega_i \times {}^{i}P_{i+1}}_{\substack{\text{tangencial} \\ \text{(vem de } \dot\omega_i)}} + \underbrace{{}^{i}\omega_i \times \left( {}^{i}\omega_i \times {}^{i}P_{i+1} \right)}_{\substack{\text{centrípeta} \\ \text{(vem de } \omega_i)}} + \underbrace{{}^{i}\dot v_i}_{\substack{\text{aceleração da} \\ \text{origem de } \{i\}}} \bigg) \\
+&+ \underbrace{2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\text{Coriolis}} + \underbrace{\ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{aceleração do} \\ \text{deslizamento}}}
 \end{aligned}
 $$
 
