@@ -25,7 +25,43 @@ Each torque comes from differentiating the two energies with respect to the angl
 
 ## Formal definition
 
-### Kinetic and potential energy of a link
+### The Lagrangian
+
+{/* TODO(author): what the Lagrangian is; q are the generalized coordinates (the joint angles and displacements); L is a difference, not a balance. */}
+
+$$
+\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q)
+$$
+
+### The Euler–Lagrange equations
+
+{/* TODO(author): one equation per joint; τ gathers the torques that do not come from U (gravity enters through U, not through τ). */}
+
+$$
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
+$$
+
+### An example: one link
+
+To start, a single link that turns about its joint, with $\theta$ measured from the horizontal. The center of mass is at $l_c$ from the joint: it moves with speed $l_c\,\dot\theta$ and sits at height $l_c\sin\theta$. Then:
+
+$$
+\mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
+$$
+
+$$
+\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\dot\theta,
+\qquad
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\ddot\theta,
+\qquad
+\frac{\partial \mathcal{L}}{\partial \theta} = -\,m\,g\,l_c\cos\theta
+$$
+
+$$
+\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
+$$
+
+### Energy of a manipulator
 
 While the Newton–Euler formulation works directly with vector forces and accelerations, the **Lagrangian** formulation obtains the equations of motion by differentiating the energies of the system. By König's theorem, the total kinetic energy $T$ of a rigid link splits exactly into the translational energy of the center of mass plus the rotational energy about it:
 
@@ -41,8 +77,6 @@ T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,{}^{i}\omega_i^{T}\,{}^{C_i}
 U_i = -\,m_i\,\mathbf{g}^{T}\,{}^{0}P_{C_i}
 $$
 
-### Kinetic energy of the manipulator
-
 {/* TODO(author): Jacobians of the center of mass of each link. */}
 
 $$
@@ -53,16 +87,6 @@ $$
 T = \tfrac12\,\dot q^{T} M(q)\,\dot q,
 \qquad
 M(q) = \sum_{i=1}^{n} \left( m_i\,J_{v_i}^{T}J_{v_i} + J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i} \right)
-$$
-
-### The Lagrangian and the Euler–Lagrange equations
-
-{/* TODO(author): L is a difference, not a balance; τ gathers the torques that do not come from U. */}
-
-$$
-\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q),
-\qquad
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
 $$
 
 ### General form for the manipulator
@@ -121,26 +145,6 @@ $$
 <LagrangeChainVizEmbed />
 
 ## Worked example
-
-### One link
-
-To start, a single link that turns about its joint, with $\theta$ measured from the horizontal. The center of mass is at $l_c$ from the joint: it moves with speed $l_c\,\dot\theta$ and sits at height $l_c\sin\theta$. Then:
-
-$$
-\mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
-$$
-
-$$
-\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\dot\theta,
-\qquad
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\ddot\theta,
-\qquad
-\frac{\partial \mathcal{L}}{\partial \theta} = -\,m\,g\,l_c\cos\theta
-$$
-
-$$
-\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
-$$
 
 ### The 2R arm
 

@@ -22,7 +22,43 @@ Cada torque sai de derivar as duas energias em relação ao ângulo e à velocid
 
 ## Definição formal
 
-### Energia cinética e potencial de um elo
+### A lagrangiana
+
+{/* TODO(author): o que é a lagrangiana; q são as coordenadas generalizadas (os ângulos e deslocamentos das juntas); L é uma diferença, não um balanço. */}
+
+$$
+\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q)
+$$
+
+### As equações de Euler–Lagrange
+
+{/* TODO(author): uma equação por junta; τ reúne os torques que não vêm de U (a gravidade entra por U, não por τ). */}
+
+$$
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
+$$
+
+### Um exemplo: um elo
+
+Para começar, um único elo que gira em torno da junta, com $\theta$ medido a partir da horizontal. O centro de massa está a $l_c$ da junta: ele se move com velocidade $l_c\,\dot\theta$ e fica à altura $l_c\sin\theta$. Então:
+
+$$
+\mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
+$$
+
+$$
+\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\dot\theta,
+\qquad
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\ddot\theta,
+\qquad
+\frac{\partial \mathcal{L}}{\partial \theta} = -\,m\,g\,l_c\cos\theta
+$$
+
+$$
+\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
+$$
+
+### Energia de um manipulador
 
 Enquanto a formulação de Newton-Euler trabalha diretamente com forças e acelerações vetoriais, a formulação de **Lagrange** obtém as equações de movimento derivando as energias do sistema. Pelo teorema de König, a energia cinética total $T$ de um elo rígido se decompõe perfeitamente na soma da energia de translação do centro de massa com a energia de rotação em torno dele:
 
@@ -38,8 +74,6 @@ T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,{}^{i}\omega_i^{T}\,{}^{C_i}
 U_i = -\,m_i\,\mathbf{g}^{T}\,{}^{0}P_{C_i}
 $$
 
-### Energia cinética do manipulador
-
 {/* TODO(author): Jacobianas do centro de massa de cada elo. */}
 
 $$
@@ -50,16 +84,6 @@ $$
 T = \tfrac12\,\dot q^{T} M(q)\,\dot q,
 \qquad
 M(q) = \sum_{i=1}^{n} \left( m_i\,J_{v_i}^{T}J_{v_i} + J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i} \right)
-$$
-
-### A lagrangiana e as equações de Euler–Lagrange
-
-{/* TODO(author): L é uma diferença, não um balanço; τ reúne os torques que não vêm de U. */}
-
-$$
-\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q),
-\qquad
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
 $$
 
 ### Forma geral para o manipulador
@@ -118,26 +142,6 @@ $$
 <LagrangeChainVizEmbed />
 
 ## Exemplo resolvido
-
-### Um elo
-
-Para começar, um único elo que gira em torno da junta, com $\theta$ medido a partir da horizontal. O centro de massa está a $l_c$ da junta: ele se move com velocidade $l_c\,\dot\theta$ e fica à altura $l_c\sin\theta$. Então:
-
-$$
-\mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
-$$
-
-$$
-\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\dot\theta,
-\qquad
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\ddot\theta,
-\qquad
-\frac{\partial \mathcal{L}}{\partial \theta} = -\,m\,g\,l_c\cos\theta
-$$
-
-$$
-\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
-$$
 
 ### O braço 2R
 
