@@ -252,13 +252,29 @@ $$
 Substituindo os valores:
 
 $$
-\omega_1 = \dot\theta_1 = 1, \qquad \dot\omega_1 = \ddot\theta_1 = 1
+\begin{aligned}
+{}^{1}\omega_1 &= {}^{1}_{0}R\,\mathbf{0} + 1\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}
+\\
+{}^{1}\dot\omega_1 &= {}^{1}_{0}R\,\mathbf{0} + {}^{1}_{0}R\,\mathbf{0} \times \dot\theta_1\,{}^{1}\hat Z_1 + 1\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}
+\end{aligned}
 $$
 
 $$
-{}^{1}\dot v_1 = \begin{bmatrix} g\sin\theta_1 \\ g\cos\theta_1 \end{bmatrix} = \begin{bmatrix} 4.905 \\ 8.496 \end{bmatrix},
-\qquad
-{}^{1}\dot v_{C_1} = \begin{bmatrix} -\,l_{c1}\,\omega_1^2 \\ l_{c1}\,\dot\omega_1 \end{bmatrix} + {}^{1}\dot v_1 = \begin{bmatrix} 4.405 \\ 8.996 \end{bmatrix}
+\begin{aligned}
+{}^{1}\dot v_1 &= {}^{1}_{0}R\left( \mathbf{0} \times {}^{0}P_1 + \mathbf{0} \times \left( \mathbf{0} \times {}^{0}P_1 \right) + \begin{bmatrix} 0 \\ 9.81 \\ 0 \end{bmatrix} \right)
+\\
+&= \begin{bmatrix} \cos 30^\circ & \sin 30^\circ & 0 \\ -\sin 30^\circ & \cos 30^\circ & 0 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 0 \\ 9.81 \\ 0 \end{bmatrix}
+= \begin{bmatrix} 4.905 \\ 8.496 \\ 0 \end{bmatrix}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+{}^{1}\dot v_{C_1} &= \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \times \begin{bmatrix} 0.5 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \times \left( \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \times \begin{bmatrix} 0.5 \\ 0 \\ 0 \end{bmatrix} \right) + \begin{bmatrix} 4.905 \\ 8.496 \\ 0 \end{bmatrix}
+\\
+&= \begin{bmatrix} 0 \\ 0.5 \\ 0 \end{bmatrix} + \begin{bmatrix} -0.5 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} 4.905 \\ 8.496 \\ 0 \end{bmatrix}
+= \begin{bmatrix} 4.405 \\ 8.996 \\ 0 \end{bmatrix}
+\end{aligned}
 $$
 
 ### Para fora, elo 2
@@ -282,19 +298,31 @@ $$
 Substituindo os valores:
 
 $$
-\omega_2 = \dot\theta_1 + \dot\theta_2 = 3, \qquad \dot\omega_2 = \ddot\theta_1 + \ddot\theta_2 = 2
+\begin{aligned}
+{}^{2}\omega_2 &= {}^{2}_{1}R\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} + 2\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 3 \end{bmatrix}
+\\
+{}^{2}\dot\omega_2 &= {}^{2}_{1}R\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \times \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix} + 1\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} + \mathbf{0} + \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix}
+\end{aligned}
 $$
 
 $$
-{}^{2}\dot v_2 = {}^{2}_{1}R\left( \begin{bmatrix} -\,l_1\,\omega_1^2 \\ l_1\,\dot\omega_1 \end{bmatrix} + {}^{1}\dot v_1 \right)
-= \begin{bmatrix} \cos\theta_2 & \sin\theta_2 \\ -\sin\theta_2 & \cos\theta_2 \end{bmatrix} \begin{bmatrix} 3.905 \\ 9.496 \end{bmatrix}
-= \begin{bmatrix} 10.176 \\ 1.366 \end{bmatrix}
+\begin{aligned}
+{}^{2}\dot v_2 &= {}^{2}_{1}R\left( \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \times \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \times \left( \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \times \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} \right) + \begin{bmatrix} 4.905 \\ 8.496 \\ 0 \end{bmatrix} \right)
+\\
+&= {}^{2}_{1}R\left( \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} + \begin{bmatrix} -1 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} 4.905 \\ 8.496 \\ 0 \end{bmatrix} \right)
+\\
+&= \begin{bmatrix} \cos 60^\circ & \sin 60^\circ & 0 \\ -\sin 60^\circ & \cos 60^\circ & 0 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 3.905 \\ 9.496 \\ 0 \end{bmatrix}
+= \begin{bmatrix} 10.176 \\ 1.366 \\ 0 \end{bmatrix}
+\end{aligned}
 $$
 
 $$
-{}^{2}\dot v_{C_2} = \begin{bmatrix} -\,l_{c2}\,\omega_2^2 \\ l_{c2}\,\dot\omega_2 \end{bmatrix} + {}^{2}\dot v_2
-= \begin{bmatrix} -3.6 \\ 0.8 \end{bmatrix} + \begin{bmatrix} 10.176 \\ 1.366 \end{bmatrix}
-= \begin{bmatrix} 6.576 \\ 2.166 \end{bmatrix}
+\begin{aligned}
+{}^{2}\dot v_{C_2} &= \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix} \times \begin{bmatrix} 0.4 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 3 \end{bmatrix} \times \left( \begin{bmatrix} 0 \\ 0 \\ 3 \end{bmatrix} \times \begin{bmatrix} 0.4 \\ 0 \\ 0 \end{bmatrix} \right) + \begin{bmatrix} 10.176 \\ 1.366 \\ 0 \end{bmatrix}
+\\
+&= \begin{bmatrix} 0 \\ 0.8 \\ 0 \end{bmatrix} + \begin{bmatrix} -3.6 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} 10.176 \\ 1.366 \\ 0 \end{bmatrix}
+= \begin{bmatrix} 6.576 \\ 2.166 \\ 0 \end{bmatrix}
+\end{aligned}
 $$
 
 ### Força e momento inerciais
