@@ -182,16 +182,6 @@ $$
 \tau_i = {}^{i}n_i^{T}\,{}^{i}\hat Z_i \ \text{(revolute)}, \qquad \tau_i = {}^{i}f_i^{T}\,{}^{i}\hat Z_i \ \text{(prismatic)}
 $$
 
-### Boundary conditions
-
-It remains to say where each sweep starts. The base is at rest, so $\omega_0$ and $\dot\omega_0$ are zero. If the tip moves freely, without touching anything, the load beyond the last link is zero. If it pushes on the environment, $f_{n+1}$ and $n_{n+1}$ are the force and moment the robot applies on it.
-
-And gravity? Instead of adding the weight of each link, we use the **gravity trick**: we pretend the base accelerates at $-\mathbf{g}$, that is, upward. Someone in an elevator that starts moving up feels heavier, and the effect is the same as that of weight. The fictitious acceleration propagates to all links, and each $F_i$ already includes the force that supports the link's weight. Here, $\mathbf{g}$ is the gravity vector, which points down:
-
-$$
-{}^{0}\omega_0 = {}^{0}\dot\omega_0 = 0, \qquad {}^{0}\dot v_0 = -\,\mathbf{g}, \qquad {}^{n+1}f_{n+1} = {}^{n+1}n_{n+1} = 0
-$$
-
 ## Visualization
 
 Adjust the joint positions, velocities and accelerations and step through the stages with the buttons. In the outward sweep, each link shows $\omega$, $\dot\omega$ (labeled $\alpha$) and the orange arrow of the center-of-mass acceleration. In the inward sweep, the red arrow is the joint force and the blue arc is the torque.

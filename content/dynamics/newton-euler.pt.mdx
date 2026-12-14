@@ -182,16 +182,6 @@ $$
 \tau_i = {}^{i}n_i^{T}\,{}^{i}\hat Z_i \ \text{(rotacional)}, \qquad \tau_i = {}^{i}f_i^{T}\,{}^{i}\hat Z_i \ \text{(prismática)}
 $$
 
-### Condições de contorno
-
-Falta dizer por onde cada passagem começa. A base está parada, então $\omega_0$ e $\dot\omega_0$ são nulas. Se a ponta se move livre, sem tocar em nada, a carga depois do último elo é zero. Se ela empurra o ambiente, $f_{n+1}$ e $n_{n+1}$ são a força e o momento que o robô aplica nele.
-
-E a gravidade? Em vez de somar o peso de cada elo, usamos o **truque da gravidade (gravity trick)**: fingimos que a base acelera com $-\mathbf{g}$, isto é, para cima. Quem está em um elevador que arranca para cima se sente mais pesado, e o efeito é o mesmo do peso. A aceleração fictícia se propaga para todos os elos e cada $F_i$ já inclui a força que sustenta o peso do elo. Aqui, $\mathbf{g}$ é o vetor da gravidade, que aponta para baixo:
-
-$$
-{}^{0}\omega_0 = {}^{0}\dot\omega_0 = 0, \qquad {}^{0}\dot v_0 = -\,\mathbf{g}, \qquad {}^{n+1}f_{n+1} = {}^{n+1}n_{n+1} = 0
-$$
-
 ## Visualização
 
 Ajuste as posições, velocidades e acelerações das juntas e percorra as etapas com os botões. Na passagem para fora aparecem, em cada elo, $\omega$, $\dot\omega$ (indicada por $\alpha$) e a seta laranja da aceleração do centro de massa. Na passagem para dentro, a seta vermelha é a força na junta e o arco azul é o torque.
