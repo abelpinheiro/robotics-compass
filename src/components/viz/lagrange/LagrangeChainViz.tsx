@@ -231,6 +231,18 @@ function Bars({ sol, s }: { sol: LagrangeSolution; s: LagrangeChainStrings }) {
   );
 }
 
+/** " + 1.23" or " − 1.23", for sums written out term by term */
+const plusMinus = (v: number) => (fmt(v).startsWith("-") ? `− ${fmt(-v)}` : `+ ${fmt(v)}`);
+function signed(v: number, color: string) {
+  const [op, num] = plusMinus(v).split(" ");
+  return (
+    <>
+      {" "}
+      {op} <span style={{ color }}>{num}</span>
+    </>
+  );
+}
+
 export default function LagrangeChainViz() {
   const { locale } = useLocale();
   const s = lagrangeChainStrings[locale];
@@ -259,7 +271,7 @@ export default function LagrangeChainViz() {
     L: fmt(sol.L),
     M: `[${sol.M.map((row) => list(row, 3)).join("; ")}]`,
     split: sol.tau
-      .map((t, j) => `τ${j + 1} = ${fmt(sol.inertial[j])} + ${fmt(sol.velocity[j])} + ${fmt(sol.gravity[j])} = ${fmt(t)} N·m`)
+      .map((t, j) => `τ${j + 1} = ${fmt(sol.inertial[j])} ${plusMinus(sol.velocity[j])} ${plusMinus(sol.gravity[j])} = ${fmt(t)} N·m`)
       .join("; "),
   });
 
@@ -336,9 +348,9 @@ export default function LagrangeChainViz() {
         {sol.tau.map((t, j) => (
           <span key={j}>
             {j > 0 && <br />}
-            τ<sub>{j + 1}</sub> = <span style={{ color: TERM.kinetic }}>{fmt(sol.inertial[j])}</span> +{" "}
-            <span style={{ color: TERM.velocity }}>{fmt(sol.velocity[j])}</span> +{" "}
-            <span style={{ color: TERM.potential }}>{fmt(sol.gravity[j])}</span> ={" "}
+            τ<sub>{j + 1}</sub> = <span style={{ color: TERM.kinetic }}>{fmt(sol.inertial[j])}</span>
+            {signed(sol.velocity[j], TERM.velocity)}
+            {signed(sol.gravity[j], TERM.potential)} ={" "}
             <span className="text-foreground">{fmt(t)} N·m</span>
           </span>
         ))}
