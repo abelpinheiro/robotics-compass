@@ -207,7 +207,19 @@ $$
 
 ![O braço 2R planar do exemplo, com θ_1 = 30° e θ_2 = 60°, de modo que o elo 2 fica na vertical. A força f_1, de componentes (10.505, 26.125) N no referencial do elo 1, atua na junta 1; a força f_2, de componentes (7.891, 2.599) N no referencial do elo 2, atua na junta 2. Os torques são τ_1 = 18.349 N·m e τ_2 = 1.140 N·m, ambos no sentido anti-horário.](/images/dynamics/newton-euler-example.svg)
 
-Como o movimento é no plano, escrevemos só as componentes que podem ser não nulas: $x$ e $y$ nos vetores lineares e $z$ em $\omega$, $\dot\omega$, $N$ e $n$. Os eixos são paralelos, então os produtos vetoriais de $\dot\omega_{i+1}$ e $N_i$ se anulam. Os números são arredondados a três casas, com quatro nas somas em que o arredondamento apareceria.
+Como o movimento é no plano, escrevemos só as componentes que podem ser não nulas: $x$ e $y$ nos vetores lineares e $z$ em $\omega$, $\dot\omega$, $N$ e $n$. Os eixos são paralelos, então os produtos vetoriais de $\dot\omega_{i+1}$ e $N_i$ se anulam:
+
+$$
+{}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}}_{=\,0} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
+\qquad\Longrightarrow\qquad
+\dot\omega_{i+1} = \dot\omega_i + \ddot\theta_{i+1}
+$$
+
+$$
+{}^{i}N_i = {}^{C_i}I_i\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i}\omega_i \times {}^{C_i}I_i\,{}^{i}\omega_i}}_{=\,0}
+\qquad\Longrightarrow\qquad
+N_i = I_i\,\dot\omega_i
+$$
 
 ### Pontos de partida
 
@@ -224,6 +236,22 @@ $$
 A junta 1 está na origem de $\{0\}$, então ${}^{1}\dot v_1$ é só a aceleração fictícia da base, escrita em $\{1\}$. O centro de massa, a $l_{c1}$ da junta, soma a parcela centrípeta, ao longo de $-X_1$, e a tangencial, ao longo de $Y_1$:
 
 $$
+{}^{1}\omega_1 = {}^{1}_{0}R\,{}^{0}\omega_0 + \dot\theta_1\,{}^{1}\hat Z_1,
+\qquad
+{}^{1}\dot\omega_1 = {}^{1}_{0}R\,{}^{0}\dot\omega_0 + {}^{1}_{0}R\,{}^{0}\omega_0 \times \dot\theta_1\,{}^{1}\hat Z_1 + \ddot\theta_1\,{}^{1}\hat Z_1
+$$
+
+$$
+{}^{1}\dot v_1 = {}^{1}_{0}R\left( {}^{0}\dot\omega_0 \times {}^{0}P_1 + {}^{0}\omega_0 \times \left( {}^{0}\omega_0 \times {}^{0}P_1 \right) + {}^{0}\dot v_0 \right)
+$$
+
+$$
+{}^{1}\dot v_{C_1} = {}^{1}\dot\omega_1 \times {}^{1}P_{C_1} + {}^{1}\omega_1 \times \left( {}^{1}\omega_1 \times {}^{1}P_{C_1} \right) + {}^{1}\dot v_1
+$$
+
+Substituindo os valores:
+
+$$
 \omega_1 = \dot\theta_1 = 1, \qquad \dot\omega_1 = \ddot\theta_1 = 1
 $$
 
@@ -236,6 +264,22 @@ $$
 ### Para fora, elo 2
 
 A junta 2 está a $l_1$ da junta 1. Calculamos a sua aceleração em $\{1\}$ e a levamos para $\{2\}$:
+
+$$
+{}^{2}\omega_2 = {}^{2}_{1}R\,{}^{1}\omega_1 + \dot\theta_2\,{}^{2}\hat Z_2,
+\qquad
+{}^{2}\dot\omega_2 = {}^{2}_{1}R\,{}^{1}\dot\omega_1 + {}^{2}_{1}R\,{}^{1}\omega_1 \times \dot\theta_2\,{}^{2}\hat Z_2 + \ddot\theta_2\,{}^{2}\hat Z_2
+$$
+
+$$
+{}^{2}\dot v_2 = {}^{2}_{1}R\left( {}^{1}\dot\omega_1 \times {}^{1}P_2 + {}^{1}\omega_1 \times \left( {}^{1}\omega_1 \times {}^{1}P_2 \right) + {}^{1}\dot v_1 \right)
+$$
+
+$$
+{}^{2}\dot v_{C_2} = {}^{2}\dot\omega_2 \times {}^{2}P_{C_2} + {}^{2}\omega_2 \times \left( {}^{2}\omega_2 \times {}^{2}P_{C_2} \right) + {}^{2}\dot v_2
+$$
+
+Substituindo os valores:
 
 $$
 \omega_2 = \dot\theta_1 + \dot\theta_2 = 3, \qquad \dot\omega_2 = \ddot\theta_1 + \ddot\theta_2 = 2

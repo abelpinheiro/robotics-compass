@@ -207,7 +207,19 @@ $$
 
 ![The planar 2R arm of the example, with θ_1 = 30° and θ_2 = 60°, so that link 2 is vertical. The force f_1, with components (10.505, 26.125) N in the frame of link 1, acts at joint 1; the force f_2, with components (7.891, 2.599) N in the frame of link 2, acts at joint 2. The torques are τ_1 = 18.349 N·m and τ_2 = 1.140 N·m, both counterclockwise.](/images/dynamics/newton-euler-example.svg)
 
-Since the motion is planar, we write only the components that can be nonzero: $x$ and $y$ in the linear vectors and $z$ in $\omega$, $\dot\omega$, $N$ and $n$. The axes are parallel, so the cross products in $\dot\omega_{i+1}$ and $N_i$ vanish. The numbers are rounded to three decimal places, with four in the sums where the rounding would show.
+Since the motion is planar, we write only the components that can be nonzero: $x$ and $y$ in the linear vectors and $z$ in $\omega$, $\dot\omega$, $N$ and $n$. The axes are parallel, so the cross products in $\dot\omega_{i+1}$ and $N_i$ vanish:
+
+$$
+{}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}}_{=\,0} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
+\qquad\Longrightarrow\qquad
+\dot\omega_{i+1} = \dot\omega_i + \ddot\theta_{i+1}
+$$
+
+$$
+{}^{i}N_i = {}^{C_i}I_i\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i}\omega_i \times {}^{C_i}I_i\,{}^{i}\omega_i}}_{=\,0}
+\qquad\Longrightarrow\qquad
+N_i = I_i\,\dot\omega_i
+$$
 
 ### Starting values
 
@@ -224,6 +236,22 @@ $$
 Joint 1 is at the origin of $\{0\}$, so ${}^{1}\dot v_1$ is just the fictitious acceleration of the base, written in $\{1\}$. The center of mass, at $l_{c1}$ from the joint, adds the centripetal part, along $-X_1$, and the tangential part, along $Y_1$:
 
 $$
+{}^{1}\omega_1 = {}^{1}_{0}R\,{}^{0}\omega_0 + \dot\theta_1\,{}^{1}\hat Z_1,
+\qquad
+{}^{1}\dot\omega_1 = {}^{1}_{0}R\,{}^{0}\dot\omega_0 + {}^{1}_{0}R\,{}^{0}\omega_0 \times \dot\theta_1\,{}^{1}\hat Z_1 + \ddot\theta_1\,{}^{1}\hat Z_1
+$$
+
+$$
+{}^{1}\dot v_1 = {}^{1}_{0}R\left( {}^{0}\dot\omega_0 \times {}^{0}P_1 + {}^{0}\omega_0 \times \left( {}^{0}\omega_0 \times {}^{0}P_1 \right) + {}^{0}\dot v_0 \right)
+$$
+
+$$
+{}^{1}\dot v_{C_1} = {}^{1}\dot\omega_1 \times {}^{1}P_{C_1} + {}^{1}\omega_1 \times \left( {}^{1}\omega_1 \times {}^{1}P_{C_1} \right) + {}^{1}\dot v_1
+$$
+
+Substituting the values:
+
+$$
 \omega_1 = \dot\theta_1 = 1, \qquad \dot\omega_1 = \ddot\theta_1 = 1
 $$
 
@@ -236,6 +264,22 @@ $$
 ### Outward, link 2
 
 Joint 2 is at $l_1$ from joint 1. We compute its acceleration in $\{1\}$ and take it to $\{2\}$:
+
+$$
+{}^{2}\omega_2 = {}^{2}_{1}R\,{}^{1}\omega_1 + \dot\theta_2\,{}^{2}\hat Z_2,
+\qquad
+{}^{2}\dot\omega_2 = {}^{2}_{1}R\,{}^{1}\dot\omega_1 + {}^{2}_{1}R\,{}^{1}\omega_1 \times \dot\theta_2\,{}^{2}\hat Z_2 + \ddot\theta_2\,{}^{2}\hat Z_2
+$$
+
+$$
+{}^{2}\dot v_2 = {}^{2}_{1}R\left( {}^{1}\dot\omega_1 \times {}^{1}P_2 + {}^{1}\omega_1 \times \left( {}^{1}\omega_1 \times {}^{1}P_2 \right) + {}^{1}\dot v_1 \right)
+$$
+
+$$
+{}^{2}\dot v_{C_2} = {}^{2}\dot\omega_2 \times {}^{2}P_{C_2} + {}^{2}\omega_2 \times \left( {}^{2}\omega_2 \times {}^{2}P_{C_2} \right) + {}^{2}\dot v_2
+$$
+
+Substituting the values:
 
 $$
 \omega_2 = \dot\theta_1 + \dot\theta_2 = 3, \qquad \dot\omega_2 = \ddot\theta_1 + \ddot\theta_2 = 2
