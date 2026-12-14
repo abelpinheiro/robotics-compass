@@ -102,14 +102,47 @@ $$
 
 ![O elo i entre as juntas i e i+1. Na junta i atuam a força f_i e o momento n_i, vindos do elo i−1. Na junta i+1 atuam −f_(i+1) e −n_(i+1), as reações do elo i+1. Em tracejado, no centro de massa C_i, a força inercial F_i e o momento inercial N_i. Os vetores P_(C_i) e P_(i+1) vão da junta i até C_i e até a junta i+1.](/images/dynamics/newton-euler-link.svg)
 
-Essa resultante vem dos vizinhos do elo (o peso entra mais adiante, com as condições de contorno). Chamamos de $f_i$ a força e de $n_i$ o momento que o elo $i-1$ aplica no elo $i$, com $n_i$ tomado em torno da origem de $\{i\}$. Pela terceira lei de Newton, o elo $i+1$ devolve $-f_{i+1}$ e $-n_{i+1}$ ao elo $i$. Na figura, as setas tracejadas são a resultante das setas cheias, e não cargas a mais.
+Essa resultante vem dos vizinhos do elo (o peso entra no exemplo resolvido, pela aceleração da base). Chamamos de $f_i$ a força e de $n_i$ o momento que o elo $i-1$ aplica no elo $i$, com $n_i$ tomado em torno da origem de $\{i\}$. Pela terceira lei de Newton, o elo $i+1$ devolve $-f_{i+1}$ e $-n_{i+1}$ ao elo $i$. Na figura, as setas tracejadas são a resultante das setas cheias, e não cargas a mais.
 
 #### Caso estático
 
-Comecemos pelo caso mais simples: o robô parado, sem gravidade, com uma força na ponta. Nada acelera, então $F_i = N_i = 0$, e cada elo só transmite a carga que recebe. A força muda apenas de referencial. O momento ganha a parcela $P_{i+1} \times f_{i+1}$, porque a força em $i+1$ tem um braço de alavanca até a junta $i$:
+Comecemos pelo caso mais simples: o robô parado, sem gravidade, com uma força na ponta. Nada acelera, então a resultante inercial é nula ($F_i = 0$ e $N_i = 0$), e as cargas que os vizinhos aplicam no elo precisam se equilibrar. Sobram as quatro setas cheias da figura: $f_i$ e $n_i$, que o elo $i-1$ aplica na junta $i$, e $-f_{i+1}$ e $-n_{i+1}$, que o elo $i+1$ aplica na junta $i+1$.
+
+**Equilíbrio de forças.** A soma das forças no elo deve dar zero:
 
 $$
-{}^{i}f_i = {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}, \qquad {}^{i}n_i = {}^{i}_{i+1}R\,{}^{i+1}n_{i+1} + {}^{i}P_{i+1} \times {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
+f_i + (-f_{i+1}) = 0 \qquad\Longrightarrow\qquad f_i = f_{i+1}
+$$
+
+A força atravessa o elo sem mudar. Para escrevê-la nas coordenadas de $\{i\}$, usamos ${}^{i}_{i+1}R$ apenas para trocar de referencial o vetor que veio escrito em $\{i+1\}$:
+
+$$
+{}^{i}f_i = {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
+$$
+
+**Equilíbrio de momentos.** Para o elo não começar a girar, a soma dos momentos em torno da junta $i$ (a origem de $\{i\}$) também precisa dar zero. A força $f_i$ atua na própria junta $i$: sem braço de alavanca, ela não gera momento em torno dela.
+
+Imagine que você segura uma barra rígida pela extremidade $\{i\}$, o seu ombro, e que alguém aplica uma carga na outra ponta, $\{i+1\}$, a sua mão. O ombro sente dois efeitos vindos da ponta:
+
+1. **O momento puro ($-n_{i+1}$):** se alguém torce a sua mão, esse giro chega direto ao ombro.
+2. **A alavanca da força ($P_{i+1} \times (-f_{i+1})$):** mesmo que ninguém torça a sua mão, empurrá-la a uma distância $P_{i+1}$ do ombro gera um momento nele (momento = braço × força).
+
+Somando os momentos em torno da junta $i$:
+
+$$
+\sum M_{i} = n_i + (-n_{i+1}) + P_{i+1} \times (-f_{i+1}) = 0
+$$
+
+Isolando $n_i$:
+
+$$
+n_i = n_{i+1} + P_{i+1} \times f_{i+1}
+$$
+
+Por fim, escrevemos todos os vetores em $\{i\}$. O vetor $P_{i+1}$ já está nesse referencial; $n_{i+1}$ e $f_{i+1}$ chegam escritos em $\{i+1\}$ e são levados para $\{i\}$ por ${}^{i}_{i+1}R$:
+
+$$
+{}^{i}n_i = {}^{i}_{i+1}R\,{}^{i+1}n_{i+1} + {}^{i}P_{i+1} \times {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
 $$
 
 Das três componentes de $n_i$, o motor de uma junta rotacional faz apenas a que está ao longo do seu eixo; a estrutura suporta as outras. Se a ponta aplica $F$ no ambiente (a força e o momento, com seis componentes), essa recursão tem de dar o mesmo resultado da dualidade da [Jacobiana](/lessons/kinematics/jacobians):
@@ -149,27 +182,11 @@ $$
 \tau_i = {}^{i}n_i^{T}\,{}^{i}\hat Z_i \ \text{(rotacional)}, \qquad \tau_i = {}^{i}f_i^{T}\,{}^{i}\hat Z_i \ \text{(prismática)}
 $$
 
-### Condições de contorno
-
-Falta dizer por onde cada passagem começa. A base está parada, então $\omega_0$ e $\dot\omega_0$ são nulas. Se a ponta se move livre, sem tocar em nada, a carga depois do último elo é zero. Se ela empurra o ambiente, $f_{n+1}$ e $n_{n+1}$ são a força e o momento que o robô aplica nele.
-
-E a gravidade? Em vez de somar o peso de cada elo, usamos o **truque da gravidade (gravity trick)**: fingimos que a base acelera com $-\mathbf{g}$, isto é, para cima. Quem está em um elevador que arranca para cima se sente mais pesado, e o efeito é o mesmo do peso. A aceleração fictícia se propaga para todos os elos e cada $F_i$ já inclui a força que sustenta o peso do elo. Aqui, $\mathbf{g}$ é o vetor da gravidade, que aponta para baixo:
-
-$$
-{}^{0}\omega_0 = {}^{0}\dot\omega_0 = 0, \qquad {}^{0}\dot v_0 = -\,\mathbf{g}, \qquad {}^{n+1}f_{n+1} = {}^{n+1}n_{n+1} = 0
-$$
-
-O algoritmo é numérico: com números nas juntas, saem números nos motores, e o custo cresce linearmente com o número de juntas. Se, em vez de números, levarmos símbolos pelas duas passagens, os torques se organizam sempre na mesma forma, o assunto da lição Equações de movimento:
-
-$$
-M(q)\,\ddot q + C(q,\dot q)\,\dot q + g(q) = \tau
-$$
-
 ## Visualização
 
 Ajuste as posições, velocidades e acelerações das juntas e percorra as etapas com os botões. Na passagem para fora aparecem, em cada elo, $\omega$, $\dot\omega$ (indicada por $\alpha$) e a seta laranja da aceleração do centro de massa. Na passagem para dentro, a seta vermelha é a força na junta e o arco azul é o torque.
 
-Um detalhe de leitura: a seta laranja é a aceleração **real**, e o peso (cinza) é desenhado à parte. Na recursão acima, a gravidade entra pela base, e $\dot v_{C_i}$ inclui a aceleração fictícia. Os dois caminhos dão os mesmos $f$, $n$ e $\tau$.
+Um detalhe de leitura: a seta laranja é a aceleração **real**, e o peso (cinza) é desenhado à parte. Na recursão, a gravidade pode entrar pela base, como no exemplo resolvido, e então $\dot v_{C_i}$ inclui a aceleração fictícia. Os dois caminhos dão os mesmos $f$, $n$ e $\tau$.
 
 Experimente:
 
@@ -192,12 +209,22 @@ I = (0.08,\ 0.05)\ \mathrm{kg\,m^2}, \quad g = 9.81\ \mathrm{m/s^2}
 $$
 
 $$
-\theta = (30^\circ,\ 60^\circ), \qquad \dot\theta = (1,\ 2)\ \mathrm{rad/s}, \qquad \ddot\theta = (1,\ 1)\ \mathrm{rad/s^2}, \qquad {}^{0}\dot v_0 = [\,0,\ 9.81,\ 0\,]^{T}
+\theta = (30^\circ,\ 60^\circ), \qquad \dot\theta = (1,\ 2)\ \mathrm{rad/s}, \qquad \ddot\theta = (1,\ 1)\ \mathrm{rad/s^2}
 $$
 
 ![O braço 2R planar do exemplo, com θ_1 = 30° e θ_2 = 60°, de modo que o elo 2 fica na vertical. A força f_1, de componentes (10.505, 26.125) N no referencial do elo 1, atua na junta 1; a força f_2, de componentes (7.891, 2.599) N no referencial do elo 2, atua na junta 2. Os torques são τ_1 = 18.349 N·m e τ_2 = 1.140 N·m, ambos no sentido anti-horário.](/images/dynamics/newton-euler-example.svg)
 
 Como o movimento é no plano, escrevemos só as componentes que podem ser não nulas: $x$ e $y$ nos vetores lineares e $z$ em $\omega$, $\dot\omega$, $N$ e $n$. Os eixos são paralelos, então os produtos vetoriais de $\dot\omega_{i+1}$ e $N_i$ se anulam. Os números são arredondados a três casas, com quatro nas somas em que o arredondamento apareceria.
+
+### Pontos de partida
+
+Cada passagem começa de valores conhecidos. A base está parada, então $\omega_0 = \dot\omega_0 = 0$. A ponta se move livre, sem tocar em nada, então a carga depois do último elo é nula: $f_3 = n_3 = 0$.
+
+Para a gravidade, usamos o **truque da gravidade**: em vez de somar o peso de cada elo, fingimos que a base acelera para cima com $g$. Quem está em um elevador que arranca para cima se sente mais pesado, e o efeito é o mesmo do peso. A aceleração fictícia se propaga para todos os elos, e cada $F_i$ já inclui a força que sustenta o peso do elo. Como a gravidade está ao longo de $-Y_0$:
+
+$$
+{}^{0}\omega_0 = {}^{0}\dot\omega_0 = 0, \qquad {}^{0}\dot v_0 = -\,\mathbf{g} = [\,0,\ 9.81,\ 0\,]^{T}, \qquad f_3 = n_3 = 0
+$$
 
 ### Para fora, elo 1
 
