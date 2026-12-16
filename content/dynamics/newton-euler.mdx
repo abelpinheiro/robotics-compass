@@ -125,14 +125,7 @@ $$
 {}^{i}f_i = {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
 $$
 
-**Moment balance.** For the link not to start rotating, the sum of the moments about joint $i$ (the origin of $\{i\}$) must also be zero. The force $f_i$ acts at joint $i$ itself: with no lever arm, it produces no moment about it.
-
-Imagine you hold a rigid bar by the end $\{i\}$, your shoulder, and someone applies a load at the other end, $\{i+1\}$, your hand. The shoulder feels two effects coming from the tip:
-
-1. **The pure moment ($-n_{i+1}$):** if someone twists your hand, that twist goes straight to the shoulder.
-2. **The lever of the force ($P_{i+1} \times (-f_{i+1})$):** even if no one twists your hand, pushing it at a distance $P_{i+1}$ from the shoulder produces a moment there (moment = lever arm × force).
-
-Adding up the moments about joint $i$:
+**Moment balance.** For the link not to start rotating, the sum of the moments about joint $i$ (the origin of $\{i\}$) must also be zero. Adding up the moments about joint $i$:
 
 $$
 \sum M_{i} = n_i + (-n_{i+1}) + P_{i+1} \times (-f_{i+1}) = 0
