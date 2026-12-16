@@ -207,9 +207,10 @@ $$
 Since the motion is planar, we write only the components that can be nonzero: $x$ and $y$ in the linear vectors and $z$ in $\omega$, $\dot\omega$, $N$ and $n$. The joint axes are parallel, so $\omega_i$ and $\hat Z_{i+1}$ have the same direction, and the cross product in $\dot\omega_{i+1}$ vanishes. The one in $N_i$ vanishes too, because $Z$ is a principal axis of inertia of each link, and ${}^{C_i}I_i\,{}^{i}\omega_i$ has the same direction as ${}^{i}\omega_i$:
 
 $$
-{}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}}_{=\,0} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
-\qquad\Longrightarrow\qquad
-\dot\omega_{i+1} = \dot\omega_i + \ddot\theta_{i+1}
+\begin{aligned}
+{}^{i+1}\dot\omega_{i+1} &= {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}}_{=\,0} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1} \\
+\Longrightarrow\quad \dot\omega_{i+1} &= \dot\omega_i + \ddot\theta_{i+1}
+\end{aligned}
 $$
 
 $$
