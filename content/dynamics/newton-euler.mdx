@@ -56,6 +56,8 @@ $$
 {}^{i+1}\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\omega_i + \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
 $$
 
+![Two links connected by revolute joint i+1, with the axes Z_i and Z_(i+1) vertical. Link i rotates with angular velocity ω_i about Z_i, and the vector P_(i+1) goes from the origin of {i} to the origin of {i+1}. The angle θ_(i+1) is measured from X_i to X_(i+1), which runs along link i+1. Two arrows are stacked on the axis Z_(i+1): ω_i, inherited from link i, and θ̇_(i+1) Z_(i+1), added by the joint. Next to them, the arrow ω_(i+1) is as long as the two together.](/images/dynamics/newton-euler-revolute-joint.svg)
+
 Differentiating, besides the two angular accelerations, a cross product appears. It exists because the axis $\hat Z_{i+1}$ is carried by link $i$: even with constant $\dot\theta_{i+1}$, the angular velocity of the joint changes direction. In a planar arm, all joint axes are parallel: ${}^{i+1}_{i}R\,{}^{i}\omega_i$ has the same direction as ${}^{i+1}\hat Z_{i+1}$, and the cross product ${}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}$ is zero.
 
 $$
@@ -84,6 +86,8 @@ $$
 &+ \underbrace{2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\text{Coriolis}} + \underbrace{\ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{sliding} \\ \text{acceleration}}}
 \end{aligned}
 $$
+
+![Link i rotates with angular velocity ω_i about the vertical axis Z_i, and link i+1 slides out of it along the horizontal axis Z_(i+1), with velocity ḋ_(i+1) Z_(i+1). The vector P_(i+1) goes from the origin of {i} to the origin of {i+1}, which is fixed to link i+1. At that origin, the angular velocity ω_(i+1) equals ω_i, and the Coriolis acceleration, 2 ω_(i+1) × ḋ_(i+1) Z_(i+1), is horizontal and perpendicular to the sliding, pointing to the side the link is turning toward.](/images/dynamics/newton-euler-prismatic-joint.svg)
 
 #### Center of mass of the link
 

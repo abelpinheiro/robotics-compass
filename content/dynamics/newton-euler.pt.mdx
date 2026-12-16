@@ -56,6 +56,8 @@ $$
 {}^{i+1}\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\omega_i + \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
 $$
 
+![Dois elos ligados pela junta rotacional i+1, com os eixos Z_i e Z_(i+1) na vertical. O elo i gira com velocidade angular ω_i em torno de Z_i, e o vetor P_(i+1) vai da origem de {i} à origem de {i+1}. O ângulo θ_(i+1) é medido de X_i até X_(i+1), que segue o elo i+1. Sobre o eixo Z_(i+1) estão empilhadas duas setas: ω_i, herdada do elo i, e θ̇_(i+1) Z_(i+1), acrescentada pela junta. Ao lado delas, a seta ω_(i+1) tem o comprimento das duas somadas.](/images/dynamics/newton-euler-revolute-joint.pt.svg)
+
 Derivando, além das duas acelerações angulares surge um produto vetorial. Ele existe porque o eixo $\hat Z_{i+1}$ é carregado pelo elo $i$: mesmo com $\dot\theta_{i+1}$ constante, a velocidade angular da junta muda de direção. Em um braço planar, todos os eixos de junta são paralelos: ${}^{i+1}_{i}R\,{}^{i}\omega_i$ tem a mesma direção de ${}^{i+1}\hat Z_{i+1}$, e o produto vetorial ${}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}$ é nulo.
 
 $$
@@ -84,6 +86,8 @@ $$
 &+ \underbrace{2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\text{Coriolis}} + \underbrace{\ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{aceleração do} \\ \text{deslizamento}}}
 \end{aligned}
 $$
+
+![O elo i gira com velocidade angular ω_i em torno do eixo vertical Z_i, e o elo i+1 desliza para fora dele ao longo do eixo horizontal Z_(i+1), com velocidade ḋ_(i+1) Z_(i+1). O vetor P_(i+1) vai da origem de {i} à origem de {i+1}, que está presa ao elo i+1. Nessa origem, a velocidade angular ω_(i+1) é igual a ω_i, e a aceleração de Coriolis, 2 ω_(i+1) × ḋ_(i+1) Z_(i+1), é horizontal e perpendicular ao deslizamento, apontando para o lado em que o elo gira.](/images/dynamics/newton-euler-prismatic-joint.pt.svg)
 
 #### Centro de massa do elo
 
