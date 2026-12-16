@@ -187,6 +187,8 @@ $$
 I_{\text{eixo}} = \int_{V} r^{2}\,\rho\,dv \tag{10}
 $$
 
+onde $r$ é a distância de cada elemento de volume $dv$ até o eixo de rotação, medida perpendicularmente a ele.
+
 ### Tensor de inércia
 
 Em 3D, um corpo rígido pode girar em torno de qualquer combinação dos eixos $X$, $Y$ e $Z$. Além disso, se a massa não estiver distribuída de forma simétrica em relação ao eixo $X$, girá-lo em torno desse eixo pode gerar torques reativos nos eixos $Y$ e $Z$. Assim, substituímos o escalar por uma matriz simétrica $3 \times 3$ chamada **tensor de inércia** (${}^{A}I$):
@@ -233,6 +235,36 @@ $$
 $$
 
 ![Um elo de massa m preso a uma junta. O referencial {A} fica no eixo da junta e o referencial {C} no centro de massa do elo; os dois têm a mesma orientação, então X_A é paralelo a X_C, Y_A a Y_C, e os eixos Z, saindo do plano, são paralelos. O vetor P_C vai de {A} até {C}; suas componentes x_c ao longo de X e y_c ao longo de Y formam um triângulo retângulo, e a componente z_c fica na direção do olhar. À direita: A I = C I + m (P_C^T P_C 1_3 − P_C P_C^T), e o termo zz, A I_zz = C I_zz + m (x_c² + y_c²), em que x_c² + y_c² é o quadrado da distância entre os dois eixos Z.](/images/dynamics/rigid-body-inertia-parallel-axis.svg)
+
+Para ver de onde vem a parcela extra, vamos deduzir o elemento $zz$, a inércia em torno do eixo $Z$. Sejam $(x, y)$ as coordenadas de um elemento de massa em $\{A\}$ e $(x', y')$ as coordenadas do mesmo elemento em $\{C\}$. Como os dois referenciais têm a mesma orientação, basta somar o deslocamento $P_C$ para passar de um ao outro:
+
+$$
+x = x' + x_c, \qquad y = y' + y_c
+$$
+
+Substituindo na integral de $I_{zz}$ e abrindo os quadrados:
+
+$$
+\begin{aligned}
+{}^{A}I_{zz} &= \int_{V} \left(x^2 + y^2\right)\rho\,dv = \int_{V} \left[(x' + x_c)^2 + (y' + y_c)^2\right]\rho\,dv\\[6pt]
+&= \underbrace{\int_{V} \left(x'^2 + y'^2\right)\rho\,dv}_{{}^{C}I_{zz}} + \left(x_c^2 + y_c^2\right)\underbrace{\int_{V} \rho\,dv}_{m} + 2x_c\underbrace{\int_{V} x'\rho\,dv}_{0} + 2y_c\underbrace{\int_{V} y'\rho\,dv}_{0}
+\end{aligned}
+$$
+
+As duas últimas integrais são nulas porque a origem de $\{C\}$ é o próprio centro de massa. Pela equação (9), elas valem $m$ vezes as coordenadas do centro de massa em $\{C\}$, que são zero. Sobra:
+
+$$
+{}^{A}I_{zz} = {}^{C}I_{zz} + m\,d^2, \qquad d^2 = x_c^2 + y_c^2
+$$
+
+onde $d$ é a distância entre os dois eixos $Z$. Repetindo a conta para os outros elementos do tensor, chegamos à forma matricial em (13).
+
+As duas parcelas correspondem a dois movimentos que acontecem juntos quando o elo gira em torno da junta:
+
+- ${}^{C}I_{zz}$: o elo gira em torno do próprio centro de massa.
+- $m\,d^2$: o centro de massa percorre um círculo de raio $d$ em torno da junta, como se toda a massa $m$ estivesse concentrada nele.
+
+Como $m\,d^2$ nunca é negativo, o eixo que passa pelo centro de massa é o de menor inércia entre todos os eixos paralelos a ele. É o caso da vassoura: segurá-la pela ponta do cabo aumenta $d$ e, com isso, a resistência ao giro.
 
 ### Mudança de orientação e eixos principais
 

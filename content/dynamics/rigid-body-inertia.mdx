@@ -187,6 +187,8 @@ $$
 I_{\text{axis}} = \int_{V} r^{2}\,\rho\,dv \tag{10}
 $$
 
+where $r$ is the distance from each volume element $dv$ to the rotation axis, measured perpendicular to it.
+
 ### Inertia tensor
 
 In 3D, a rigid body can spin about any combination of the $X$, $Y$ and $Z$ axes. Moreover, if the mass is not distributed symmetrically about the $X$ axis, spinning it about that axis can produce reaction torques about the $Y$ and $Z$ axes. We therefore replace the scalar with a symmetric $3 \times 3$ matrix called the **inertia tensor** (${}^{A}I$):
@@ -233,6 +235,36 @@ $$
 $$
 
 ![A link of mass m hinged at a joint. Frame {A} sits on the joint axis and frame {C} at the link's center of mass; both have the same orientation, so X_A is parallel to X_C, Y_A to Y_C, and the Z axes, out of the page, are parallel. The vector P_C goes from {A} to {C}; its components x_c along X and y_c along Y form a right triangle, and its z_c component lies along the viewing direction. On the right: A I = C I + m (P_C^T P_C 1_3 − P_C P_C^T), and its zz entry A I_zz = C I_zz + m (x_c² + y_c²), where x_c² + y_c² is the squared distance between the two Z axes.](/images/dynamics/rigid-body-inertia-parallel-axis.svg)
+
+To see where the extra term comes from, let us derive the $zz$ element, the inertia about the $Z$ axis. Let $(x, y)$ be the coordinates of a mass element in $\{A\}$ and $(x', y')$ the coordinates of the same element in $\{C\}$. Since the two frames have the same orientation, adding the offset $P_C$ takes us from one to the other:
+
+$$
+x = x' + x_c, \qquad y = y' + y_c
+$$
+
+Substituting into the integral for $I_{zz}$ and expanding the squares:
+
+$$
+\begin{aligned}
+{}^{A}I_{zz} &= \int_{V} \left(x^2 + y^2\right)\rho\,dv = \int_{V} \left[(x' + x_c)^2 + (y' + y_c)^2\right]\rho\,dv\\[6pt]
+&= \underbrace{\int_{V} \left(x'^2 + y'^2\right)\rho\,dv}_{{}^{C}I_{zz}} + \left(x_c^2 + y_c^2\right)\underbrace{\int_{V} \rho\,dv}_{m} + 2x_c\underbrace{\int_{V} x'\rho\,dv}_{0} + 2y_c\underbrace{\int_{V} y'\rho\,dv}_{0}
+\end{aligned}
+$$
+
+The last two integrals are zero because the origin of $\{C\}$ is the center of mass itself. By equation (9), they equal $m$ times the coordinates of the center of mass in $\{C\}$, which are zero. What remains is:
+
+$$
+{}^{A}I_{zz} = {}^{C}I_{zz} + m\,d^2, \qquad d^2 = x_c^2 + y_c^2
+$$
+
+where $d$ is the distance between the two $Z$ axes. Repeating the calculation for the other elements of the tensor gives the matrix form in (13).
+
+The two terms correspond to two motions that happen together when the link rotates about the joint:
+
+- ${}^{C}I_{zz}$: the link rotates about its own center of mass.
+- $m\,d^2$: the center of mass travels along a circle of radius $d$ around the joint, as if all the mass $m$ were concentrated there.
+
+Since $m\,d^2$ is never negative, the axis through the center of mass has the smallest inertia among all axes parallel to it. This is the case of the broom: holding it by the end of the handle increases $d$ and, with it, the resistance to rotation.
 
 ### Change of orientation and principal axes
 
