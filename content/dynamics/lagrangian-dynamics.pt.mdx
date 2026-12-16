@@ -3,12 +3,14 @@ title: "Dinâmica lagrangiana"
 area: dynamics
 slug: lagrangian-dynamics
 order: 2
-summary: ""
+summary: "Calcular os torques das juntas a partir das energias cinética e potencial do corpo rígido"
 ---
 
 import LagrangeChainVizEmbed from "@/components/viz/lagrange/LagrangeChainVizEmbed";
 
-{/* TODO(author): pergunta motivadora (opcional), com <MotivatingQuestion answer="#definicao-formal">. */}
+<MotivatingQuestion answer="#definicao-formal">
+Se só queremos os torques dos motores, precisamos mesmo calcular todas as forças entre os elos?
+</MotivatingQuestion>
 
 ## Intuição
 
@@ -25,7 +27,7 @@ Iremos ver no final que esta metodologia obtém os mesmos resultados da formula�
 A lagrangiana de um sistema mecânico é a diferença entre a sua energia cinética $T$ e a sua energia potencial $U$. Escrita em função das coordenadas generalizadas $q$, que são os ângulos $\theta_i$ ou os deslocamentos $d_i$ das juntas, ela é definida como:
 
 $$
-\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q)
+\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q) \tag{1}
 $$
 
 ### As equações de Euler–Lagrange
@@ -33,60 +35,114 @@ $$
 Para cada junta $k$ ($k = 1, \dots, n$), o torque $\tau_k$ exercido pelo atuador é obtido aplicando o operador diferencial de Euler–Lagrange sobre $\mathcal{L}$ (numa junta prismática, $\tau_k$ é uma força):
 
 $$
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k \tag{2}
 $$
 
 A gravidade não aparece em $\tau_k$: o seu efeito já está em $U$, dentro de $\mathcal{L}$. Do lado direito ficam só os esforços que não vêm de uma energia potencial, como os dos motores.
 
 ### Um exemplo: um elo
 
-Para começar, um único elo que gira em torno da junta, com $\theta$ medido a partir da horizontal. O centro de massa está a $l_c$ da junta: ele se move com velocidade $l_c\,\dot\theta$ e fica à altura $l_c\sin\theta$. Então:
+Para começar, um único elo que gira em torno da junta, com $\theta$ medido a partir da horizontal. O elo tem massa $m$, e o seu centro de massa $C$ está a $l_c$ da junta. $I$ é o momento de inércia em torno do eixo $Z$ que passa por $C$.
+
+**Energia cinética.** O elo faz dois movimentos ao mesmo tempo, e cada um tem a sua energia. O centro de massa se desloca com velocidade $v_C = l_c\,\dot\theta$, o que dá a energia de translação:
+
+$$
+\tfrac12\,m\,v_C^2 = \tfrac12\,m\,(l_c\,\dot\theta)^2 = \tfrac12\,m\,l_c^2\,\dot\theta^2
+$$
+
+O elo também gira em torno do centro de massa, com velocidade angular $\dot\theta$, o que dá a energia de rotação:
+
+$$
+\tfrac12\,I\,\dot\theta^2
+$$
+
+Somando as duas e colocando $\tfrac12\,\dot\theta^2$ em evidência:
+
+$$
+T = \tfrac12\,m\,l_c^2\,\dot\theta^2 + \tfrac12\,I\,\dot\theta^2 = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 \tag{3}
+$$
+
+O termo $m\,l_c^2 + I$ é o momento de inércia do elo em torno da junta. É o [teorema dos eixos paralelos](/lessons/dynamics/rigid-body-inertia#teorema-dos-eixos-paralelos), em que a distância entre os dois eixos é $l_c$.
+
+**Energia potencial.** O centro de massa fica à altura $l_c\sin\theta$ da junta:
+
+$$
+U = m\,g\,l_c\sin\theta
+$$
+
+**Lagrangiana.** Substituindo $T$ e $U$ em (1):
 
 $$
 \mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
 $$
 
-$$
-\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\dot\theta,
-\qquad
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\ddot\theta,
-\qquad
-\frac{\partial \mathcal{L}}{\partial \theta} = -\,m\,g\,l_c\cos\theta
-$$
+**Derivadas.** A equação (2) pede três derivadas. Nas parciais, $\theta$ e $\dot\theta$ são tratados como variáveis independentes: $\dot\theta$ só aparece em $T$, e $\theta$ só aparece em $U$. Na derivada no tempo, $m$, $l_c$ e $I$ são constantes, e só $\dot\theta$ varia:
 
 $$
-\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
+\begin{aligned}
+\frac{\partial \mathcal{L}}{\partial \dot\theta} &= (m\,l_c^2 + I)\,\dot\theta \\[1em]
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} &= (m\,l_c^2 + I)\,\ddot\theta \\[1em]
+\frac{\partial \mathcal{L}}{\partial \theta} &= -\,m\,g\,l_c\cos\theta
+\end{aligned}
 $$
+
+**Torque.** Substituindo em (2), o sinal negativo da equação cancela o de $\partial\mathcal{L}/\partial\theta$:
+
+$$
+\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta \tag{4}
+$$
+
+O primeiro termo é o torque que acelera o elo. O segundo é o que sustenta o seu peso.
 
 ### Energia de um manipulador
 
 Pelo teorema de König, a energia cinética total $T$ de um elo rígido se decompõe perfeitamente na soma da energia de translação do centro de massa com a energia de rotação em torno dele:
 
 $$
-T = \tfrac12\,m\,v_C^{T}v_C + \tfrac12\,\omega^{T}\,{}^{C}I\,\omega
+T = \tfrac12\,m\,v_C^{T}v_C + \tfrac12\,\omega^{T}\,{}^{C}I\,\omega \tag{5}
 $$
 
-{/* TODO(author): para o elo i, a mesma energia cinética mais a energia potencial; g é o vetor da gravidade na base. */}
+O exemplo de um elo é o caso plano dessa fórmula: $v_C^{T}v_C = l_c^2\,\dot\theta^2$ e $\omega^{T}\,{}^{C}I\,\omega = I\,\dot\theta^2$.
+
+Em um manipulador, aplicamos a fórmula a cada elo $i$. Escrevemos a velocidade angular em $\{i\}$, porque nesse referencial o tensor ${}^{C_i}I_i$ é constante. A energia potencial é o peso do elo multiplicado pela altura do seu centro de massa. Com o vetor da gravidade $\mathbf{g}$ e a posição ${}^{0}P_{C_i}$ escritos na base:
 
 $$
 T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,{}^{i}\omega_i^{T}\,{}^{C_i}I_i\,{}^{i}\omega_i,
 \qquad
-U_i = -\,m_i\,\mathbf{g}^{T}\,{}^{0}P_{C_i}
+U_i = -\,m_i\,\mathbf{g}^{T}\,{}^{0}P_{C_i} \tag{6}
 $$
 
-{/* TODO(author): Jacobianas do centro de massa de cada elo. */}
+O sinal negativo aparece porque $\mathbf{g}$ aponta para baixo: quanto mais alto o centro de massa, maior é $U_i$.
+
+Falta escrever $v_{C_i}$ e $\omega_i$ em função das velocidades das juntas $\dot q$. Quem faz essa passagem é a [Jacobiana](/lessons/kinematics/jacobians), calculada para o centro de massa do elo $i$ em vez da ponta. $J_{v_i}$ dá a velocidade linear, e $J_{\omega_i}$, a angular. As colunas das juntas que vêm depois do elo $i$ são nulas, porque elas não movem esse elo:
 
 $$
-v_{C_i} = J_{v_i}(q)\,\dot q, \qquad \omega_i = J_{\omega_i}(q)\,\dot q
+v_{C_i} = J_{v_i}(q)\,\dot q, \qquad \omega_i = J_{\omega_i}(q)\,\dot q \tag{7}
+$$
+
+Essas velocidades estão escritas na base. Para usar $\omega_i$ em (6), nós a levamos para $\{i\}$: ${}^{i}\omega_i = {}^{0}_{i}R^{T}\,\omega_i$. Substituindo (7) em (6):
+
+$$
+T_i = \tfrac12\,m_i\,\dot q^{T}J_{v_i}^{T}J_{v_i}\,\dot q + \tfrac12\,\dot q^{T}J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i}\,\dot q
+$$
+
+Somando todos os elos e colocando $\dot q^{T}$ e $\dot q$ em evidência:
+
+$$
+T = \tfrac12\,\dot q^{T} M(q)\,\dot q \tag{8}
 $$
 
 $$
-T = \tfrac12\,\dot q^{T} M(q)\,\dot q,
-\qquad
-M(q) = \sum_{i=1}^{n} \left( m_i\,J_{v_i}^{T}J_{v_i} + J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i} \right)
+M(q) = \sum_{i=1}^{n} \left( m_i\,J_{v_i}^{T}J_{v_i} + J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i} \right) \tag{9}
 $$
+
+Na próxima lição, [Equações de movimento](/lessons/dynamics/equations-of-motion), veremos o que $M(q)$ representa.
+
+{/* Oculto a pedido do autor (dez. 2026): usa a matriz de inércia, que fica para a lição Equações de movimento.
 
 ### Forma geral para o manipulador
+
+No exemplo de um elo, derivamos $\mathcal{L}$ diretamente. Também podemos fazer essas derivadas uma única vez, com $T$ escrita como em (8), e o resultado vale para qualquer manipulador. Abaixo, $M_{kj}$ é o elemento da linha $k$ e da coluna $j$ de $M(q)$, e todas as somas vão de $1$ a $n$:
 
 <Proof title="De Euler–Lagrange à forma matricial">
 <ProofStep>
@@ -95,7 +151,7 @@ $$
 \frac{\partial \mathcal{L}}{\partial \dot q_k} = \sum_j M_{kj}\,\dot q_j
 $$
 
-<Why>{/* TODO(author): U não depende de q̇; M é simétrica. */}</Why>
+<Why>$U$ não depende de $\dot q$, então só $T = \tfrac12 \sum_{i,j} M_{ij}\,\dot q_i\,\dot q_j$ entra. Nessa soma, $\dot q_k$ aparece quando $i = k$ e quando $j = k$. Como $M$ é simétrica, as duas parcelas são iguais, e o fator 2 cancela o $\tfrac12$.</Why>
 </ProofStep>
 <ProofStep>
 
@@ -103,7 +159,7 @@ $$
 \frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} = \sum_j M_{kj}\,\ddot q_j + \sum_{i,j} \frac{\partial M_{kj}}{\partial q_i}\,\dot q_i\,\dot q_j
 $$
 
-<Why>{/* TODO(author): M depende de q, que depende do tempo. */}</Why>
+<Why>Regra do produto: $\dot q_j$ varia no tempo, e $M_{kj}$ também, porque depende de $q$. Pela regra da cadeia, $\dot M_{kj} = \sum_i \frac{\partial M_{kj}}{\partial q_i}\,\dot q_i$.</Why>
 </ProofStep>
 <ProofStep>
 
@@ -111,7 +167,7 @@ $$
 \frac{\partial \mathcal{L}}{\partial q_k} = \tfrac12 \sum_{i,j} \frac{\partial M_{ij}}{\partial q_k}\,\dot q_i\,\dot q_j - \frac{\partial U}{\partial q_k}
 $$
 
-<Why>{/* TODO(author) */}</Why>
+<Why>Aqui $\dot q$ fica fixo. Em $T$, só $M$ depende de $q_k$. $U$ também depende de $q_k$ e entra com sinal negativo, porque $\mathcal{L} = T - U$.</Why>
 </ProofStep>
 <ProofStep>
 
@@ -121,21 +177,36 @@ $$
 c_{ijk} = \tfrac12\left( \frac{\partial M_{kj}}{\partial q_i} + \frac{\partial M_{ki}}{\partial q_j} - \frac{\partial M_{ij}}{\partial q_k} \right)
 $$
 
-<Why>{/* TODO(author): simetrizar a soma em i e j (símbolos de Christoffel). */}</Why>
+<Why>Substituímos os passos 2 e 3 na equação (2). Trocar os nomes dos índices $i$ e $j$ não muda a soma do passo 2, então podemos escrevê-la como a média das duas versões: $\tfrac12 \sum_{i,j} \left( \frac{\partial M_{kj}}{\partial q_i} + \frac{\partial M_{ki}}{\partial q_j} \right) \dot q_i\,\dot q_j$. Os coeficientes $c_{ijk}$ são os **símbolos de Christoffel**.</Why>
 </ProofStep>
 </Proof>
+
+O último passo dá uma equação para cada junta $k$. Para escrever as $n$ equações de uma vez, reunimos os $c_{ijk}$ na matriz $C(q,\dot q)$ e as derivadas de $U$ no vetor $g(q)$, o dos torques da gravidade (não confundir com a aceleração $\mathbf{g}$):
 
 $$
 C_{kj}(q,\dot q) = \sum_i c_{ijk}\,\dot q_i, \qquad g_k(q) = \frac{\partial U}{\partial q_k}
 $$
 
-### Energia total e trabalho dos motores
-
-{/* TODO(author): aqui sim há um balanço de energia; serve para verificar o resultado. */}
+As equações de todas as juntas ficam em uma só:
 
 $$
-E = T + U, \qquad \dot E = \dot q^{T}\tau
+\tau = M(q)\,\ddot q + C(q,\dot q)\,\dot q + g(q)
 $$
+
+$M\,\ddot q$ é o torque que acelera os elos. $C\,\dot q$ reúne os termos de Coriolis, com produtos de velocidades de juntas diferentes, e os centrífugos, com velocidades ao quadrado. $g$ sustenta o peso. A próxima lição, [Equações de movimento](/lessons/dynamics/equations-of-motion), parte dessa forma.
+
+### Forma matricial
+
+$$
+\begin{aligned}
+\begin{bmatrix} \tau_1 \\ \tau_2 \end{bmatrix} ={}&
+\underbrace{\begin{bmatrix} M_{11} & M_{12} \\ M_{12} & M_{22} \end{bmatrix}}_{M(q)}
+\begin{bmatrix} \ddot\theta_1 \\ \ddot\theta_2 \end{bmatrix}
++ \underbrace{\begin{bmatrix} -h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\ h\,\dot\theta_1^2 \end{bmatrix}}_{C(q,\dot q)\,\dot q} \\
+&+ \underbrace{\begin{bmatrix} (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \\ m_2\,g\,l_{c2}\,c_{12} \end{bmatrix}}_{g(q)}
+\end{aligned}
+$$
+*/}
 
 ## Visualização
 
@@ -161,23 +232,30 @@ $$
 
 ![O braço 2R planar do exemplo, com θ_1 = 30° e θ_2 = 60°, de modo que o elo 2 fica na vertical. As setas azuis são as velocidades dos centros de massa, v_C1 = 0.50 m/s e v_C2 = 1.91 m/s, que formam a energia cinética; as linhas verdes marcam as alturas acima da base, y_C1 = 0.25 m e y_C2 = 0.90 m, que formam a energia potencial. Os torques são τ_1 = 18.349 N·m e τ_2 = 1.140 N·m, ambos no sentido anti-horário.](/images/dynamics/lagrangian-example.svg)
 
-### Energias
+### Roteiro
 
-Cada elo contribui com a sua energia cinética, pelo teorema de König (veja Energia de um manipulador), e com a sua energia potencial, dada pela altura do seu centro de massa. Com $\mathbf{g} = [\,0,\ -g,\ 0\,]^T$ e a velocidade angular ao longo de $Z$:
+A equação (2) precisa das energias, e a energia cinética precisa das velocidades. Por isso, começamos pelas posições:
 
-$$
-T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,I_i\,\omega_i^2,
-\qquad
-U_i = -\,m_i\,\mathbf{g}^{T}P_{C_i} = m_i\,g\,y_{C_i}
-$$
+1. **Posições** dos centros de massa.
+2. **Velocidades**, derivando as posições no tempo.
+3. **Energias** $T$ e $U$ do braço inteiro.
+4. **Torque da junta 1**, aplicando (2) com $\theta_1$.
+5. **Torque da junta 2**, aplicando (2) com $\theta_2$.
+6. **Valores numéricos**, só no final.
 
-Escrevemos $c_1 = \cos\theta_1$, $s_{12} = \sin(\theta_1 + \theta_2)$, e assim por diante. A posição de cada centro de massa:
+Até o passo 5, mantemos as variáveis. Se colocássemos $\theta_2 = 60^\circ$ antes, $\cos\theta_2$ viraria o número $0.5$, e não teríamos mais como derivá-lo.
+
+### 1. Posições
+
+Escrevemos $c_1 = \cos\theta_1$, $s_{12} = \sin(\theta_1 + \theta_2)$, e assim por diante. $C_1$ está a $l_{c1}$ da junta 1, na direção do elo 1. Para chegar a $C_2$, percorremos o elo 1 inteiro e mais $l_{c2}$ na direção do elo 2, que faz um ângulo $\theta_1 + \theta_2$ com $X_0$:
 
 $$
 P_{C_1} = l_{c1}\begin{bmatrix} c_1 \\ s_1 \end{bmatrix},
 \qquad
 P_{C_2} = l_1\begin{bmatrix} c_1 \\ s_1 \end{bmatrix} + l_{c2}\begin{bmatrix} c_{12} \\ s_{12} \end{bmatrix}
 $$
+
+### 2. Velocidades
 
 Derivando no tempo, com $\dot c_1 = -s_1\,\dot\theta_1$ e $\dot c_{12} = -s_{12}\,(\dot\theta_1 + \dot\theta_2)$ (e o mesmo para os senos):
 
@@ -187,16 +265,16 @@ v_{C_1} = l_{c1}\,\dot\theta_1\begin{bmatrix} -s_1 \\ c_1 \end{bmatrix},
 v_{C_2} = l_1\,\dot\theta_1\begin{bmatrix} -s_1 \\ c_1 \end{bmatrix} + l_{c2}\,(\dot\theta_1 + \dot\theta_2)\begin{bmatrix} -s_{12} \\ c_{12} \end{bmatrix}
 $$
 
+O elo 1 gira só com a junta 1. O elo 2 gira com as duas:
+
 $$
 \omega_1 = \dot\theta_1, \qquad \omega_2 = \dot\theta_1 + \dot\theta_2
 $$
 
-No elo 1, $s_1^2 + c_1^2 = 1$:
+A energia cinética usa o quadrado dessas velocidades, $v_{C_i}^{T}v_{C_i}$, que é a soma dos quadrados das componentes $x$ e $y$. No elo 1, $s_1^2 + c_1^2 = 1$:
 
 $$
 v_{C_1}^{T}v_{C_1} = l_{c1}^2\,\dot\theta_1^2\left( s_1^2 + c_1^2 \right) = l_{c1}^2\,\dot\theta_1^2
-\qquad\Longrightarrow\qquad
-T_1 = \tfrac12\,(m_1 l_{c1}^2 + I_1)\,\dot\theta_1^2
 $$
 
 No elo 2, o quadrado da soma tem três termos. O cruzado traz $s_1 s_{12} + c_1 c_{12} = \cos(\theta_1 + \theta_2 - \theta_1) = c_2$:
@@ -209,8 +287,32 @@ v_{C_2}^{T}v_{C_2} ={}& l_1^2\,\dot\theta_1^2\left( s_1^2 + c_1^2 \right) + l_{c
 \end{aligned}
 $$
 
+Para conferir, os valores do exemplo dão os módulos que aparecem na figura:
+
 $$
-T_2 = \tfrac12\,m_2\,v_{C_2}^{T}v_{C_2} + \tfrac12\,I_2\,(\dot\theta_1 + \dot\theta_2)^2
+\begin{aligned}
+v_{C_1} &= 0.5 \cdot 1 = 0.50\ \mathrm{m/s} \\
+v_{C_2} &= \sqrt{1^2 \cdot 1^2 + 0.4^2 \cdot 3^2 + 2 \cdot 1 \cdot 0.4 \cdot 0.5 \cdot 1 \cdot 3} = \sqrt{3.64} = 1.91\ \mathrm{m/s}
+\end{aligned}
+$$
+
+### 3. Energias
+
+Cada elo contribui com a sua energia cinética, pelo teorema de König, e com a sua energia potencial, dada pela altura do seu centro de massa. É a equação (6), com $\mathbf{g} = [\,0,\ -g,\ 0\,]^T$ e a velocidade angular ao longo de $Z$:
+
+$$
+T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,I_i\,\omega_i^2,
+\qquad
+U_i = -\,m_i\,\mathbf{g}^{T}P_{C_i} = m_i\,g\,y_{C_i}
+$$
+
+Substituindo as velocidades do passo 2:
+
+$$
+\begin{aligned}
+T_1 &= \tfrac12\,m_1 l_{c1}^2\,\dot\theta_1^2 + \tfrac12\,I_1\,\dot\theta_1^2 = \tfrac12\,(m_1 l_{c1}^2 + I_1)\,\dot\theta_1^2 \\
+T_2 &= \tfrac12\,m_2\,v_{C_2}^{T}v_{C_2} + \tfrac12\,I_2\,(\dot\theta_1 + \dot\theta_2)^2
+\end{aligned}
 $$
 
 Somando os dois elos, $T = T_1 + T_2$:
@@ -218,8 +320,8 @@ Somando os dois elos, $T = T_1 + T_2$:
 $$
 \begin{aligned}
 T ={}& \tfrac12 (m_1 l_{c1}^2 + I_1)\,\dot\theta_1^2 + \tfrac12 I_2 (\dot\theta_1+\dot\theta_2)^2 \\
-&+ \tfrac12 m_2 \left[ l_1^2\dot\theta_1^2 + l_{c2}^2(\dot\theta_1+\dot\theta_2)^2 + 2\,l_1 l_{c2}\cos\theta_2\,\dot\theta_1(\dot\theta_1+\dot\theta_2) \right]
-\end{aligned}
+&+ \tfrac12 m_2 \left[ l_1^2\,\dot\theta_1^2 + l_{c2}^2(\dot\theta_1+\dot\theta_2)^2 + 2\,l_1 l_{c2}\,c_2\,\dot\theta_1(\dot\theta_1+\dot\theta_2) \right]
+\end{aligned} \tag{10}
 $$
 
 As alturas são as componentes $y$ de $P_{C_1}$ e $P_{C_2}$:
@@ -234,99 +336,163 @@ $$
 Somando os dois, $U = U_1 + U_2$:
 
 $$
-U = m_1\,g\,l_{c1}\sin\theta_1 + m_2\,g\left( l_1\sin\theta_1 + l_{c2}\sin(\theta_1+\theta_2) \right)
+U = m_1\,g\,l_{c1}\,s_1 + m_2\,g\left( l_1\,s_1 + l_{c2}\,s_{12} \right) \tag{11}
 $$
 
-### Junta 1
+### 4. Torque da junta 1
 
-$T$ não depende de $\theta_1$, só de $\theta_2$. Chamamos $h = m_2\,l_1 l_{c2}\sin\theta_2$:
+Como $\mathcal{L} = T - U$ e $U$ não depende das velocidades, a equação (2) se divide em três partes:
+
+$$
+\tau_k = \frac{d}{dt}\frac{\partial T}{\partial \dot\theta_k} - \frac{\partial T}{\partial \theta_k} + \frac{\partial U}{\partial \theta_k} \tag{12}
+$$
+
+**a) Derivada em relação a $\dot\theta_1$.** Derivando cada termo de (10):
 
 $$
 \begin{aligned}
-\frac{\partial \mathcal{L}}{\partial \dot\theta_1} ={}&
-\underbrace{\left[ m_1 l_{c1}^2 + I_1 + I_2 + m_2\left( l_1^2 + l_{c2}^2 + 2\,l_1 l_{c2} c_2 \right) \right]}_{M_{11}}\dot\theta_1 \\
-&+ \underbrace{\left[ I_2 + m_2\left( l_{c2}^2 + l_1 l_{c2} c_2 \right) \right]}_{M_{12}}\dot\theta_2
+\frac{\partial T}{\partial \dot\theta_1} ={}& (m_1 l_{c1}^2 + I_1)\,\dot\theta_1 + I_2\,(\dot\theta_1 + \dot\theta_2) \\
+&+ m_2\left[ l_1^2\,\dot\theta_1 + l_{c2}^2\,(\dot\theta_1 + \dot\theta_2) + l_1 l_{c2}\,c_2\,(2\,\dot\theta_1 + \dot\theta_2) \right]
 \end{aligned}
 $$
 
-$$
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta_1} = M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2
-+ \underbrace{(-2h\,\dot\theta_2)}_{\dot M_{11}}\,\dot\theta_1 + \underbrace{(-h\,\dot\theta_2)}_{\dot M_{12}}\,\dot\theta_2
-$$
+Juntando o que multiplica $\dot\theta_1$ e o que multiplica $\dot\theta_2$:
 
 $$
-\frac{\partial \mathcal{L}}{\partial \theta_1} = -\frac{\partial U}{\partial \theta_1} = -\left[ (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \right]
+\begin{aligned}
+\frac{\partial T}{\partial \dot\theta_1} ={}&
+\underbrace{\left[ m_1 l_{c1}^2 + I_1 + I_2 + m_2\left( l_1^2 + l_{c2}^2 + 2\,l_1 l_{c2}\,c_2 \right) \right]}_{M_{11}}\dot\theta_1 \\
+&+ \underbrace{\left[ I_2 + m_2\left( l_{c2}^2 + l_1 l_{c2}\,c_2 \right) \right]}_{M_{12}}\dot\theta_2
+\end{aligned}
 $$
+
+$M_{11}$ e $M_{12}$ são só nomes para esses coeficientes. Eles são elementos da matriz $M(q)$ de (9).
+
+**b) Derivada no tempo.** As velocidades variam, e os coeficientes também, porque $c_2$ depende de $\theta_2$: $\dot c_2 = -s_2\,\dot\theta_2$. Chamando $h = m_2\,l_1 l_{c2}\,s_2$:
+
+$$
+\begin{aligned}
+\dot M_{11} &= 2\,m_2\,l_1 l_{c2}\,\dot c_2 = -2h\,\dot\theta_2 \\
+\dot M_{12} &= m_2\,l_1 l_{c2}\,\dot c_2 = -h\,\dot\theta_2
+\end{aligned}
+$$
+
+Pela regra do produto:
+
+$$
+\begin{aligned}
+\frac{d}{dt}\frac{\partial T}{\partial \dot\theta_1} &= M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2 + \dot M_{11}\,\dot\theta_1 + \dot M_{12}\,\dot\theta_2 \\
+&= M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2 - 2h\,\dot\theta_1\dot\theta_2 - h\,\dot\theta_2^2
+\end{aligned}
+$$
+
+**c) Derivadas em relação a $\theta_1$.** O ângulo $\theta_1$ não aparece em $T$, só em $U$:
+
+$$
+\frac{\partial T}{\partial \theta_1} = 0,
+\qquad
+\frac{\partial U}{\partial \theta_1} = (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12}
+$$
+
+**d) Torque.** Substituindo em (12):
 
 $$
 \begin{aligned}
 \tau_1 ={}& M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2 - h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\
 &+ (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12}
-\end{aligned}
+\end{aligned} \tag{13}
 $$
 
-### Junta 2
+O termo com o produto $\dot\theta_1\dot\theta_2$ é o de **Coriolis**, e o termo com $\dot\theta_2^2$ é o **centrífugo**. Os dois aparecem porque os coeficientes dependem de $\theta_2$, que muda enquanto o braço se move.
 
-$$
-\frac{\partial \mathcal{L}}{\partial \dot\theta_2} = M_{12}\,\dot\theta_1 + \underbrace{\left( I_2 + m_2 l_{c2}^2 \right)}_{M_{22}}\dot\theta_2
-$$
+### 5. Torque da junta 2
 
-$$
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta_2} = M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 - h\,\dot\theta_1\dot\theta_2
-$$
+Os passos são os mesmos, agora com $\theta_2$.
 
-Agora $T$ também depende do ângulo, pelo $\cos\theta_2$:
-
-$$
-\frac{\partial \mathcal{L}}{\partial \theta_2} = \underbrace{-\,h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2)}_{\partial T/\partial\theta_2} - \underbrace{m_2\,g\,l_{c2}\,c_{12}}_{\partial U/\partial\theta_2}
-$$
-
-$$
-\tau_2 = M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 + \underbrace{\left( -\,h\,\dot\theta_1\dot\theta_2 + h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2) \right)}_{=\,h\,\dot\theta_1^2} + m_2\,g\,l_{c2}\,c_{12}
-$$
-
-### Forma matricial
+**a) Derivada em relação a $\dot\theta_2$.** O coeficiente de $\dot\theta_1$ é de novo $M_{12}$:
 
 $$
 \begin{aligned}
-\begin{bmatrix} \tau_1 \\ \tau_2 \end{bmatrix} ={}&
-\underbrace{\begin{bmatrix} M_{11} & M_{12} \\ M_{12} & M_{22} \end{bmatrix}}_{M(q)}
-\begin{bmatrix} \ddot\theta_1 \\ \ddot\theta_2 \end{bmatrix}
-+ \underbrace{\begin{bmatrix} -h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\ h\,\dot\theta_1^2 \end{bmatrix}}_{C(q,\dot q)\,\dot q} \\
-&+ \underbrace{\begin{bmatrix} (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \\ m_2\,g\,l_{c2}\,c_{12} \end{bmatrix}}_{g(q)}
+\frac{\partial T}{\partial \dot\theta_2} &= I_2\,(\dot\theta_1 + \dot\theta_2) + m_2\left[ l_{c2}^2\,(\dot\theta_1 + \dot\theta_2) + l_1 l_{c2}\,c_2\,\dot\theta_1 \right] \\
+&= M_{12}\,\dot\theta_1 + \underbrace{\left( I_2 + m_2 l_{c2}^2 \right)}_{M_{22}}\dot\theta_2
 \end{aligned}
 $$
 
-### Substituindo os valores
-
-Com $\theta_2 = 60^\circ$, $c_2 = 0.5$ e $s_2 = 0.866$; com $\theta_1 + \theta_2 = 90^\circ$, $c_{12} = 0$:
+**b) Derivada no tempo.** $M_{22}$ é constante, e $\dot M_{12} = -h\,\dot\theta_2$:
 
 $$
 \begin{aligned}
-M_{11} &= 0.5 + 0.08 + 0.05 + 1.2\,(1 + 0.16 + 0.4) = 2.502 \\
-M_{12} &= 0.05 + 1.2\,(0.16 + 0.2) = 0.482 \\
-M_{22} &= 0.05 + 1.2 \cdot 0.16 = 0.242 \\
-h &= 1.2 \cdot 1 \cdot 0.4 \cdot 0.866 = 0.416
+\frac{d}{dt}\frac{\partial T}{\partial \dot\theta_2} &= M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 + \dot M_{12}\,\dot\theta_1 \\
+&= M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 - h\,\dot\theta_1\dot\theta_2
+\end{aligned}
+$$
+
+**c) Derivadas em relação a $\theta_2$.** Agora $T$ também depende do ângulo, por causa de $c_2$, com $\partial c_2/\partial\theta_2 = -s_2$:
+
+$$
+\frac{\partial T}{\partial \theta_2} = -\,h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2) = -\,h\,\dot\theta_1^2 - h\,\dot\theta_1\dot\theta_2,
+\qquad
+\frac{\partial U}{\partial \theta_2} = m_2\,g\,l_{c2}\,c_{12}
+$$
+
+**d) Torque.** Substituindo em (12), os termos com $\dot\theta_1\dot\theta_2$ se cancelam:
+
+$$
+\begin{aligned}
+\tau_2 &= M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 - h\,\dot\theta_1\dot\theta_2 + h\,\dot\theta_1^2 + h\,\dot\theta_1\dot\theta_2 + m_2\,g\,l_{c2}\,c_{12} \\
+&= M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 + h\,\dot\theta_1^2 + m_2\,g\,l_{c2}\,c_{12}
+\end{aligned} \tag{14}
+$$
+
+### 6. Valores numéricos
+
+Com $\theta_1 = 30^\circ$, $c_1 = 0.86603$. Com $\theta_2 = 60^\circ$, $c_2 = 0.5$ e $s_2 = 0.86603$:
+
+$$
+\begin{aligned}
+M_{11} &= 2 \cdot 0.5^2 + 0.08 + 0.05 + 1.2\,(1^2 + 0.4^2 + 2 \cdot 1 \cdot 0.4 \cdot 0.5) = 2.502 \\
+M_{12} &= 0.05 + 1.2\,(0.4^2 + 1 \cdot 0.4 \cdot 0.5) = 0.482 \\
+M_{22} &= 0.05 + 1.2 \cdot 0.4^2 = 0.242 \\
+h &= 1.2 \cdot 1 \cdot 0.4 \cdot 0.86603 = 0.4157
+\end{aligned}
+$$
+
+Com $\theta_1 + \theta_2 = 90^\circ$, $c_{12} = 0$: o elo 2 está na vertical, e o seu peso não gera torque na junta 2. Sobra uma parcela de gravidade, na junta 1:
+
+$$
+(m_1 l_{c1} + m_2 l_1)\,g\,c_1 = (2 \cdot 0.5 + 1.2 \cdot 1) \cdot 9.81 \cdot 0.86603 = 18.691
+$$
+
+Substituindo em (13) e (14):
+
+$$
+\begin{aligned}
+\tau_1 &= 2.502 \cdot 1 + 0.482 \cdot 1 - 0.4157\,(2 \cdot 1 \cdot 2 + 2^2) + 18.691 \\
+&= 2.984 - 3.326 + 18.691 = 18.349\ \mathrm{N\,m}
 \end{aligned}
 $$
 
 $$
-\tau = \begin{bmatrix} 2.502 & 0.482 \\ 0.482 & 0.242 \end{bmatrix}\begin{bmatrix} 1 \\ 1 \end{bmatrix}
-+ \begin{bmatrix} -0.416\,(2 \cdot 1 \cdot 2 + 2^2) \\ 0.416 \cdot 1^2 \end{bmatrix}
-+ \begin{bmatrix} (1 + 1.2) \cdot 9.81 \cdot 0.866 \\ 0 \end{bmatrix}
-$$
-
-$$
-\tau = \begin{bmatrix} 2.984 \\ 0.724 \end{bmatrix} + \begin{bmatrix} -3.326 \\ 0.416 \end{bmatrix} + \begin{bmatrix} 18.691 \\ 0 \end{bmatrix}
-= \begin{bmatrix} 18.349 \\ 1.140 \end{bmatrix} \mathrm{N\,m}
+\begin{aligned}
+\tau_2 &= 0.482 \cdot 1 + 0.242 \cdot 1 + 0.4157 \cdot 1^2 + 0 \\
+&= 0.724 + 0.416 = 1.140\ \mathrm{N\,m}
+\end{aligned}
 $$
 
 É o mesmo resultado do exemplo de Newton–Euler, sem calcular nenhuma força entre os elos.
 
 ## Erros comuns
 
-{/* TODO(author): velocidade angular do elo 2 é θ̇₁ + θ̇₂; esquecer que M varia no tempo; sinal e referência de U; ω e o tensor em referenciais diferentes. */}
+1. **Usar só $\dot\theta_2$ na rotação do elo 2:** $\dot\theta_2$ é medida em relação ao elo 1, que também gira. A velocidade angular do elo 2 é $\omega_2 = \dot\theta_1 + \dot\theta_2$.
+2. **Substituir os números antes de derivar:** a equação de Euler–Lagrange deriva $T$ e $U$ em relação a $\theta$ e $\dot\theta$. Com números no lugar das variáveis, não há mais o que derivar. Os valores entram só no final, nas fórmulas dos torques.
+3. **Esquecer que $M_{11}$ e $M_{12}$ variam no tempo:** no braço 2R, os dois dependem de $\theta_2$. Ao derivar $M_{11}\,\dot\theta_1$ no tempo, aparece também $\dot M_{11}\,\dot\theta_1$. Sem essas parcelas, os termos de Coriolis e centrífugos saem errados.
+4. **Errar o sinal de $U$:** na lagrangiana, a energia potencial é subtraída, e $U$ cresce com a altura. Já a referência de altura pode ser qualquer uma: ela só soma uma constante a $U$, que desaparece nas derivadas.
+5. **Misturar referenciais na energia de rotação:** a velocidade angular e o tensor precisam estar no mesmo referencial. Use ${}^{i}\omega_i$ com ${}^{C_i}I_i$ ou, na base, $\omega_i$ com ${}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}$.
 
 ## Leituras adicionais
 
-{/* TODO(author): Craig, cap. 6 (conferir as seções na sua edição). */}
+1. Craig, cap. 6, seção 6.9: formulação lagrangiana.
+2. Lynch & Park, *Modern Robotics* (preprint de maio de 2017), seção 8.1: formulação lagrangiana.
+3. Siciliano, Sciavicco, Villani & Oriolo, *Robotics: Modelling, Planning and Control*, seção 7.1: formulação de Lagrange.
+
+{/* TODO(author): conferir as seções nas suas edições. */}

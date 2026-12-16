@@ -3,15 +3,14 @@ title: "Lagrangian dynamics"
 area: dynamics
 slug: lagrangian-dynamics
 order: 2
-summary: ""
-difficulty: ""
-prerequisites: []
-status: draft
+summary: "Compute the joint torques from the kinetic and potential energy of the rigid body"
 ---
 
 import LagrangeChainVizEmbed from "@/components/viz/lagrange/LagrangeChainVizEmbed";
 
-{/* TODO(author): motivating question (optional), with <MotivatingQuestion answer="#formal-definition">. */}
+<MotivatingQuestion answer="#formal-definition">
+If all we want are the motor torques, do we really need to compute every force between the links?
+</MotivatingQuestion>
 
 ## Intuition
 
@@ -28,7 +27,7 @@ We will see at the end that this method gives the same results as the Newton–E
 The Lagrangian of a mechanical system is the difference between its kinetic energy $T$ and its potential energy $U$. Written as a function of the generalized coordinates $q$, which are the joint angles $\theta_i$ or displacements $d_i$, it is defined as:
 
 $$
-\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q)
+\mathcal{L}(q,\dot q) = T(q,\dot q) - U(q) \tag{1}
 $$
 
 ### The Euler–Lagrange equations
@@ -36,60 +35,114 @@ $$
 For each joint $k$ ($k = 1, \dots, n$), the torque $\tau_k$ applied by the actuator is obtained by applying the Euler–Lagrange differential operator to $\mathcal{L}$ (at a prismatic joint, $\tau_k$ is a force):
 
 $$
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} - \frac{\partial \mathcal{L}}{\partial q_k} = \tau_k \tag{2}
 $$
 
 Gravity does not appear in $\tau_k$: its effect is already in $U$, inside $\mathcal{L}$. Only the efforts that do not come from a potential energy stay on the right-hand side, such as those of the motors.
 
 ### An example: one link
 
-To start, a single link that turns about its joint, with $\theta$ measured from the horizontal. The center of mass is at $l_c$ from the joint: it moves with speed $l_c\,\dot\theta$ and sits at height $l_c\sin\theta$. Then:
+To start, a single link that turns about its joint, with $\theta$ measured from the horizontal. The link has mass $m$, and its center of mass $C$ is at $l_c$ from the joint. $I$ is the moment of inertia about the $Z$ axis through $C$.
+
+**Kinetic energy.** The link makes two motions at the same time, and each one has its own energy. The center of mass moves with speed $v_C = l_c\,\dot\theta$, which gives the translational energy:
+
+$$
+\tfrac12\,m\,v_C^2 = \tfrac12\,m\,(l_c\,\dot\theta)^2 = \tfrac12\,m\,l_c^2\,\dot\theta^2
+$$
+
+The link also rotates about its center of mass, with angular velocity $\dot\theta$, which gives the rotational energy:
+
+$$
+\tfrac12\,I\,\dot\theta^2
+$$
+
+Adding the two and factoring out $\tfrac12\,\dot\theta^2$:
+
+$$
+T = \tfrac12\,m\,l_c^2\,\dot\theta^2 + \tfrac12\,I\,\dot\theta^2 = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 \tag{3}
+$$
+
+The term $m\,l_c^2 + I$ is the moment of inertia of the link about the joint. It is the [parallel-axis theorem](/lessons/dynamics/rigid-body-inertia#parallel-axis-theorem), where the distance between the two axes is $l_c$.
+
+**Potential energy.** The center of mass is at height $l_c\sin\theta$ above the joint:
+
+$$
+U = m\,g\,l_c\sin\theta
+$$
+
+**Lagrangian.** Substituting $T$ and $U$ into (1):
 
 $$
 \mathcal{L} = \tfrac12\,(m\,l_c^2 + I)\,\dot\theta^2 - m\,g\,l_c\sin\theta
 $$
 
-$$
-\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\dot\theta,
-\qquad
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} = (m\,l_c^2 + I)\,\ddot\theta,
-\qquad
-\frac{\partial \mathcal{L}}{\partial \theta} = -\,m\,g\,l_c\cos\theta
-$$
+**Derivatives.** Equation (2) asks for three derivatives. In the partial ones, $\theta$ and $\dot\theta$ are treated as independent variables: $\dot\theta$ appears only in $T$, and $\theta$ appears only in $U$. In the time derivative, $m$, $l_c$ and $I$ are constant, and only $\dot\theta$ varies:
 
 $$
-\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta
+\begin{aligned}
+\frac{\partial \mathcal{L}}{\partial \dot\theta} &= (m\,l_c^2 + I)\,\dot\theta \\[1em]
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta} &= (m\,l_c^2 + I)\,\ddot\theta \\[1em]
+\frac{\partial \mathcal{L}}{\partial \theta} &= -\,m\,g\,l_c\cos\theta
+\end{aligned}
 $$
+
+**Torque.** Substituting into (2), the minus sign of the equation cancels the one in $\partial\mathcal{L}/\partial\theta$:
+
+$$
+\tau = (m\,l_c^2 + I)\,\ddot\theta + m\,g\,l_c\cos\theta \tag{4}
+$$
+
+The first term is the torque that accelerates the link. The second is the one that holds up its weight.
 
 ### Energy of a manipulator
 
 By König's theorem, the total kinetic energy $T$ of a rigid link splits exactly into the translational energy of the center of mass plus the rotational energy about it:
 
 $$
-T = \tfrac12\,m\,v_C^{T}v_C + \tfrac12\,\omega^{T}\,{}^{C}I\,\omega
+T = \tfrac12\,m\,v_C^{T}v_C + \tfrac12\,\omega^{T}\,{}^{C}I\,\omega \tag{5}
 $$
 
-{/* TODO(author): for link i, the same kinetic energy plus the potential energy; g is the gravity vector in the base frame. */}
+The one-link example is the planar case of this formula: $v_C^{T}v_C = l_c^2\,\dot\theta^2$ and $\omega^{T}\,{}^{C}I\,\omega = I\,\dot\theta^2$.
+
+In a manipulator, we apply the formula to each link $i$. We write the angular velocity in $\{i\}$, because in that frame the tensor ${}^{C_i}I_i$ is constant. The potential energy is the weight of the link times the height of its center of mass. With the gravity vector $\mathbf{g}$ and the position ${}^{0}P_{C_i}$ written in the base frame:
 
 $$
 T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,{}^{i}\omega_i^{T}\,{}^{C_i}I_i\,{}^{i}\omega_i,
 \qquad
-U_i = -\,m_i\,\mathbf{g}^{T}\,{}^{0}P_{C_i}
+U_i = -\,m_i\,\mathbf{g}^{T}\,{}^{0}P_{C_i} \tag{6}
 $$
 
-{/* TODO(author): Jacobians of the center of mass of each link. */}
+The minus sign appears because $\mathbf{g}$ points down: the higher the center of mass, the larger $U_i$.
+
+We still need $v_{C_i}$ and $\omega_i$ as functions of the joint velocities $\dot q$. The [Jacobian](/lessons/kinematics/jacobians) does that, computed for the center of mass of link $i$ instead of the tip. $J_{v_i}$ gives the linear velocity, and $J_{\omega_i}$ the angular one. The columns of the joints that come after link $i$ are zero, because those joints do not move it:
 
 $$
-v_{C_i} = J_{v_i}(q)\,\dot q, \qquad \omega_i = J_{\omega_i}(q)\,\dot q
+v_{C_i} = J_{v_i}(q)\,\dot q, \qquad \omega_i = J_{\omega_i}(q)\,\dot q \tag{7}
+$$
+
+These velocities are written in the base frame. To use $\omega_i$ in (6), we take it to $\{i\}$: ${}^{i}\omega_i = {}^{0}_{i}R^{T}\,\omega_i$. Substituting (7) into (6):
+
+$$
+T_i = \tfrac12\,m_i\,\dot q^{T}J_{v_i}^{T}J_{v_i}\,\dot q + \tfrac12\,\dot q^{T}J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i}\,\dot q
+$$
+
+Adding all the links and factoring out $\dot q^{T}$ and $\dot q$:
+
+$$
+T = \tfrac12\,\dot q^{T} M(q)\,\dot q \tag{8}
 $$
 
 $$
-T = \tfrac12\,\dot q^{T} M(q)\,\dot q,
-\qquad
-M(q) = \sum_{i=1}^{n} \left( m_i\,J_{v_i}^{T}J_{v_i} + J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i} \right)
+M(q) = \sum_{i=1}^{n} \left( m_i\,J_{v_i}^{T}J_{v_i} + J_{\omega_i}^{T}\;{}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}\,J_{\omega_i} \right) \tag{9}
 $$
+
+In the next lesson, [Equations of motion](/lessons/dynamics/equations-of-motion), we will see what $M(q)$ represents.
+
+{/* Hidden at the author's request (Dec. 2026): it uses the mass matrix, which is left for the Equations of motion lesson.
 
 ### General form for the manipulator
+
+In the one-link example, we differentiated $\mathcal{L}$ directly. We can also take those derivatives just once, with $T$ written as in (8), and the result holds for any manipulator. Below, $M_{kj}$ is the element in row $k$ and column $j$ of $M(q)$, and all the sums go from $1$ to $n$:
 
 <Proof title="From Euler–Lagrange to the matrix form">
 <ProofStep>
@@ -98,7 +151,7 @@ $$
 \frac{\partial \mathcal{L}}{\partial \dot q_k} = \sum_j M_{kj}\,\dot q_j
 $$
 
-<Why>{/* TODO(author): U does not depend on q̇; M is symmetric. */}</Why>
+<Why>$U$ does not depend on $\dot q$, so only $T = \tfrac12 \sum_{i,j} M_{ij}\,\dot q_i\,\dot q_j$ contributes. In that sum, $\dot q_k$ appears when $i = k$ and when $j = k$. Since $M$ is symmetric, the two parts are equal, and the factor 2 cancels the $\tfrac12$.</Why>
 </ProofStep>
 <ProofStep>
 
@@ -106,7 +159,7 @@ $$
 \frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q_k} = \sum_j M_{kj}\,\ddot q_j + \sum_{i,j} \frac{\partial M_{kj}}{\partial q_i}\,\dot q_i\,\dot q_j
 $$
 
-<Why>{/* TODO(author): M depends on q, which depends on time. */}</Why>
+<Why>Product rule: $\dot q_j$ varies in time, and so does $M_{kj}$, because it depends on $q$. By the chain rule, $\dot M_{kj} = \sum_i \frac{\partial M_{kj}}{\partial q_i}\,\dot q_i$.</Why>
 </ProofStep>
 <ProofStep>
 
@@ -114,7 +167,7 @@ $$
 \frac{\partial \mathcal{L}}{\partial q_k} = \tfrac12 \sum_{i,j} \frac{\partial M_{ij}}{\partial q_k}\,\dot q_i\,\dot q_j - \frac{\partial U}{\partial q_k}
 $$
 
-<Why>{/* TODO(author) */}</Why>
+<Why>Here $\dot q$ is held fixed. In $T$, only $M$ depends on $q_k$. $U$ also depends on $q_k$ and comes in with a minus sign, because $\mathcal{L} = T - U$.</Why>
 </ProofStep>
 <ProofStep>
 
@@ -124,21 +177,36 @@ $$
 c_{ijk} = \tfrac12\left( \frac{\partial M_{kj}}{\partial q_i} + \frac{\partial M_{ki}}{\partial q_j} - \frac{\partial M_{ij}}{\partial q_k} \right)
 $$
 
-<Why>{/* TODO(author): symmetrize the sum in i and j (Christoffel symbols). */}</Why>
+<Why>We substitute steps 2 and 3 into equation (2). Swapping the names of the indices $i$ and $j$ does not change the sum in step 2, so we can write it as the average of the two versions: $\tfrac12 \sum_{i,j} \left( \frac{\partial M_{kj}}{\partial q_i} + \frac{\partial M_{ki}}{\partial q_j} \right) \dot q_i\,\dot q_j$. The coefficients $c_{ijk}$ are the **Christoffel symbols**.</Why>
 </ProofStep>
 </Proof>
+
+The last step gives one equation for each joint $k$. To write the $n$ equations at once, we collect the $c_{ijk}$ in the matrix $C(q,\dot q)$ and the derivatives of $U$ in the vector $g(q)$, the one with the gravity torques (not to be confused with the acceleration $\mathbf{g}$):
 
 $$
 C_{kj}(q,\dot q) = \sum_i c_{ijk}\,\dot q_i, \qquad g_k(q) = \frac{\partial U}{\partial q_k}
 $$
 
-### Total energy and work of the motors
-
-{/* TODO(author): this one is an energy balance; it serves to check the result. */}
+The equations of all the joints become a single one:
 
 $$
-E = T + U, \qquad \dot E = \dot q^{T}\tau
+\tau = M(q)\,\ddot q + C(q,\dot q)\,\dot q + g(q)
 $$
+
+$M\,\ddot q$ is the torque that accelerates the links. $C\,\dot q$ gathers the Coriolis terms, with products of velocities of different joints, and the centrifugal ones, with squared velocities. $g$ holds up the weight. The next lesson, [Equations of motion](/lessons/dynamics/equations-of-motion), starts from this form.
+
+### Matrix form
+
+$$
+\begin{aligned}
+\begin{bmatrix} \tau_1 \\ \tau_2 \end{bmatrix} ={}&
+\underbrace{\begin{bmatrix} M_{11} & M_{12} \\ M_{12} & M_{22} \end{bmatrix}}_{M(q)}
+\begin{bmatrix} \ddot\theta_1 \\ \ddot\theta_2 \end{bmatrix}
++ \underbrace{\begin{bmatrix} -h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\ h\,\dot\theta_1^2 \end{bmatrix}}_{C(q,\dot q)\,\dot q} \\
+&+ \underbrace{\begin{bmatrix} (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \\ m_2\,g\,l_{c2}\,c_{12} \end{bmatrix}}_{g(q)}
+\end{aligned}
+$$
+*/}
 
 ## Visualization
 
@@ -164,23 +232,30 @@ $$
 
 ![The planar 2R arm of the example, with θ_1 = 30° and θ_2 = 60°, so that link 2 is vertical. The blue arrows are the velocities of the centers of mass, v_C1 = 0.50 m/s and v_C2 = 1.91 m/s, which make up the kinetic energy; the green lines mark the heights above the base, y_C1 = 0.25 m and y_C2 = 0.90 m, which make up the potential energy. The torques are τ_1 = 18.349 N·m and τ_2 = 1.140 N·m, both counterclockwise.](/images/dynamics/lagrangian-example.svg)
 
-### Energies
+### Roadmap
 
-Each link contributes its kinetic energy, by König's theorem (see Energy of a manipulator), and its potential energy, given by the height of its center of mass. With $\mathbf{g} = [\,0,\ -g,\ 0\,]^T$ and the angular velocity along $Z$:
+Equation (2) needs the energies, and the kinetic energy needs the velocities. So we start from the positions:
 
-$$
-T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,I_i\,\omega_i^2,
-\qquad
-U_i = -\,m_i\,\mathbf{g}^{T}P_{C_i} = m_i\,g\,y_{C_i}
-$$
+1. **Positions** of the centers of mass.
+2. **Velocities**, differentiating the positions in time.
+3. **Energies** $T$ and $U$ of the whole arm.
+4. **Torque of joint 1**, applying (2) with $\theta_1$.
+5. **Torque of joint 2**, applying (2) with $\theta_2$.
+6. **Numerical values**, only at the end.
 
-We write $c_1 = \cos\theta_1$, $s_{12} = \sin(\theta_1 + \theta_2)$, and so on. The position of each center of mass:
+Up to step 5, we keep the variables. If we put in $\theta_2 = 60^\circ$ earlier, $\cos\theta_2$ would become the number $0.5$, and we could no longer differentiate it.
+
+### 1. Positions
+
+We write $c_1 = \cos\theta_1$, $s_{12} = \sin(\theta_1 + \theta_2)$, and so on. $C_1$ is at $l_{c1}$ from joint 1, along link 1. To reach $C_2$, we go along the whole of link 1 and then $l_{c2}$ along link 2, which makes an angle $\theta_1 + \theta_2$ with $X_0$:
 
 $$
 P_{C_1} = l_{c1}\begin{bmatrix} c_1 \\ s_1 \end{bmatrix},
 \qquad
 P_{C_2} = l_1\begin{bmatrix} c_1 \\ s_1 \end{bmatrix} + l_{c2}\begin{bmatrix} c_{12} \\ s_{12} \end{bmatrix}
 $$
+
+### 2. Velocities
 
 Differentiating in time, with $\dot c_1 = -s_1\,\dot\theta_1$ and $\dot c_{12} = -s_{12}\,(\dot\theta_1 + \dot\theta_2)$ (and likewise for the sines):
 
@@ -190,16 +265,16 @@ v_{C_1} = l_{c1}\,\dot\theta_1\begin{bmatrix} -s_1 \\ c_1 \end{bmatrix},
 v_{C_2} = l_1\,\dot\theta_1\begin{bmatrix} -s_1 \\ c_1 \end{bmatrix} + l_{c2}\,(\dot\theta_1 + \dot\theta_2)\begin{bmatrix} -s_{12} \\ c_{12} \end{bmatrix}
 $$
 
+Link 1 rotates with joint 1 only. Link 2 rotates with both:
+
 $$
 \omega_1 = \dot\theta_1, \qquad \omega_2 = \dot\theta_1 + \dot\theta_2
 $$
 
-For link 1, $s_1^2 + c_1^2 = 1$:
+The kinetic energy uses the square of these velocities, $v_{C_i}^{T}v_{C_i}$, which is the sum of the squares of the $x$ and $y$ components. For link 1, $s_1^2 + c_1^2 = 1$:
 
 $$
 v_{C_1}^{T}v_{C_1} = l_{c1}^2\,\dot\theta_1^2\left( s_1^2 + c_1^2 \right) = l_{c1}^2\,\dot\theta_1^2
-\qquad\Longrightarrow\qquad
-T_1 = \tfrac12\,(m_1 l_{c1}^2 + I_1)\,\dot\theta_1^2
 $$
 
 For link 2, the square of the sum has three terms. The crossed one brings $s_1 s_{12} + c_1 c_{12} = \cos(\theta_1 + \theta_2 - \theta_1) = c_2$:
@@ -212,8 +287,32 @@ v_{C_2}^{T}v_{C_2} ={}& l_1^2\,\dot\theta_1^2\left( s_1^2 + c_1^2 \right) + l_{c
 \end{aligned}
 $$
 
+As a check, the values of the example give the magnitudes shown in the figure:
+
 $$
-T_2 = \tfrac12\,m_2\,v_{C_2}^{T}v_{C_2} + \tfrac12\,I_2\,(\dot\theta_1 + \dot\theta_2)^2
+\begin{aligned}
+v_{C_1} &= 0.5 \cdot 1 = 0.50\ \mathrm{m/s} \\
+v_{C_2} &= \sqrt{1^2 \cdot 1^2 + 0.4^2 \cdot 3^2 + 2 \cdot 1 \cdot 0.4 \cdot 0.5 \cdot 1 \cdot 3} = \sqrt{3.64} = 1.91\ \mathrm{m/s}
+\end{aligned}
+$$
+
+### 3. Energies
+
+Each link contributes its kinetic energy, by König's theorem, and its potential energy, given by the height of its center of mass. This is equation (6), with $\mathbf{g} = [\,0,\ -g,\ 0\,]^T$ and the angular velocity along $Z$:
+
+$$
+T_i = \tfrac12\,m_i\,v_{C_i}^{T}v_{C_i} + \tfrac12\,I_i\,\omega_i^2,
+\qquad
+U_i = -\,m_i\,\mathbf{g}^{T}P_{C_i} = m_i\,g\,y_{C_i}
+$$
+
+Substituting the velocities from step 2:
+
+$$
+\begin{aligned}
+T_1 &= \tfrac12\,m_1 l_{c1}^2\,\dot\theta_1^2 + \tfrac12\,I_1\,\dot\theta_1^2 = \tfrac12\,(m_1 l_{c1}^2 + I_1)\,\dot\theta_1^2 \\
+T_2 &= \tfrac12\,m_2\,v_{C_2}^{T}v_{C_2} + \tfrac12\,I_2\,(\dot\theta_1 + \dot\theta_2)^2
+\end{aligned}
 $$
 
 Adding the two links, $T = T_1 + T_2$:
@@ -221,8 +320,8 @@ Adding the two links, $T = T_1 + T_2$:
 $$
 \begin{aligned}
 T ={}& \tfrac12 (m_1 l_{c1}^2 + I_1)\,\dot\theta_1^2 + \tfrac12 I_2 (\dot\theta_1+\dot\theta_2)^2 \\
-&+ \tfrac12 m_2 \left[ l_1^2\dot\theta_1^2 + l_{c2}^2(\dot\theta_1+\dot\theta_2)^2 + 2\,l_1 l_{c2}\cos\theta_2\,\dot\theta_1(\dot\theta_1+\dot\theta_2) \right]
-\end{aligned}
+&+ \tfrac12 m_2 \left[ l_1^2\,\dot\theta_1^2 + l_{c2}^2(\dot\theta_1+\dot\theta_2)^2 + 2\,l_1 l_{c2}\,c_2\,\dot\theta_1(\dot\theta_1+\dot\theta_2) \right]
+\end{aligned} \tag{10}
 $$
 
 The heights are the $y$ components of $P_{C_1}$ and $P_{C_2}$:
@@ -237,99 +336,163 @@ $$
 Adding the two, $U = U_1 + U_2$:
 
 $$
-U = m_1\,g\,l_{c1}\sin\theta_1 + m_2\,g\left( l_1\sin\theta_1 + l_{c2}\sin(\theta_1+\theta_2) \right)
+U = m_1\,g\,l_{c1}\,s_1 + m_2\,g\left( l_1\,s_1 + l_{c2}\,s_{12} \right) \tag{11}
 $$
 
-### Joint 1
+### 4. Torque of joint 1
 
-$T$ does not depend on $\theta_1$, only on $\theta_2$. We call $h = m_2\,l_1 l_{c2}\sin\theta_2$:
+Since $\mathcal{L} = T - U$ and $U$ does not depend on the velocities, equation (2) splits into three parts:
+
+$$
+\tau_k = \frac{d}{dt}\frac{\partial T}{\partial \dot\theta_k} - \frac{\partial T}{\partial \theta_k} + \frac{\partial U}{\partial \theta_k} \tag{12}
+$$
+
+**a) Derivative with respect to $\dot\theta_1$.** Differentiating each term of (10):
 
 $$
 \begin{aligned}
-\frac{\partial \mathcal{L}}{\partial \dot\theta_1} ={}&
-\underbrace{\left[ m_1 l_{c1}^2 + I_1 + I_2 + m_2\left( l_1^2 + l_{c2}^2 + 2\,l_1 l_{c2} c_2 \right) \right]}_{M_{11}}\dot\theta_1 \\
-&+ \underbrace{\left[ I_2 + m_2\left( l_{c2}^2 + l_1 l_{c2} c_2 \right) \right]}_{M_{12}}\dot\theta_2
+\frac{\partial T}{\partial \dot\theta_1} ={}& (m_1 l_{c1}^2 + I_1)\,\dot\theta_1 + I_2\,(\dot\theta_1 + \dot\theta_2) \\
+&+ m_2\left[ l_1^2\,\dot\theta_1 + l_{c2}^2\,(\dot\theta_1 + \dot\theta_2) + l_1 l_{c2}\,c_2\,(2\,\dot\theta_1 + \dot\theta_2) \right]
 \end{aligned}
 $$
 
-$$
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta_1} = M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2
-+ \underbrace{(-2h\,\dot\theta_2)}_{\dot M_{11}}\,\dot\theta_1 + \underbrace{(-h\,\dot\theta_2)}_{\dot M_{12}}\,\dot\theta_2
-$$
+Collecting what multiplies $\dot\theta_1$ and what multiplies $\dot\theta_2$:
 
 $$
-\frac{\partial \mathcal{L}}{\partial \theta_1} = -\frac{\partial U}{\partial \theta_1} = -\left[ (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \right]
+\begin{aligned}
+\frac{\partial T}{\partial \dot\theta_1} ={}&
+\underbrace{\left[ m_1 l_{c1}^2 + I_1 + I_2 + m_2\left( l_1^2 + l_{c2}^2 + 2\,l_1 l_{c2}\,c_2 \right) \right]}_{M_{11}}\dot\theta_1 \\
+&+ \underbrace{\left[ I_2 + m_2\left( l_{c2}^2 + l_1 l_{c2}\,c_2 \right) \right]}_{M_{12}}\dot\theta_2
+\end{aligned}
 $$
+
+$M_{11}$ and $M_{12}$ are just names for these coefficients. They are elements of the matrix $M(q)$ of (9).
+
+**b) Time derivative.** The velocities vary, and so do the coefficients, because $c_2$ depends on $\theta_2$: $\dot c_2 = -s_2\,\dot\theta_2$. We call $h = m_2\,l_1 l_{c2}\,s_2$:
+
+$$
+\begin{aligned}
+\dot M_{11} &= 2\,m_2\,l_1 l_{c2}\,\dot c_2 = -2h\,\dot\theta_2 \\
+\dot M_{12} &= m_2\,l_1 l_{c2}\,\dot c_2 = -h\,\dot\theta_2
+\end{aligned}
+$$
+
+By the product rule:
+
+$$
+\begin{aligned}
+\frac{d}{dt}\frac{\partial T}{\partial \dot\theta_1} &= M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2 + \dot M_{11}\,\dot\theta_1 + \dot M_{12}\,\dot\theta_2 \\
+&= M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2 - 2h\,\dot\theta_1\dot\theta_2 - h\,\dot\theta_2^2
+\end{aligned}
+$$
+
+**c) Derivatives with respect to $\theta_1$.** The angle $\theta_1$ does not appear in $T$, only in $U$:
+
+$$
+\frac{\partial T}{\partial \theta_1} = 0,
+\qquad
+\frac{\partial U}{\partial \theta_1} = (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12}
+$$
+
+**d) Torque.** Substituting into (12):
 
 $$
 \begin{aligned}
 \tau_1 ={}& M_{11}\,\ddot\theta_1 + M_{12}\,\ddot\theta_2 - h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\
 &+ (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12}
-\end{aligned}
+\end{aligned} \tag{13}
 $$
 
-### Joint 2
+The term with the product $\dot\theta_1\dot\theta_2$ is the **Coriolis** term, and the one with $\dot\theta_2^2$ is the **centrifugal** term. Both appear because the coefficients depend on $\theta_2$, which changes while the arm moves.
 
-$$
-\frac{\partial \mathcal{L}}{\partial \dot\theta_2} = M_{12}\,\dot\theta_1 + \underbrace{\left( I_2 + m_2 l_{c2}^2 \right)}_{M_{22}}\dot\theta_2
-$$
+### 5. Torque of joint 2
 
-$$
-\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot\theta_2} = M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 - h\,\dot\theta_1\dot\theta_2
-$$
+The steps are the same, now with $\theta_2$.
 
-Now $T$ also depends on the angle, through $\cos\theta_2$:
-
-$$
-\frac{\partial \mathcal{L}}{\partial \theta_2} = \underbrace{-\,h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2)}_{\partial T/\partial\theta_2} - \underbrace{m_2\,g\,l_{c2}\,c_{12}}_{\partial U/\partial\theta_2}
-$$
-
-$$
-\tau_2 = M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 + \underbrace{\left( -\,h\,\dot\theta_1\dot\theta_2 + h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2) \right)}_{=\,h\,\dot\theta_1^2} + m_2\,g\,l_{c2}\,c_{12}
-$$
-
-### Matrix form
+**a) Derivative with respect to $\dot\theta_2$.** The coefficient of $\dot\theta_1$ is again $M_{12}$:
 
 $$
 \begin{aligned}
-\begin{bmatrix} \tau_1 \\ \tau_2 \end{bmatrix} ={}&
-\underbrace{\begin{bmatrix} M_{11} & M_{12} \\ M_{12} & M_{22} \end{bmatrix}}_{M(q)}
-\begin{bmatrix} \ddot\theta_1 \\ \ddot\theta_2 \end{bmatrix}
-+ \underbrace{\begin{bmatrix} -h\left( 2\,\dot\theta_1\dot\theta_2 + \dot\theta_2^2 \right) \\ h\,\dot\theta_1^2 \end{bmatrix}}_{C(q,\dot q)\,\dot q} \\
-&+ \underbrace{\begin{bmatrix} (m_1 l_{c1} + m_2 l_1)\,g\,c_1 + m_2\,g\,l_{c2}\,c_{12} \\ m_2\,g\,l_{c2}\,c_{12} \end{bmatrix}}_{g(q)}
+\frac{\partial T}{\partial \dot\theta_2} &= I_2\,(\dot\theta_1 + \dot\theta_2) + m_2\left[ l_{c2}^2\,(\dot\theta_1 + \dot\theta_2) + l_1 l_{c2}\,c_2\,\dot\theta_1 \right] \\
+&= M_{12}\,\dot\theta_1 + \underbrace{\left( I_2 + m_2 l_{c2}^2 \right)}_{M_{22}}\dot\theta_2
 \end{aligned}
 $$
 
-### Substituting the values
-
-With $\theta_2 = 60^\circ$, $c_2 = 0.5$ and $s_2 = 0.866$; with $\theta_1 + \theta_2 = 90^\circ$, $c_{12} = 0$:
+**b) Time derivative.** $M_{22}$ is constant, and $\dot M_{12} = -h\,\dot\theta_2$:
 
 $$
 \begin{aligned}
-M_{11} &= 0.5 + 0.08 + 0.05 + 1.2\,(1 + 0.16 + 0.4) = 2.502 \\
-M_{12} &= 0.05 + 1.2\,(0.16 + 0.2) = 0.482 \\
-M_{22} &= 0.05 + 1.2 \cdot 0.16 = 0.242 \\
-h &= 1.2 \cdot 1 \cdot 0.4 \cdot 0.866 = 0.416
+\frac{d}{dt}\frac{\partial T}{\partial \dot\theta_2} &= M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 + \dot M_{12}\,\dot\theta_1 \\
+&= M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 - h\,\dot\theta_1\dot\theta_2
+\end{aligned}
+$$
+
+**c) Derivatives with respect to $\theta_2$.** Now $T$ also depends on the angle, because of $c_2$, with $\partial c_2/\partial\theta_2 = -s_2$:
+
+$$
+\frac{\partial T}{\partial \theta_2} = -\,h\,\dot\theta_1(\dot\theta_1 + \dot\theta_2) = -\,h\,\dot\theta_1^2 - h\,\dot\theta_1\dot\theta_2,
+\qquad
+\frac{\partial U}{\partial \theta_2} = m_2\,g\,l_{c2}\,c_{12}
+$$
+
+**d) Torque.** Substituting into (12), the terms with $\dot\theta_1\dot\theta_2$ cancel:
+
+$$
+\begin{aligned}
+\tau_2 &= M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 - h\,\dot\theta_1\dot\theta_2 + h\,\dot\theta_1^2 + h\,\dot\theta_1\dot\theta_2 + m_2\,g\,l_{c2}\,c_{12} \\
+&= M_{12}\,\ddot\theta_1 + M_{22}\,\ddot\theta_2 + h\,\dot\theta_1^2 + m_2\,g\,l_{c2}\,c_{12}
+\end{aligned} \tag{14}
+$$
+
+### 6. Numerical values
+
+With $\theta_1 = 30^\circ$, $c_1 = 0.86603$. With $\theta_2 = 60^\circ$, $c_2 = 0.5$ and $s_2 = 0.86603$:
+
+$$
+\begin{aligned}
+M_{11} &= 2 \cdot 0.5^2 + 0.08 + 0.05 + 1.2\,(1^2 + 0.4^2 + 2 \cdot 1 \cdot 0.4 \cdot 0.5) = 2.502 \\
+M_{12} &= 0.05 + 1.2\,(0.4^2 + 1 \cdot 0.4 \cdot 0.5) = 0.482 \\
+M_{22} &= 0.05 + 1.2 \cdot 0.4^2 = 0.242 \\
+h &= 1.2 \cdot 1 \cdot 0.4 \cdot 0.86603 = 0.4157
+\end{aligned}
+$$
+
+With $\theta_1 + \theta_2 = 90^\circ$, $c_{12} = 0$: link 2 is vertical, and its weight produces no torque at joint 2. One gravity term is left, at joint 1:
+
+$$
+(m_1 l_{c1} + m_2 l_1)\,g\,c_1 = (2 \cdot 0.5 + 1.2 \cdot 1) \cdot 9.81 \cdot 0.86603 = 18.691
+$$
+
+Substituting into (13) and (14):
+
+$$
+\begin{aligned}
+\tau_1 &= 2.502 \cdot 1 + 0.482 \cdot 1 - 0.4157\,(2 \cdot 1 \cdot 2 + 2^2) + 18.691 \\
+&= 2.984 - 3.326 + 18.691 = 18.349\ \mathrm{N\,m}
 \end{aligned}
 $$
 
 $$
-\tau = \begin{bmatrix} 2.502 & 0.482 \\ 0.482 & 0.242 \end{bmatrix}\begin{bmatrix} 1 \\ 1 \end{bmatrix}
-+ \begin{bmatrix} -0.416\,(2 \cdot 1 \cdot 2 + 2^2) \\ 0.416 \cdot 1^2 \end{bmatrix}
-+ \begin{bmatrix} (1 + 1.2) \cdot 9.81 \cdot 0.866 \\ 0 \end{bmatrix}
-$$
-
-$$
-\tau = \begin{bmatrix} 2.984 \\ 0.724 \end{bmatrix} + \begin{bmatrix} -3.326 \\ 0.416 \end{bmatrix} + \begin{bmatrix} 18.691 \\ 0 \end{bmatrix}
-= \begin{bmatrix} 18.349 \\ 1.140 \end{bmatrix} \mathrm{N\,m}
+\begin{aligned}
+\tau_2 &= 0.482 \cdot 1 + 0.242 \cdot 1 + 0.4157 \cdot 1^2 + 0 \\
+&= 0.724 + 0.416 = 1.140\ \mathrm{N\,m}
+\end{aligned}
 $$
 
 It is the same result as the Newton–Euler example, without computing any force between the links.
 
 ## Common pitfalls
 
-{/* TODO(author): the angular velocity of link 2 is θ̇₁ + θ̇₂; forgetting that M varies in time; sign and reference of U; ω and the tensor in different frames. */}
+1. **Using only $\dot\theta_2$ for the rotation of link 2:** $\dot\theta_2$ is measured relative to link 1, which also rotates. The angular velocity of link 2 is $\omega_2 = \dot\theta_1 + \dot\theta_2$.
+2. **Substituting the numbers before differentiating:** the Euler–Lagrange equation differentiates $T$ and $U$ with respect to $\theta$ and $\dot\theta$. With numbers in place of the variables, there is nothing left to differentiate. The values come in only at the end, in the torque formulas.
+3. **Forgetting that $M_{11}$ and $M_{12}$ vary in time:** in the 2R arm, both depend on $\theta_2$. Differentiating $M_{11}\,\dot\theta_1$ in time also produces $\dot M_{11}\,\dot\theta_1$. Without these parts, the Coriolis and centrifugal terms come out wrong.
+4. **Getting the sign of $U$ wrong:** in the Lagrangian the potential energy is subtracted, and $U$ grows with height. The height reference, on the other hand, can be any: it only adds a constant to $U$, which disappears in the derivatives.
+5. **Mixing frames in the rotational energy:** the angular velocity and the tensor must be in the same frame. Use ${}^{i}\omega_i$ with ${}^{C_i}I_i$ or, in the base frame, $\omega_i$ with ${}^{0}_{i}R\;{}^{C_i}I_i\;{}^{0}_{i}R^{T}$.
 
 ## Further reading
 
-{/* TODO(author): Craig, ch. 6 (check the sections in your edition). */}
+1. Craig, ch. 6, section 6.9: Lagrangian formulation.
+2. Lynch & Park, *Modern Robotics* (May 2017 preprint), section 8.1: Lagrangian formulation.
+3. Siciliano, Sciavicco, Villani & Oriolo, *Robotics: Modelling, Planning and Control*, section 7.1: Lagrange formulation.
+
+{/* TODO(author): check the sections in your editions. */}
