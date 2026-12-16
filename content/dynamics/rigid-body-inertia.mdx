@@ -26,7 +26,7 @@ To connect the kinematic concept discussed earlier with the forces and torques o
 The starting equation, as we saw in the kinematics section, is:
 
 $$
-{}^{A}V_{Q} = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+{}^{A}V_{Q} = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q \tag{1}
 $$
 
 Where:
@@ -52,7 +52,7 @@ $$
 Substituting this definition into the left-hand side of the starting equation, we get:
 
 $$
-\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q \tag{2}
 $$
 
 Now we want the acceleration ${}^{A}\dot V_{Q}$, the time derivative of the velocity ${}^{A}V_{Q}$. We differentiate both sides of the starting equation with respect to $t$:
@@ -69,10 +69,10 @@ $$
 
 **1. Analyzing term 1**
 
-Term 1 has the same form as $\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$, which we have just expanded: the derivative of ${}^{A}_{B}R$ multiplying a vector described in $\{B\}$. The difference is that the vector is now ${}^{B}V_{Q}$ instead of ${}^{B}Q$. Since this expansion holds for any vector described in $\{B\}$, we only need to replace ${}^{B}Q$ with ${}^{B}V_{Q}$ and, with it, its derivative ${}^{B}V_{Q}$ with ${}^{B}\dot V_{Q}$:
+Term 1 has the same form as $\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$, which we have just expanded: the derivative of the product of ${}^{A}_{B}R$ and a vector described in $\{B\}$. The difference is that the vector is now ${}^{B}V_{Q}$ instead of ${}^{B}Q$. Since this expansion holds for any vector described in $\{B\}$, we only need to replace ${}^{B}Q$ with ${}^{B}V_{Q}$ and, with it, its derivative ${}^{B}V_{Q}$ with ${}^{B}\dot V_{Q}$:
 
 $$
-\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right) = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right) = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} \tag{3}
 $$
 
 **2. Analyzing term 2**
@@ -93,13 +93,37 @@ $$
 {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
 $$
 
-Combining the two terms, we get:
+$\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$ is the expansion we obtained in (2). Substituting:
 
 $$
-{}^{A}\dot V_{Q} = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + 2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+{}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}\Omega_{B} \times \left({}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
 $$
 
-To compute, in general form, the acceleration of a point $Q$ observed from a frame $\{A\}$, we differentiate the general velocity equation of a vector ${}^{B}Q$ with respect to time and obtain:
+Since the cross product distributes over addition, the complete term 2 is:
+
+$$
+\begin{aligned}
+\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) ={}& {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}\\[4pt]
+&+ {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+\end{aligned} \tag{4}
+$$
+
+**3. Combining the two terms**
+
+$$
+\begin{aligned}
+{}^{A}\dot V_{Q} ={}& \underbrace{{}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}}_{\text{Term 1}}\\[4pt]
+&+ \underbrace{{}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)}_{\text{Term 2}}
+\end{aligned}
+$$
+
+Adding the repeated term ${}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}$, we get:
+
+$$
+{}^{A}\dot V_{Q} = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + 2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) \tag{5}
+$$
+
+So far, we have assumed that the origins of $\{A\}$ and $\{B\}$ coincide. If the origin of $\{B\}$ also moves, the velocity of $Q$ gains the term ${}^{A}V_{B\text{ORG}}$, whose derivative is the linear acceleration of the origin, ${}^{A}\dot V_{B\text{ORG}}$. Adding this term, we obtain the general form:
 
 $$
 \begin{aligned}
@@ -109,22 +133,40 @@ $$
 + \underbrace{2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}}_{\text{Coriolis}}\\[4pt]
 &+ \underbrace{{}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q}_{\text{tangential}}
 + \underbrace{{}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)}_{\text{centripetal}}
-\end{aligned}
+\end{aligned} \tag{6}
 $$
 
 When the link is rigid and $\{B\}$ is attached to it, a point $Q$ of the link is fixed in $\{B\}$. This means that the vector ${}^{B}Q$ is constant in time, so its velocity (${}^{B}V_{Q}$) and acceleration (${}^{B}\dot V_{Q}$) are zero. The relative-motion and Coriolis terms vanish, which simplifies the expression to:
 
 $$
-{}^{A}\dot V_{Q} = {}^{A}\dot V_{B\text{ORG}} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+{}^{A}\dot V_{Q} = {}^{A}\dot V_{B\text{ORG}} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) \tag{7}
 $$
 
 
 ### Angular acceleration
 
-We saw that angular velocities add directly when expressed in the same frame: ${}^{A}\Omega_{C} = {}^{A}\Omega_{B} + {}^{A}_{B}R\,{}^{B}\Omega_{C}$. When we differentiate this equation with respect to time to find the angular acceleration, we apply the product rule to the second term. Since the rotation matrix ${}^{A}_{B}R$ also varies in time ($\dot R = S({}^{A}\Omega_{B})\,R$), an extra cross-product term appears:
+We saw that angular velocities add directly when expressed in the same frame:
 
 $$
-{}^{A}\dot\Omega_{C} = {}^{A}\dot\Omega_{B} + {}^{A}_{B}R\,{}^{B}\dot\Omega_{C} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}\Omega_{C}
+{}^{A}\Omega_{C} = {}^{A}\Omega_{B} + {}^{A}_{B}R\,{}^{B}\Omega_{C}
+$$
+
+To find the angular acceleration, we differentiate both sides with respect to $t$:
+
+$$
+{}^{A}\dot\Omega_{C} = {}^{A}\dot\Omega_{B} + \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}\Omega_{C}\right)
+$$
+
+The last term has the same form as the left-hand side of (2): the derivative of the product of ${}^{A}_{B}R$ and a vector described in $\{B\}$. As in term 1, we only need to swap the vector: ${}^{B}Q$ becomes ${}^{B}\Omega_{C}$ and its derivative ${}^{B}V_{Q}$ becomes ${}^{B}\dot\Omega_{C}$:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}\Omega_{C}\right) = {}^{A}_{B}R\,{}^{B}\dot\Omega_{C} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}\Omega_{C}
+$$
+
+Substituting into the previous equation, we obtain the angular acceleration:
+
+$$
+{}^{A}\dot\Omega_{C} = {}^{A}\dot\Omega_{B} + {}^{A}_{B}R\,{}^{B}\dot\Omega_{C} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}\Omega_{C} \tag{8}
 $$
 
 ### Mass and center of mass
@@ -134,7 +176,7 @@ $$
 For a continuous body of density $\rho$ and volume $V$, the total mass and the position of its **center of mass** (${}^{A}P_{C}$) are given by:
 
 $$
-m = \int_{V} \rho\,dv, \qquad {}^{A}P_{C} = \frac{1}{m}\int_{V} {}^{A}P\,\rho\,dv
+m = \int_{V} \rho\,dv, \qquad {}^{A}P_{C} = \frac{1}{m}\int_{V} {}^{A}P\,\rho\,dv \tag{9}
 $$
 
 ### Moment of inertia about an axis
@@ -142,7 +184,7 @@ $$
 When rotating about a single fixed axis, the **scalar moment of inertia** ($I_{\text{axis}}$) measures how much the mass of the body resists angular acceleration about that specific axis.
 
 $$
-I_{\text{axis}} = \int_{V} r^{2}\,\rho\,dv
+I_{\text{axis}} = \int_{V} r^{2}\,\rho\,dv \tag{10}
 $$
 
 ### Inertia tensor
@@ -155,7 +197,7 @@ I_{xx} & -I_{xy} & -I_{xz} \\
 -I_{xy} & I_{yy} & -I_{yz} \\
 -I_{xz} & -I_{yz} & I_{zz}
 \end{bmatrix}
-= \int_{V} \left( P^{T}P\,\mathbf{1}_3 - P\,P^{T} \right)\rho\,dv
+= \int_{V} \left( P^{T}P\,\mathbf{1}_3 - P\,P^{T} \right)\rho\,dv \tag{11}
 $$
 
 where $\mathbf{1}_3$ is the $3 \times 3$ identity matrix and $P = [x, y, z]^T$ is the position of each volume element in $\{A\}$. The terms on the main diagonal are the **mass moments of inertia**, which measure the resistance to spinning about each axis:
@@ -177,7 +219,7 @@ $$
 With the tensor ${}^{A}I$ in hand, we can recover the scalar moment of inertia about any axis that passes through the origin of $\{A\}$ and has unit direction $\hat n$:
 
 $$
-I_{\text{axis}} = \hat n^{T}\,{}^{A}I\,\hat n
+I_{\text{axis}} = \hat n^{T}\,{}^{A}I\,\hat n \tag{12}
 $$
 
 ### Parallel-axis theorem
@@ -187,7 +229,7 @@ Instead of constantly computing the integrals above for each joint of the robot,
 $$
 {}^{A}I = {}^{C}I + m\left( P_C^{T}P_C\,\mathbf{1}_3 - P_C\,P_C^{T} \right),
 \qquad
-{}^{A}I_{zz} = {}^{C}I_{zz} + m\,(x_c^2 + y_c^2)
+{}^{A}I_{zz} = {}^{C}I_{zz} + m\,(x_c^2 + y_c^2) \tag{13}
 $$
 
 ![A link of mass m hinged at a joint. Frame {A} sits on the joint axis and frame {C} at the link's center of mass; both have the same orientation, so X_A is parallel to X_C, Y_A to Y_C, and the Z axes, out of the page, are parallel. The vector P_C goes from {A} to {C}; its components x_c along X and y_c along Y form a right triangle, and its z_c component lies along the viewing direction. On the right: A I = C I + m (P_C^T P_C 1_3 − P_C P_C^T), and its zz entry A I_zz = C I_zz + m (x_c² + y_c²), where x_c² + y_c² is the squared distance between the two Z axes.](/images/dynamics/rigid-body-inertia-parallel-axis.svg)
@@ -205,7 +247,7 @@ This is because the inertia tensor is not a vector but a linear operator: it tak
 Putting the three steps into a single matrix:
 
 $$
-{}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T}
+{}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T} \tag{14}
 $$
 
 We reach the same result by recalling that the rotational kinetic energy does not depend on the frame in which it is computed. With ${}^{B}\omega = {}^{A}_{B}R^{T}\,{}^{A}\omega$:
@@ -226,7 +268,7 @@ Since ${}^{A}I$ is real and symmetric (${}^{A}I = {}^{A}I^{T}$), the **spectral 
 In practice, this means there is always a special orientation of the coordinate axes, given by the eigenvectors, in which all the products of inertia vanish and the tensor becomes diagonal:
 
 $$
-{}^{A}I = R\,\operatorname{diag}(I_1, I_2, I_3)\,R^{T}
+{}^{A}I = R\,\operatorname{diag}(I_1, I_2, I_3)\,R^{T} \tag{15}
 $$
 
 - **Principal axes of inertia:** the directions of the tensor's eigenvectors. When computed at the center of mass (from ${}^{C}I$), they are the axes about which the body spins in balance: the angular momentum stays parallel to the angular velocity, and the rotation produces no torque about the other two axes.

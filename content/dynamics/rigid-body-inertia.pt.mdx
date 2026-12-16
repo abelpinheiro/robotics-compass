@@ -26,7 +26,7 @@ Para conectar o conceito cinemático discutido anteriormente com as forças e to
 A equação inicial, conforme vimos na seção de cinemática, é:
 
 $$
-{}^{A}V_{Q} = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+{}^{A}V_{Q} = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q \tag{1}
 $$
 
 Onde:
@@ -52,7 +52,7 @@ $$
 Se substituirmos o lado esquerdo da equação inicial por essa definição, chegamos a:
 
 $$
-\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q \tag{2}
 $$
 
 Agora, queremos a aceleração ${}^{A}\dot V_{Q}$, que é a derivada da velocidade ${}^{A}V_{Q}$ no tempo. Vamos derivar os dois lados da equação inicial em relação a $t$:
@@ -69,10 +69,10 @@ $$
 
 **1. Analisando o termo 1**
 
-O Termo 1 tem a mesma forma de $\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$, que acabamos de expandir: a derivada de ${}^{A}_{B}R$ multiplicando um vetor descrito em $\{B\}$. A diferença é que o vetor agora é ${}^{B}V_{Q}$, e não ${}^{B}Q$. Como essa expansão vale para qualquer vetor descrito em $\{B\}$, basta trocar ${}^{B}Q$ por ${}^{B}V_{Q}$ e, com isso, sua derivada ${}^{B}V_{Q}$ por ${}^{B}\dot V_{Q}$:
+O Termo 1 tem a mesma forma de $\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$, que acabamos de expandir: a derivada do produto de ${}^{A}_{B}R$ por um vetor descrito em $\{B\}$. A diferença é que o vetor agora é ${}^{B}V_{Q}$, e não ${}^{B}Q$. Como essa expansão vale para qualquer vetor descrito em $\{B\}$, basta trocar ${}^{B}Q$ por ${}^{B}V_{Q}$ e, com isso, sua derivada ${}^{B}V_{Q}$ por ${}^{B}\dot V_{Q}$:
 
 $$
-\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right) = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}V_{Q}\right) = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} \tag{3}
 $$
 
 **2. Analisando o termo 2**
@@ -93,13 +93,37 @@ $$
 {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)
 $$
 
-Combinando os dois termos, obtemos:
+$\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right)$ é a expansão que obtivemos em (2). Substituindo:
 
 $$
-{}^{A}\dot V_{Q} = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + 2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+{}^{A}\Omega_{B} \times \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}Q\right) = {}^{A}\Omega_{B} \times \left({}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
 $$
 
-Para calcular de forma genérica a aceleração de um ponto $Q$ observado a partir de um referencial $\{A\}$, derivamos no tempo a equação da velocidade geral de um vetor ${}^{B}Q$ e obtemos:
+Como o produto vetorial é distributivo em relação à soma, o Termo 2 completo é:
+
+$$
+\begin{aligned}
+\frac{d}{dt}\left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) ={}& {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}\\[4pt]
+&+ {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+\end{aligned} \tag{4}
+$$
+
+**3. Combinando os dois termos**
+
+$$
+\begin{aligned}
+{}^{A}\dot V_{Q} ={}& \underbrace{{}^{A}_{B}R\,{}^{B}\dot V_{Q} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}}_{\text{Termo 1}}\\[4pt]
+&+ \underbrace{{}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)}_{\text{Termo 2}}
+\end{aligned}
+$$
+
+Somando o termo ${}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}$ repetido, temos:
+
+$$
+{}^{A}\dot V_{Q} = {}^{A}_{B}R\,{}^{B}\dot V_{Q} + 2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) \tag{5}
+$$
+
+Até aqui, supusemos que as origens de $\{A\}$ e $\{B\}$ coincidem. Se a origem de $\{B\}$ também se move, a velocidade de $Q$ ganha a parcela ${}^{A}V_{B\text{ORG}}$, cuja derivada é a aceleração linear da origem, ${}^{A}\dot V_{B\text{ORG}}$. Somando esse termo, obtemos a forma geral:
 
 $$
 \begin{aligned}
@@ -109,22 +133,40 @@ $$
 + \underbrace{2\,{}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}V_{Q}}_{\text{Coriolis}}\\[4pt]
 &+ \underbrace{{}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q}_{\text{tangencial}}
 + \underbrace{{}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)}_{\text{centrípeta}}
-\end{aligned}
+\end{aligned} \tag{6}
 $$
 
 Quando o elo é rígido e $\{B\}$ está preso a ele, um ponto $Q$ do elo fica fixo em $\{B\}$. Isso significa que o vetor ${}^{B}Q$ é constante no tempo, fazendo com que sua velocidade (${}^{B}V_{Q}$) e aceleração (${}^{B}\dot V_{Q}$) sejam nulas. Os termos de movimento relativo e de Coriolis desaparecem, simplificando a expressão para:
 
 $$
-{}^{A}\dot V_{Q} = {}^{A}\dot V_{B\text{ORG}} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right)
+{}^{A}\dot V_{Q} = {}^{A}\dot V_{B\text{ORG}} + {}^{A}\dot\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q + {}^{A}\Omega_{B} \times \left({}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}Q\right) \tag{7}
 $$
 
 
 ### Aceleração angular
 
-Vimos que velocidades angulares se somam diretamente quando expressas no mesmo referencial: ${}^{A}\Omega_{C} = {}^{A}\Omega_{B} + {}^{A}_{B}R\,{}^{B}\Omega_{C}$. Ao derivar essa equação no tempo para encontrar a aceleração angular, aplicamos a regra do produto no segundo termo. Como a matriz de rotação ${}^{A}_{B}R$ também varia no tempo ($\dot R = S({}^{A}\Omega_{B})\,R$), surge um termo extra de produto vetorial:
+Vimos que velocidades angulares se somam diretamente quando expressas no mesmo referencial:
 
 $$
-{}^{A}\dot\Omega_{C} = {}^{A}\dot\Omega_{B} + {}^{A}_{B}R\,{}^{B}\dot\Omega_{C} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}\Omega_{C}
+{}^{A}\Omega_{C} = {}^{A}\Omega_{B} + {}^{A}_{B}R\,{}^{B}\Omega_{C}
+$$
+
+Para encontrar a aceleração angular, derivamos os dois lados em relação a $t$:
+
+$$
+{}^{A}\dot\Omega_{C} = {}^{A}\dot\Omega_{B} + \frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}\Omega_{C}\right)
+$$
+
+O último termo tem a mesma forma do lado esquerdo de (2): a derivada do produto de ${}^{A}_{B}R$ por um vetor descrito em $\{B\}$. Como no Termo 1, basta trocar o vetor: ${}^{B}Q$ vira ${}^{B}\Omega_{C}$ e sua derivada ${}^{B}V_{Q}$ vira ${}^{B}\dot\Omega_{C}$:
+
+$$
+\frac{d}{dt}\left({}^{A}_{B}R\,{}^{B}\Omega_{C}\right) = {}^{A}_{B}R\,{}^{B}\dot\Omega_{C} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}\Omega_{C}
+$$
+
+Substituindo na equação anterior, obtemos a aceleração angular:
+
+$$
+{}^{A}\dot\Omega_{C} = {}^{A}\dot\Omega_{B} + {}^{A}_{B}R\,{}^{B}\dot\Omega_{C} + {}^{A}\Omega_{B} \times {}^{A}_{B}R\,{}^{B}\Omega_{C} \tag{8}
 $$
 
 ### Massa e centro de massa
@@ -134,7 +176,7 @@ A **massa** ($m$) é uma propriedade que mede a quantidade de matéria de um cor
 Para um corpo contínuo de densidade $\rho$ e volume $V$, a massa total e a posição do seu **centro de massa** (${}^{A}P_{C}$) são dadas por:
 
 $$
-m = \int_{V} \rho\,dv, \qquad {}^{A}P_{C} = \frac{1}{m}\int_{V} {}^{A}P\,\rho\,dv
+m = \int_{V} \rho\,dv, \qquad {}^{A}P_{C} = \frac{1}{m}\int_{V} {}^{A}P\,\rho\,dv \tag{9}
 $$
 
 ### Momento de inércia em torno de um eixo
@@ -142,7 +184,7 @@ $$
 Ao rotacionar em torno de um único eixo fixo, o **momento de inércia escalar** ($I_{\text{eixo}}$) mede o quanto a massa do corpo resiste à aceleração angular ao redor daquele eixo específico.
 
 $$
-I_{\text{eixo}} = \int_{V} r^{2}\,\rho\,dv
+I_{\text{eixo}} = \int_{V} r^{2}\,\rho\,dv \tag{10}
 $$
 
 ### Tensor de inércia
@@ -155,7 +197,7 @@ I_{xx} & -I_{xy} & -I_{xz} \\
 -I_{xy} & I_{yy} & -I_{yz} \\
 -I_{xz} & -I_{yz} & I_{zz}
 \end{bmatrix}
-= \int_{V} \left( P^{T}P\,\mathbf{1}_3 - P\,P^{T} \right)\rho\,dv
+= \int_{V} \left( P^{T}P\,\mathbf{1}_3 - P\,P^{T} \right)\rho\,dv \tag{11}
 $$
 
 onde $\mathbf{1}_3$ é a matriz identidade $3 \times 3$ e $P = [x, y, z]^T$ é a posição de cada elemento de volume em $\{A\}$. Os termos da diagonal principal são os **momentos de inércia de massa**, que medem a resistência ao giro em torno de cada eixo:
@@ -177,7 +219,7 @@ $$
 Com o tensor ${}^{A}I$ em mãos, podemos recuperar o momento de inércia escalar em torno de qualquer eixo arbitrário que passe pela origem de $\{A\}$ e tenha direção unitária $\hat n$:
 
 $$
-I_{\text{eixo}} = \hat n^{T}\,{}^{A}I\,\hat n
+I_{\text{eixo}} = \hat n^{T}\,{}^{A}I\,\hat n \tag{12}
 $$
 
 ### Teorema dos eixos paralelos
@@ -187,7 +229,7 @@ Em vez de calcular as integrais acima para cada junta do robô constantemente, p
 $$
 {}^{A}I = {}^{C}I + m\left( P_C^{T}P_C\,\mathbf{1}_3 - P_C\,P_C^{T} \right),
 \qquad
-{}^{A}I_{zz} = {}^{C}I_{zz} + m\,(x_c^2 + y_c^2)
+{}^{A}I_{zz} = {}^{C}I_{zz} + m\,(x_c^2 + y_c^2) \tag{13}
 $$
 
 ![Um elo de massa m preso a uma junta. O referencial {A} fica no eixo da junta e o referencial {C} no centro de massa do elo; os dois têm a mesma orientação, então X_A é paralelo a X_C, Y_A a Y_C, e os eixos Z, saindo do plano, são paralelos. O vetor P_C vai de {A} até {C}; suas componentes x_c ao longo de X e y_c ao longo de Y formam um triângulo retângulo, e a componente z_c fica na direção do olhar. À direita: A I = C I + m (P_C^T P_C 1_3 − P_C P_C^T), e o termo zz, A I_zz = C I_zz + m (x_c² + y_c²), em que x_c² + y_c² é o quadrado da distância entre os dois eixos Z.](/images/dynamics/rigid-body-inertia-parallel-axis.svg)
@@ -205,7 +247,7 @@ Isso acontece porque o tensor de inércia não é um vetor, e sim um operador li
 Juntando os três passos em uma única matriz:
 
 $$
-{}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T}
+{}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T} \tag{14}
 $$
 
 Chegamos ao mesmo resultado lembrando que a energia cinética de rotação não depende do referencial em que é calculada. Com ${}^{B}\omega = {}^{A}_{B}R^{T}\,{}^{A}\omega$:
@@ -226,7 +268,7 @@ Como ${}^{A}I$ é real e simétrico (${}^{A}I = {}^{A}I^{T}$), o **teorema espec
 Na prática, isso significa que sempre existe uma orientação especial para os eixos coordenados, definida pelos autovetores, em que todos os produtos de inércia se anulam e o tensor se torna diagonal:
 
 $$
-{}^{A}I = R\,\operatorname{diag}(I_1, I_2, I_3)\,R^{T}
+{}^{A}I = R\,\operatorname{diag}(I_1, I_2, I_3)\,R^{T} \tag{15}
 $$
 
 - **Eixos principais de inércia:** são as direções dos autovetores do tensor. Quando calculados no centro de massa (a partir de ${}^{C}I$), são os eixos em torno dos quais o corpo gira balanceado: o momento angular fica paralelo à velocidade angular, e o giro não gera torques nos outros dois eixos.
