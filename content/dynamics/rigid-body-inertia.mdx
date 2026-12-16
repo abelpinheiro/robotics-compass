@@ -266,6 +266,8 @@ The two terms correspond to two motions that happen together when the link rotat
 
 Since $m\,d^2$ is never negative, the axis through the center of mass has the smallest inertia among all axes parallel to it. This is the case of the broom: holding it by the end of the handle increases $d$ and, with it, the resistance to rotation.
 
+![The same link, at rest, in two panels. Before: frame {C} is at the center of mass, with its X and Y axes aligned with the link. After: frame {A} is at the joint, with its axes parallel to those of {C}; the vector P_C, 0.3 m long, goes from {A} to {C}. The origin changes and the orientation stays the same.](/images/dynamics/rigid-body-inertia-parallel-axis-frames.svg)
+
 ### Change of orientation and principal axes
 
 Suppose we know the tensor ${}^{B}I$ in a frame $\{B\}$ attached to the body and want to describe the same tensor in a frame $\{A\}$ that has the **same origin** but is **rotated** with respect to $\{B\}$ by the rotation matrix ${}^{A}_{B}R$. Unlike an ordinary vector, it is not enough to multiply the tensor once by the rotation matrix.
@@ -281,6 +283,8 @@ Putting the three steps into a single matrix:
 $$
 {}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T} \tag{14}
 $$
+
+![The same link, at rest, in two panels. Before: frame {B} is at the center of mass, with its X and Y axes aligned with the link. After: frame {A} is at the same point, with its X and Y axes rotated by 30 degrees relative to those of {B}. The orientation changes and the origin stays the same.](/images/dynamics/rigid-body-inertia-orientation-frames.svg)
 
 We reach the same result by recalling that the rotational kinetic energy does not depend on the frame in which it is computed. With ${}^{B}\omega = {}^{A}_{B}R^{T}\,{}^{A}\omega$:
 

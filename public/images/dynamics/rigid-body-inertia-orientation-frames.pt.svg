@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="100%" height="100%" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Mudança de orientação: antes e depois</title>
+<desc>O mesmo elo, parado, antes e depois. O referencial {B}, no centro de massa e alinhado com o elo, dá lugar a {A} no mesmo ponto, com os eixos X e Y girados de 30 graus.</desc>
+<defs><marker id="r" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#E2675F"/></marker><marker id="g" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#16A34A"/></marker><marker id="p" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#DB2777"/></marker><marker id="k" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" viewBox="0 0 10 10" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1A1F2B"/></marker></defs>
+<rect width="720" height="300" fill="#ffffff"/>
+<text x="24.0" y="32.0" fill="#1A1F2B" font-size="18" text-anchor="start" font-weight="600">Mudança de orientação</text>
+<text x="24.0" y="54.0" fill="#5B6472" font-size="14" text-anchor="start" >Muda a orientação. A origem continua a mesma.</text>
+<text x="170.0" y="84.0" fill="#5B6472" font-size="12" text-anchor="middle" letter-spacing="1">ANTES</text>
+<text x="556.0" y="84.0" fill="#5B6472" font-size="12" text-anchor="middle" letter-spacing="1">DEPOIS</text>
+<g transform="translate(170,198) rotate(-30)"><rect x="-100.0" y="-33.3" width="200.0" height="66.7" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/></g>
+<circle cx="83.4" cy="248.0" r="14" fill="#EEF1F5" stroke="#64748B" stroke-width="1.5"/>
+<line x1="170.0" y1="198.0" x2="232.4" y2="162.0" stroke="#E2675F" stroke-width="2.4"  marker-end="url(#r)"/>
+<text x="248.4" y="166.0" fill="#E2675F" font-size="15" text-anchor="middle" font-style="italic">X<tspan dy="4" font-size="11">B</tspan></text>
+<line x1="170.0" y1="198.0" x2="134.0" y2="135.6" stroke="#16A34A" stroke-width="2.4"  marker-end="url(#g)"/>
+<text x="134.0" y="125.6" fill="#16A34A" font-size="15" text-anchor="middle" font-style="italic">Y<tspan dy="4" font-size="11">B</tspan></text>
+<circle cx="170.0" cy="198.0" r="7" fill="#fff" stroke="#2563EB" stroke-width="2"/><circle cx="170.0" cy="198.0" r="2.4" fill="#2563EB"/>
+<text x="130.0" y="226.0" fill="#1A1F2B" font-size="14" text-anchor="middle" font-style="italic">{B}</text>
+<line x1="334" y1="198" x2="384" y2="198" stroke="#1A1F2B" stroke-width="2" marker-end="url(#k)"/>
+<text x="360.0" y="184.0" fill="#1A1F2B" font-size="15" text-anchor="middle" >gira</text>
+<g transform="translate(556,198) rotate(-30)"><rect x="-100.0" y="-33.3" width="200.0" height="66.7" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/></g>
+<circle cx="469.4" cy="248.0" r="14" fill="#EEF1F5" stroke="#64748B" stroke-width="1.5"/>
+<line x1="556.0" y1="198.0" x2="618.4" y2="162.0" stroke="#E2675F" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.55" marker-end="url(#r)"/>
+<text x="632.4" y="160.0" fill="#E2675F" font-size="15" text-anchor="middle" font-style="italic" opacity="0.7">X<tspan dy="4" font-size="11">B</tspan></text>
+<line x1="556.0" y1="198.0" x2="520.0" y2="135.6" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.55" marker-end="url(#g)"/>
+<text x="520.0" y="125.6" fill="#16A34A" font-size="15" text-anchor="middle" font-style="italic" opacity="0.7">Y<tspan dy="4" font-size="11">B</tspan></text>
+<circle cx="556.0" cy="198.0" r="4" fill="#fff" stroke="#2563EB" stroke-width="1.4" opacity="0.6"/>
+<line x1="556.0" y1="198.0" x2="628.0" y2="198.0" stroke="#E2675F" stroke-width="2.4"  marker-end="url(#r)"/>
+<text x="644.0" y="214.0" fill="#E2675F" font-size="15" text-anchor="middle" font-style="italic">X<tspan dy="4" font-size="11">A</tspan></text>
+<line x1="556.0" y1="198.0" x2="556.0" y2="126.0" stroke="#16A34A" stroke-width="2.4"  marker-end="url(#g)"/>
+<text x="568.0" y="120.0" fill="#16A34A" font-size="15" text-anchor="middle" font-style="italic">Y<tspan dy="4" font-size="11">A</tspan></text>
+<circle cx="556.0" cy="198.0" r="7" fill="#fff" stroke="#2563EB" stroke-width="2"/><circle cx="556.0" cy="198.0" r="2.4" fill="#2563EB"/>
+<text x="516.0" y="226.0" fill="#1A1F2B" font-size="14" text-anchor="middle" font-style="italic">{A}</text>
+<path d="M600,198 A44,44 0 0 0 594.1,176.0" fill="none" stroke="#DB2777" stroke-width="2"/>
+<text x="616.0" y="187.0" fill="#DB2777" font-size="13" text-anchor="middle" >30°</text>
+</svg>

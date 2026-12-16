@@ -266,6 +266,8 @@ As duas parcelas correspondem a dois movimentos que acontecem juntos quando o el
 
 Como $m\,d^2$ nunca é negativo, o eixo que passa pelo centro de massa é o de menor inércia entre todos os eixos paralelos a ele. É o caso da vassoura: segurá-la pela ponta do cabo aumenta $d$ e, com isso, a resistência ao giro.
 
+![O mesmo elo, parado, em dois quadros. Antes: o referencial {C} está no centro de massa, com os eixos X e Y alinhados com o elo. Depois: o referencial {A} está na junta, com os eixos paralelos aos de {C}; o vetor P_C, de 0.3 m, vai de {A} até {C}. A origem muda e a orientação continua a mesma.](/images/dynamics/rigid-body-inertia-parallel-axis-frames.pt.svg)
+
 ### Mudança de orientação e eixos principais
 
 Suponha que conhecemos o tensor ${}^{B}I$ em um referencial $\{B\}$ preso ao corpo e queremos descrever o mesmo tensor em um referencial $\{A\}$ que tem a **mesma origem**, mas está **girado** em relação a $\{B\}$ pela matriz de rotação ${}^{A}_{B}R$. Diferente de um vetor comum, não basta multiplicar o tensor uma única vez pela matriz de rotação.
@@ -281,6 +283,8 @@ Juntando os três passos em uma única matriz:
 $$
 {}^{A}I = {}^{A}_{B}R\;{}^{B}I\;{}^{A}_{B}R^{T} \tag{14}
 $$
+
+![O mesmo elo, parado, em dois quadros. Antes: o referencial {B} está no centro de massa, com os eixos X e Y alinhados com o elo. Depois: o referencial {A} está no mesmo ponto, com os eixos X e Y girados de 30 graus em relação aos de {B}. A orientação muda e a origem continua a mesma.](/images/dynamics/rigid-body-inertia-orientation-frames.pt.svg)
 
 Chegamos ao mesmo resultado lembrando que a energia cinética de rotação não depende do referencial em que é calculada. Com ${}^{B}\omega = {}^{A}_{B}R^{T}\,{}^{A}\omega$:
 
