@@ -204,7 +204,7 @@ $$
 
 ![O braço 2R planar do exemplo, com θ_1 = 30° e θ_2 = 60°, de modo que o elo 2 fica na vertical. A força f_1, de componentes (10.505, 26.125) N no referencial do elo 1, atua na junta 1; a força f_2, de componentes (7.891, 2.599) N no referencial do elo 2, atua na junta 2. Os torques são τ_1 = 18.349 N·m e τ_2 = 1.140 N·m, ambos no sentido anti-horário.](/images/dynamics/newton-euler-example.svg)
 
-Como o movimento é no plano, escrevemos só as componentes que podem ser não nulas: $x$ e $y$ nos vetores lineares e $z$ em $\omega$, $\dot\omega$, $N$ e $n$. Os eixos são paralelos, então os produtos vetoriais de $\dot\omega_{i+1}$ e $N_i$ se anulam:
+Como o movimento é no plano, escrevemos só as componentes que podem ser não nulas: $x$ e $y$ nos vetores lineares e $z$ em $\omega$, $\dot\omega$, $N$ e $n$. Os eixos das juntas são paralelos, então $\omega_i$ e $\hat Z_{i+1}$ têm a mesma direção, e o produto vetorial de $\dot\omega_{i+1}$ se anula. O de $N_i$ também, porque $Z$ é um eixo principal de inércia de cada elo, e ${}^{C_i}I_i\,{}^{i}\omega_i$ fica na mesma direção de ${}^{i}\omega_i$:
 
 $$
 {}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}}_{=\,0} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}

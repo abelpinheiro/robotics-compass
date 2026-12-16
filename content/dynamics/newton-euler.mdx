@@ -204,7 +204,7 @@ $$
 
 ![The planar 2R arm of the example, with θ_1 = 30° and θ_2 = 60°, so that link 2 is vertical. The force f_1, with components (10.505, 26.125) N in the frame of link 1, acts at joint 1; the force f_2, with components (7.891, 2.599) N in the frame of link 2, acts at joint 2. The torques are τ_1 = 18.349 N·m and τ_2 = 1.140 N·m, both counterclockwise.](/images/dynamics/newton-euler-example.svg)
 
-Since the motion is planar, we write only the components that can be nonzero: $x$ and $y$ in the linear vectors and $z$ in $\omega$, $\dot\omega$, $N$ and $n$. The axes are parallel, so the cross products in $\dot\omega_{i+1}$ and $N_i$ vanish:
+Since the motion is planar, we write only the components that can be nonzero: $x$ and $y$ in the linear vectors and $z$ in $\omega$, $\dot\omega$, $N$ and $n$. The joint axes are parallel, so $\omega_i$ and $\hat Z_{i+1}$ have the same direction, and the cross product in $\dot\omega_{i+1}$ vanishes. The one in $N_i$ vanishes too, because $Z$ is a principal axis of inertia of each link, and ${}^{C_i}I_i\,{}^{i}\omega_i$ has the same direction as ${}^{i}\omega_i$:
 
 $$
 {}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}}_{=\,0} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
