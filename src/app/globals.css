@@ -286,3 +286,32 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Numbered display math (\tag{…}). KaTeX positions the number absolutely, on
+   top of any equation that reaches it; lay it out as a column instead, so wide
+   equations scroll up to their number. The empty ::before column balances it
+   and keeps the equation centered. Outside @layer because katex.min.css is
+   unlayered and would win otherwise. */
+.lesson-prose .katex-display > .katex > .katex-html:has(> .tag) {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  min-width: 100%;
+}
+.lesson-prose .katex-display > .katex > .katex-html:has(> .tag)::before {
+  content: "";
+  flex: 1 1 0;
+}
+.lesson-prose .katex-display > .katex > .katex-html > .tag {
+  position: static;
+  flex: 1 0 0;
+  min-width: max-content;
+  text-align: right;
+}
+/* Minimum gap to the equation; as content (not padding) it stays out of the
+   flex basis, so both side columns keep the same width. */
+.lesson-prose .katex-display > .katex > .katex-html > .tag::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+}
