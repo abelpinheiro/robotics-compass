@@ -56,6 +56,8 @@ $$
 {}^{i+1}\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\omega_i + \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
 $$
 
+![Dois elos ligados pela junta rotacional i+1, com os eixos Z_i e Z_(i+1) na vertical. O elo i gira com velocidade angular ω_i em torno de Z_i, e o vetor P_(i+1) vai da origem de {i} à origem de {i+1}. O ângulo θ_(i+1) é medido de X_i até X_(i+1), que segue o elo i+1. Sobre o eixo Z_(i+1) estão empilhadas duas setas: ω_i, herdada do elo i, e θ̇_(i+1) Z_(i+1), acrescentada pela junta. Ao lado delas, a seta ω_(i+1) tem o comprimento das duas somadas.](/images/dynamics/newton-euler-revolute-joint.pt.svg)
+
 Derivando, além das duas acelerações angulares surge um produto vetorial. Ele existe porque o eixo $\hat Z_{i+1}$ é carregado pelo elo $i$: mesmo com $\dot\theta_{i+1}$ constante, a velocidade angular da junta muda de direção. Em um braço planar, todos os eixos de junta são paralelos: ${}^{i+1}_{i}R\,{}^{i}\omega_i$ tem a mesma direção de ${}^{i+1}\hat Z_{i+1}$, e o produto vetorial ${}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}$ é nulo.
 
 $$
@@ -84,6 +86,8 @@ $$
 &+ \underbrace{2\,{}^{i+1}\omega_{i+1} \times \dot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\text{Coriolis}} + \underbrace{\ddot d_{i+1}\,{}^{i+1}\hat Z_{i+1}}_{\substack{\text{aceleração do} \\ \text{deslizamento}}}
 \end{aligned}
 $$
+
+![O elo i gira com velocidade angular ω_i em torno do eixo vertical Z_i, e o elo i+1 desliza para fora dele ao longo do eixo horizontal Z_(i+1), com velocidade ḋ_(i+1) Z_(i+1). O vetor P_(i+1) vai da origem de {i} à origem de {i+1}, que está presa ao elo i+1. Nessa origem, a velocidade angular ω_(i+1) é igual a ω_i, e a aceleração de Coriolis, 2 ω_(i+1) × ḋ_(i+1) Z_(i+1), é horizontal e perpendicular ao deslizamento, apontando para o lado em que o elo gira.](/images/dynamics/newton-euler-prismatic-joint.pt.svg)
 
 #### Centro de massa do elo
 
@@ -121,14 +125,7 @@ $$
 {}^{i}f_i = {}^{i}_{i+1}R\,{}^{i+1}f_{i+1}
 $$
 
-**Equilíbrio de momentos.** Para o elo não começar a girar, a soma dos momentos em torno da junta $i$ (a origem de $\{i\}$) também precisa dar zero. A força $f_i$ atua na própria junta $i$: sem braço de alavanca, ela não gera momento em torno dela.
-
-Imagine que você segura uma barra rígida pela extremidade $\{i\}$, o seu ombro, e que alguém aplica uma carga na outra ponta, $\{i+1\}$, a sua mão. O ombro sente dois efeitos vindos da ponta:
-
-1. **O momento puro ($-n_{i+1}$):** se alguém torce a sua mão, esse giro chega direto ao ombro.
-2. **A alavanca da força ($P_{i+1} \times (-f_{i+1})$):** mesmo que ninguém torça a sua mão, empurrá-la a uma distância $P_{i+1}$ do ombro gera um momento nele (momento = braço × força).
-
-Somando os momentos em torno da junta $i$:
+**Equilíbrio de momentos.** Para o elo não começar a girar, a soma dos momentos em torno da junta $i$ (a origem de $\{i\}$) também precisa dar zero. Somando os momentos em torno da junta $i$:
 
 $$
 \sum M_{i} = n_i + (-n_{i+1}) + P_{i+1} \times (-f_{i+1}) = 0
@@ -207,12 +204,13 @@ $$
 
 ![O braço 2R planar do exemplo, com θ_1 = 30° e θ_2 = 60°, de modo que o elo 2 fica na vertical. A força f_1, de componentes (10.505, 26.125) N no referencial do elo 1, atua na junta 1; a força f_2, de componentes (7.891, 2.599) N no referencial do elo 2, atua na junta 2. Os torques são τ_1 = 18.349 N·m e τ_2 = 1.140 N·m, ambos no sentido anti-horário.](/images/dynamics/newton-euler-example.svg)
 
-Como o movimento é no plano, escrevemos só as componentes que podem ser não nulas: $x$ e $y$ nos vetores lineares e $z$ em $\omega$, $\dot\omega$, $N$ e $n$. Os eixos são paralelos, então os produtos vetoriais de $\dot\omega_{i+1}$ e $N_i$ se anulam:
+Como o movimento é no plano, escrevemos só as componentes que podem ser não nulas: $x$ e $y$ nos vetores lineares e $z$ em $\omega$, $\dot\omega$, $N$ e $n$. Os eixos das juntas são paralelos, então $\omega_i$ e $\hat Z_{i+1}$ têm a mesma direção, e o produto vetorial de $\dot\omega_{i+1}$ se anula. O de $N_i$ também, porque $Z$ é um eixo principal de inércia de cada elo, e ${}^{C_i}I_i\,{}^{i}\omega_i$ fica na mesma direção de ${}^{i}\omega_i$:
 
 $$
-{}^{i+1}\dot\omega_{i+1} = {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}}_{=\,0} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}
-\qquad\Longrightarrow\qquad
-\dot\omega_{i+1} = \dot\omega_i + \ddot\theta_{i+1}
+\begin{aligned}
+{}^{i+1}\dot\omega_{i+1} &= {}^{i+1}_{i}R\,{}^{i}\dot\omega_i + \underbrace{\cancel{{}^{i+1}_{i}R\,{}^{i}\omega_i \times \dot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1}}}_{=\,0} + \ddot\theta_{i+1}\,{}^{i+1}\hat Z_{i+1} \\
+\Longrightarrow\quad \dot\omega_{i+1} &= \dot\omega_i + \ddot\theta_{i+1}
+\end{aligned}
 $$
 
 $$
